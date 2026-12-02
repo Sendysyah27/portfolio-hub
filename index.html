@@ -217,7 +217,7 @@
       }
       .toko-menu a:hover { border-color: var(--lime); background: var(--card-2); }
       .toko-menu a b { color: var(--lime); }
-      #toko .card { scroll-margin-top: 96px; }
+      #toko .card, #belajar .card { scroll-margin-top: 96px; }
       .toko-all { margin: 28px 0 0; }
       .toko-all a { color: var(--lime); font-weight: 600; font-size: 15px; text-decoration: none; }
       .toko-all a:hover { text-decoration: underline; }
@@ -275,6 +275,11 @@
       }
       .expand-btn .arrow { transition: transform 0.15s ease; display: inline-block; }
       .expand-btn[aria-expanded="true"] .arrow { transform: rotate(90deg); }
+
+      /* Reveal di kartu — transisi sama dengan reveal (0.6s), biar in/out konsisten */
+      .card.reveal, .lab-item.reveal {
+        transition: opacity 0.6s ease, transform 0.6s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      }
 
       /* ---------- Download banner ---------- */
       .download {
@@ -477,15 +482,13 @@
       <section id="toko">
         <div class="sec-head reveal">
           <p class="sec-label">01 — TOKO DIGITAL · LYNK.ID</p>
-          <h2>Lima produk digital gua, langsung dari hub.</h2>
+          <h2>Tiga produk digital gua, langsung dari hub.</h2>
           <p>Pilih menunya di bawah, terus scroll buat baca penjelasan tiap produk. Semua dibeli lewat Lynk.id — bayar sekali, file langsung dikirim.</p>
         </div>
 
         <div class="toko-menu reveal">
           <a href="#toko-ssrspace">SSR Space <b>· Rp15.000</b></a>
-          <a href="#toko-sekolah">Sekolah Trading Crypto <b>· Rp7.900</b></a>
           <a href="#toko-kasirteh">Kasir Teh <b>· Rp9.900</b></a>
-          <a href="#toko-panduan">Panduan Bedah Akademi Crypto <b>· Rp7.900</b></a>
           <a href="#toko-bundle">Bundle Motion Graphics SSR <b>· Rp14.900</b></a>
         </div>
 
@@ -513,29 +516,6 @@
             </div>
           </article>
 
-          <article class="card" id="toko-sekolah">
-            <div class="top">
-              <div class="id-row">
-                <span class="icon-circle purple" aria-hidden="true">T</span>
-                <h3>Sekolah Trading Crypto</h3>
-              </div>
-              <span class="badge lime">Rp7.900</span>
-            </div>
-            <p>Ebook 110 halaman — belajar trading crypto dari nol, full Bahasa Indonesia, buat pemula yang baru mau mulai.</p>
-            <div class="tags"><span class="tag">Ebook</span><span class="tag">110 halaman</span><span class="tag">Pemula</span></div>
-            <div class="detail">
-              <ul>
-                <li><strong>Dari nol</strong> — nggak perlu pengalaman trading sama sekali.</li>
-                <li><strong>110 halaman</strong> — materi runtut dari dasar, bukan cuplikan.</li>
-                <li><strong>Bahasa Indonesia</strong> — penjelasan gampang dipahami, tanpa istilah berbelit.</li>
-                <li><strong>Buat pemula</strong> — yang baru mau mulai dan pengen fondasi yang benar.</li>
-              </ul>
-            </div>
-            <div class="card-foot">
-              <a class="btn lime dl-btn" href="https://lynk.id/senzwh/237zqdpmvk09" target="_blank" rel="noopener">Beli di Lynk.id — Rp7.900 →</a>
-            </div>
-          </article>
-
           <article class="card" id="toko-kasirteh">
             <div class="top">
               <div class="id-row">
@@ -557,29 +537,6 @@
             <div class="card-foot">
               <p class="dl-meta">Harga coret <s>Rp25.000</s></p>
               <a class="btn lime dl-btn" href="https://lynk.id/senzwh/jxyzd1w94761" target="_blank" rel="noopener">Beli di Lynk.id — Rp9.900 →</a>
-            </div>
-          </article>
-
-          <article class="card" id="toko-panduan">
-            <div class="top">
-              <div class="id-row">
-                <span class="icon-circle purple" aria-hidden="true">P</span>
-                <h3>Panduan Bedah Akademi Crypto</h3>
-              </div>
-              <span class="badge lime">Rp7.900</span>
-            </div>
-            <p>Study guide 50 halaman — bedah akademi crypto langkah demi langkah, ringkas dan terstruktur.</p>
-            <div class="tags"><span class="tag">Study Guide</span><span class="tag">50 halaman</span><span class="tag">Terstruktur</span></div>
-            <div class="detail">
-              <ul>
-                <li><strong>Bedah akademi</strong> — dibongkar bagian per bagian sampai paham.</li>
-                <li><strong>50 halaman</strong> — ringkas, langsung ke intinya, nggak bertele-tele.</li>
-                <li><strong>Terstruktur</strong> — urut langkahnya, gampang diikuti dari awal.</li>
-                <li><strong>Sebelum terjun</strong> — pahami dulu, baru mulai, biar nggak asal ikut-ikutan.</li>
-              </ul>
-            </div>
-            <div class="card-foot">
-              <a class="btn lime dl-btn" href="https://lynk.id/senzwh/xjd95yoqj9dy" target="_blank" rel="noopener">Beli di Lynk.id — Rp7.900 →</a>
             </div>
           </article>
 
@@ -607,7 +564,7 @@
           </article>
         </div>
 
-        <p class="toko-all"><a href="https://lynk.id/senzwh" target="_blank" rel="noopener">Lihat semua di lynk.id/senzwh →</a></p>
+        <p class="toko-all"><a href="https://lynk.id/senzwh" target="_blank" rel="noopener">Lihat semua di lynk.id/senzwh →</a> &nbsp;·&nbsp; <a href="#belajar">Ebook trading ada di bawah — Belajar Trading Bareng ↓</a></p>
       </section>
 
       <!-- 02 PROYEK UTAMA -->
@@ -839,10 +796,67 @@
         </div>
       </section>
 
-      <!-- 05 TENTANG & KONTAK -->
+      <!-- 06 TENTANG & KONTAK -->
+      <!-- 05 BELAJAR TRADING BARENG -->
+      <section id="belajar">
+        <div class="sec-head reveal">
+          <p class="sec-label">05 — BELAJAR TRADING BARENG</p>
+          <h2>Sendy juga lagi belajar trading.</h2>
+          <p>Sendy juga di sini sedang mempelajari ilmu pemahaman trading. Mau belajar bareng? Langsung saja — dua ebook ini yang gua baca.</p>
+        </div>
+
+        <div class="grid">
+          <article class="card" id="belajar-sekolah">
+            <div class="top">
+              <div class="id-row">
+                <span class="icon-circle purple" aria-hidden="true">T</span>
+                <h3>Sekolah Trading Crypto</h3>
+              </div>
+              <span class="badge lime">Rp7.900</span>
+            </div>
+            <p>Ebook 110 halaman — belajar trading crypto dari nol, full Bahasa Indonesia, buat pemula yang baru mau mulai.</p>
+            <div class="tags"><span class="tag">Ebook</span><span class="tag">110 halaman</span><span class="tag">Pemula</span></div>
+            <div class="detail">
+              <ul>
+                <li><strong>Dari nol</strong> — nggak perlu pengalaman trading sama sekali.</li>
+                <li><strong>110 halaman</strong> — materi runtut dari dasar, bukan cuplikan.</li>
+                <li><strong>Bahasa Indonesia</strong> — penjelasan gampang dipahami, tanpa istilah berbelit.</li>
+                <li><strong>Buat pemula</strong> — yang baru mau mulai dan pengen fondasi yang benar.</li>
+              </ul>
+            </div>
+            <div class="card-foot">
+              <a class="btn lime dl-btn" href="https://lynk.id/senzwh/237zqdpmvk09" target="_blank" rel="noopener">Beli di Lynk.id — Rp7.900 →</a>
+            </div>
+          </article>
+
+          <article class="card" id="belajar-panduan">
+            <div class="top">
+              <div class="id-row">
+                <span class="icon-circle purple" aria-hidden="true">P</span>
+                <h3>Panduan Bedah Akademi Crypto</h3>
+              </div>
+              <span class="badge lime">Rp7.900</span>
+            </div>
+            <p>Study guide 50 halaman — bedah akademi crypto langkah demi langkah, ringkas dan terstruktur.</p>
+            <div class="tags"><span class="tag">Study Guide</span><span class="tag">50 halaman</span><span class="tag">Terstruktur</span></div>
+            <div class="detail">
+              <ul>
+                <li><strong>Bedah akademi</strong> — dibongkar bagian per bagian sampai paham.</li>
+                <li><strong>50 halaman</strong> — ringkas, langsung ke intinya, nggak bertele-tele.</li>
+                <li><strong>Terstruktur</strong> — urut langkahnya, gampang diikuti dari awal.</li>
+                <li><strong>Sebelum terjun</strong> — pahami dulu, baru mulai, biar nggak asal ikut-ikutan.</li>
+              </ul>
+            </div>
+            <div class="card-foot">
+              <a class="btn lime dl-btn" href="https://lynk.id/senzwh/xjd95yoqj9dy" target="_blank" rel="noopener">Beli di Lynk.id — Rp7.900 →</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
       <section id="kontak">
         <div class="sec-head reveal">
-          <p class="sec-label">05 — TENTANG &amp; KONTAK</p>
+          <p class="sec-label">06 — TENTANG &amp; KONTAK</p>
         </div>
         <div class="about">
           <div class="reveal">
@@ -895,23 +909,18 @@
       (function () {
         var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-        /* Scroll reveal */
+        /* Scroll reveal — in/out di semua kartu & seksi, konsisten 0.6s (speed 1x) */
+        Array.prototype.slice.call(document.querySelectorAll(".card, .lab-item, .channel, .download, .contact-card")).forEach(function (el) { el.classList.add("reveal"); });
         var revealEls = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
         if (reduceMotion || !("IntersectionObserver" in window)) {
           revealEls.forEach(function (el) { el.classList.add("in"); });
         } else {
           var io = new IntersectionObserver(function (entries) {
             entries.forEach(function (entry) {
-              if (entry.isIntersecting) {
-                entry.target.classList.add("in");
-                io.unobserve(entry.target);
-              }
+              entry.target.classList.toggle("in", entry.isIntersecting);
             });
           }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
           revealEls.forEach(function (el) { io.observe(el); });
-          setTimeout(function () {
-            revealEls.forEach(function (el) { el.classList.add("in"); });
-          }, 2500);
         }
 
         /* Category filter */
