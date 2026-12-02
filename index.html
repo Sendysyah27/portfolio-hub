@@ -251,6 +251,8 @@
       }
       .card .detail ul strong { color: var(--ink); }
       .card-foot { margin-top: auto; padding-top: 4px; }
+      .card .dl-btn { width: 100%; }
+      .card .dl-meta { font-size: 13px; color: var(--dim); margin: 10px 0 12px; line-height: 1.5; }
       .expand-btn {
         display: inline-flex; align-items: center; gap: 8px;
         font-family: "Inter", sans-serif; font-size: 14px; font-weight: 600;
@@ -459,7 +461,7 @@
       <section id="proyek">
         <div class="sec-head reveal">
           <p class="sec-label">01 — PROYEK UTAMA</p>
-          <h2>Empat yang paling aktif gua rawat sekarang.</h2>
+          <h2>Lima yang paling aktif gua rawat sekarang.</h2>
           <p>Saring per kategori — semuanya mulai dari masalah nyata sehari-hari: selisih kas, laci yang nggak cocok, stok yang susah dicek.</p>
         </div>
 
@@ -560,6 +562,31 @@
             </div>
             <div class="card-foot">
               <button class="expand-btn" type="button" data-expand="detail-harness" aria-expanded="false" aria-controls="detail-harness"><span class="expand-label">Lihat proyek</span> <span class="arrow">→</span></button>
+            </div>
+          </article>
+
+          <article class="card" data-cat="app">
+            <div class="top">
+              <div class="id-row">
+                <span class="icon-circle lime" aria-hidden="true">P</span>
+                <h3>SSR-POS</h3>
+              </div>
+              <span class="badge lime"><span class="pulse-dot"></span> Live · arm64</span>
+            </div>
+            <p>Sistem POS kasir — frontend Capacitor, backend di HP. Catat transaksi dan pantau selisih kas langsung dari HP Android 64-bit, tanpa server terpisah.</p>
+            <div class="tags"><span class="tag">Capacitor</span><span class="tag">Android</span><span class="tag">arm64-v8a</span></div>
+            <div class="detail" id="detail-ssrpos" hidden>
+              <ul>
+                <li><strong>Frontend Capacitor</strong> — antarmuka kasir jalan sebagai aplikasi Android.</li>
+                <li><strong>Backend di HP</strong> — server FastAPI auto-start tiap HP nyala, sembuh sendiri kalau crash.</li>
+                <li><strong>arm64 only</strong> — khusus HP Android 64-bit (hampir semua HP modern); HP 32-bit/x86 tidak bisa.</li>
+                <li><strong>CI hijau</strong> — Build APK + E2E + Native semua sukses, commit 4991bbf di main.</li>
+              </ul>
+            </div>
+            <div class="card-foot">
+              <a class="btn lime dl-btn" href="./SSR-POS-capacitor-arm64-20261202.apk" download>Download APK ↓</a>
+              <p class="dl-meta">arm64 only · 11 MB · build 2 Des 2026 · CI hijau</p>
+              <button class="expand-btn" type="button" data-expand="detail-ssrpos" aria-expanded="false" aria-controls="detail-ssrpos"><span class="expand-label">Lihat proyek</span> <span class="arrow">→</span></button>
             </div>
           </article>
         </div>
