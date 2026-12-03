@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
-    <meta name="description" content="Hub portofolio Sendy Syah Ramadhan (@senzwh_) — aplikasi, bot otomasi, dan konten AI yang semuanya dibangun dari satu HP Android." />
+    <meta name="description" content="Hub portofolio Sendy Syah Ramadhan (@senzwh_) — 9+ aplikasi, bot otomasi, dan konten AI yang semuanya dibangun dan jalan dari satu HP Android. Tanpa laptop, tanpa alasan." />
     <link rel="icon" href="data:," />
     <title>Hub Portofolio — Sendy Syah Ramadhan</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -265,7 +265,7 @@
         display: flex; flex-direction: column; gap: 6px;
       }
       .card .detail ul strong { color: var(--ink); }
-      .card-foot { margin-top: auto; padding-top: 4px; }
+      .card-foot { margin-top: auto; padding-top: 4px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
       .card .dl-btn { width: 100%; }
       .card .dl-meta { font-size: 13px; color: var(--dim); margin: 10px 0 12px; line-height: 1.5; }
       .expand-btn {
@@ -443,14 +443,14 @@
       <header class="hero">
         <div class="reveal">
           <span class="hero-pill"><span class="pulse-dot"></span> HUB PORTOFOLIO — SENDY SYAH RAMADHAN</span>
-          <h1>Semua proyek gua, jalan dari satu HP.</h1>
-          <p class="hero-sub">8+ proyek aplikasi, bot &amp; sistem yang jalan. 100% dibangun &amp; dirawat dari HP Android + Termux — tanpa laptop, tanpa server mahal.</p>
+          <h1>Satu HP. Nol alasan.</h1>
+          <p class="hero-sub">9+ proyek aplikasi, bot &amp; sistem yang beneran jalan. Semuanya gua bangun dan rawat dari satu HP Android + Termux — tanpa laptop, tanpa kantor, tanpa server mahal.</p>
           <div class="cta-row">
             <a class="btn lime hero-btn" href="#proyek">Lihat Proyek Utama ↓</a>
             <a class="btn hero-btn" href="#unduh">Download Harness</a>
           </div>
           <div class="hero-stats" aria-label="Ringkasan">
-            <div class="hero-stat"><b class="lime">8+</b><span>proyek aplikasi, bot &amp; sistem</span></div>
+            <div class="hero-stat"><b class="lime">9+</b><span>proyek aplikasi, bot &amp; sistem</span></div>
             <div class="hero-stat"><b>100%</b><span>dibangun dari HP Android</span></div>
             <div class="hero-stat"><b>2 / hari</b><span>video YouTube — long &amp; short</span></div>
             <div class="hero-stat"><b>6</b><span>agent AI di studio dubbing</span></div>
@@ -573,7 +573,7 @@
       <section id="proyek">
         <div class="sec-head reveal">
           <p class="sec-label">02 — PROYEK UTAMA</p>
-          <h2>Lima yang paling aktif gua rawat sekarang.</h2>
+          <h2>Enam yang paling aktif gua rawat sekarang.</h2>
           <p>Saring per kategori — semuanya mulai dari masalah nyata sehari-hari: selisih kas, laci yang nggak cocok, stok yang susah dicek.</p>
         </div>
 
@@ -585,6 +585,32 @@
         </div>
 
         <div class="grid">
+          <article class="card" data-cat="app">
+            <div class="top">
+              <div class="id-row">
+                <span class="icon-circle lime" aria-hidden="true">U</span>
+                <h3>UndanganKu Studio</h3>
+              </div>
+              <span class="badge lime"><span class="pulse-dot"></span> Live</span>
+            </div>
+            <p>Studio bikin undangan pernikahan digital: 60 template premium, editor lengkap, publish jadi link, RSVP + QR check-in, sampai sebar undangan lewat WhatsApp — langsung dari browser, tanpa install.</p>
+            <div class="tags"><span class="tag">Website</span><span class="tag">60 template</span><span class="tag">RSVP + QR check-in</span></div>
+            <div class="detail" id="detail-undangan" hidden>
+              <ul>
+                <li><strong>60 template premium</strong> — Adat, Gen Z, Luxury, Islami, sampai tanpa foto; tiap template mengubah keseluruhan undangan, bukan cuma warna.</li>
+                <li><strong>Editor + preview live</strong> — atur data mempelai, acara, foto, musik, dan transisi; hasilnya langsung kelihatan di HP.</li>
+                <li><strong>RSVP per sesi + QR check-in</strong> — tamu pilih Akad/Resepsi dan dapat QR; di pintu masuk tinggal scan.</li>
+                <li><strong>Sebar Undangan</strong> — daftar tamu, link personal per tamu, kirim lewat WhatsApp, rekap status otomatis.</li>
+                <li><strong>Private Link</strong> — tautan tiap tamu terikat ke perangkat pertama yang membukanya (paket Royal Wedding Plan).</li>
+                <li><strong>Mulai gratis</strong> — coba dulu Rp0; paket berbayar Rp35rb–Rp129rb sekali bayar.</li>
+              </ul>
+            </div>
+            <div class="card-foot">
+              <button class="expand-btn" type="button" data-expand="detail-undangan" aria-expanded="false" aria-controls="detail-undangan"><span class="expand-label">Lihat proyek</span> <span class="arrow">→</span></button>
+              <a class="btn lime" href="https://invwed.pos-ssr.site/" target="_blank" rel="noopener">Buka UndanganKu Studio →</a>
+            </div>
+          </article>
+
           <article class="card" data-cat="app ai">
             <div class="top">
               <div class="id-row">
@@ -865,7 +891,7 @@
         <div class="about">
           <div class="reveal">
             <h3>Cara gua kerja.</h3>
-            <p class="about-desc">Semua dari HP. Ngoding, render video, ngatur server, sampai rilis APK — modalnya satu Android, Termux, dan rasa penasaran. Prinsip gua: stabilitas dan fleksibilitas di atas nambah fitur, dan sistem yang bagus itu yang tetap jalan walau nggak ditengok sebulan.</p>
+            <p class="about-desc">Satu HP, satu prinsip: yang gua bangun harus jalan — bukan cuma kelihatan keren. Ngoding, render video, ngatur server, sampai rilis APK, semuanya dari Android + Termux. Nggak ada laptop, nggak ada tim besar, nggak ada modal gede. Yang ada cuma konsistensi — dan sistem yang tetap jalan walau nggak ditengok sebulan. Buat gua, keterbatasan bukan alasan. Itu bahan bakar.</p>
             <p class="stack-label">STACK YANG GUA PAKAI</p>
             <div class="stack-pills">
               <span class="tag">Kotlin</span>
@@ -903,7 +929,7 @@
       <div class="footer-in">
         <div>
           <p class="f-main">© 2026 Sendy Syah Ramadhan — pos-ssr.site</p>
-          <p class="f-sub">Dibangun dari HP Android + Termux · SSR • senzwh_</p>
+          <p class="f-sub">Satu HP, nol alasan · Dibangun dari HP Android + Termux · SSR • senzwh_</p>
         </div>
         <p class="f-right">Hub Portofolio 2026</p>
       </div>
