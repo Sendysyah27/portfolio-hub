@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kebijakan Privasi — SSR SPACE</title>
+<meta name="description" content="Kebijakan privasi aplikasi pencatat keuangan SSR SPACE.">
+<style>
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;max-width:760px;margin:0 auto;padding:32px 20px 64px;line-height:1.65;color:#171a19;background:#f6f4ec}
+h1{font-size:28px}h2{font-size:19px;margin-top:32px}
+a{color:#0e4b44}.meta{color:#5a605c;font-size:14px}
+</style>
+</head>
+<body>
+<h1>Kebijakan Privasi SSR SPACE</h1>
+<p class="meta">Terakhir diperbarui: 17 Desember 2026 · Kontak: <a href="mailto:ssrspace027@gmail.com">ssrspace027@gmail.com</a></p>
+
+<p>SSR SPACE adalah aplikasi pencatat keuangan pribadi. Kebijakan ini menjelaskan data apa yang diproses, untuk apa, dan hak Anda atas data tersebut.</p>
+
+<h2>Data yang kami proses</h2>
+<ul>
+<li><strong>Akun:</strong> alamat email (dan nama profil bila masuk dengan Google) untuk autentikasi.</li>
+<li><strong>Data keuangan yang Anda catat:</strong> transaksi, dompet, kategori, anggaran, dan workspace. Data ini tersimpan di server Supabase dan hanya dapat diakses oleh anggota workspace Anda (dilindungi Row Level Security). Mode tamu menyimpan catatan hanya di perangkat Anda sampai Anda mendaftar dan memilih memindahkannya.</li>
+<li><strong>Auto-track notifikasi (opsional, hanya bila Anda mengaktifkannya):</strong> aplikasi membaca notifikasi bank/dompet digital di perangkat untuk membuat catatan transaksi otomatis. Yang dikirim ke server hanya label sumber, nominal, kategori, dompet, dan hash anti-duplikat — <strong>isi mentah notifikasi tidak dikirim dan tidak disimpan sebagai catatan</strong>.</li>
+<li><strong>Foto struk (opsional):</strong> bila Anda memilih scan dengan AI, foto struk dikirim ke layanan AI untuk dibaca lalu tidak disimpan sebagai arsip foto oleh kami. Jalur OCR lokal memproses gambar di perangkat.</li>
+<li><strong>Mang AI (opsional):</strong> pertanyaan Anda dan ringkasan data keuangan yang relevan dikirim ke layanan AI hanya saat Anda memakai fitur AI dan memberi izin. Permintaan AI bawaan melewati server kami dengan akun Anda dan kuota pemakaian; aplikasi tidak membawa kunci AI bersama.</li>
+<li><strong>Pembayaran:</strong> pembelian paket lewat QRIS diproses melalui penyedia pembayaran; kami menyimpan status pesanan, bukan data kartu/rekening Anda.</li>
+<li><strong>Diagnostik:</strong> laporan error teknis (pesan error, versi aplikasi, ID pengguna/workspace) untuk memperbaiki bug, tanpa nominal transaksi, catatan, atau isi notifikasi.</li>
+</ul>
+
+<h2>Untuk apa data dipakai</h2>
+<p>Menjalankan fitur pencatatan, sinkronisasi antarperangkat, workspace bersama, auto-track, laporan, fitur AI, pembayaran paket, keamanan akun, dan perbaikan bug. Kami tidak menjual data pribadi Anda dan tidak memakai data keuangan Anda untuk iklan.</p>
+
+<h2>Penyedia layanan</h2>
+<p>Kami memakai Supabase (database, autentikasi, fungsi server) dan penyedia model AI untuk fitur Mang AI/scan struk. Data hanya dibagikan sejauh yang dibutuhkan fitur yang Anda pakai.</p>
+
+<h2>Keamanan</h2>
+<p>Akses data dibatasi per workspace, koneksi terenkripsi (HTTPS), PIN aplikasi disimpan sebagai hash, dan kunci API milik Anda sendiri (bila Anda mengisinya) disimpan di penyimpanan aman perangkat, bukan di server kami.</p>
+
+<h2>Hak Anda &amp; hapus akun</h2>
+<p>Anda dapat mengakses, mengubah, mengekspor, dan menghapus data Anda dari dalam aplikasi. <strong>Hapus akun tersedia di Pengaturan → Keamanan → Hapus akun</strong>: akun dan data workspace milik Anda sendiri dihapus permanen dari server; workspace bersama tetap tersedia bagi anggota lain (kepemilikan berpindah ke anggota lain). Bila Anda tidak bisa masuk aplikasi, minta penghapusan lewat email <a href="mailto:ssrspace027@gmail.com">ssrspace027@gmail.com</a> dari alamat email akun Anda.</p>
+
+<h2>Retensi</h2>
+<p>Data akun dan keuangan disimpan selama akun aktif. Setelah akun dihapus, data tersebut dihapus dari sistem aktif kami; salinan cadangan teknis dapat bertahan terbatas waktu sebelum tertimpa rotasi cadangan.</p>
+
+<h2>Anak</h2>
+<p>SSR SPACE ditujukan untuk pengguna dewasa dan tidak ditujukan untuk anak di bawah 13 tahun.</p>
+
+<h2>Perubahan kebijakan</h2>
+<p>Perubahan material akan diumumkan di aplikasi atau halaman ini dengan tanggal pembaruan baru.</p>
+
+<p class="meta">SSR SPACE — Simple. Secure. Reliable. Your Finance Space.</p>
+</body>
+</html>
