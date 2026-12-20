@@ -2,832 +2,690 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#eaf3ff">
 <title>Sendy Syah — Produk Digital yang Benar-Benar Berfungsi</title>
-<meta name="description" content="Produk digital Sendy Syah: SSR Space, Kasir Teh, Bundle Motion Graphics, UndanganKu Studio, dan sistem lain yang sudah jalan dan dipakai.">
+<meta name="description" content="Produk digital Sendy Syah: aplikasi keuangan, kasir warung, undangan digital, dan sistem yang sudah jalan dan dipakai. Bayar sekali, file langsung dikirim.">
 <link rel="canonical" href="https://pos-ssr.site/">
+<link rel="icon" href="./icon-ssrspace.webp">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Sendy Syah — Produk Digital">
-<meta property="og:description" content="Aplikasi, bot, dan sistem buat kebutuhan nyata — semuanya sudah jalan dan dipakai.">
+<meta property="og:description" content="Aplikasi, bot, dan sistem buat kebutuhan nyata. Sudah jalan, sudah dipakai, tanpa ribet.">
 <meta property="og:url" content="https://pos-ssr.site/">
 <meta property="og:image" content="https://pos-ssr.site/icon-ssrspace.webp">
-<link rel="icon" href="./icon-ssrspace.webp">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Sendy Syah Ramadhan","url":"https://pos-ssr.site/","sameAs":["https://www.youtube.com/@senzwh_","https://www.instagram.com/senzwh_","https://www.threads.net/@senzwh_","https://github.com/Sendysyah27"]}</script>
+<link rel="preload" href="./pjs-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./pjs-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./bg-liquid.webp" as="image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Sendy Syah Ramadhan","url":"https://pos-ssr.site/","sameAs":["https://www.instagram.com/senzwh_","https://www.threads.net/@senzwh_"]}</script>
 <style>
+@font-face{font-family:"Plus Jakarta Sans";src:url("./pjs-500.woff2")format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Plus Jakarta Sans";src:url("./pjs-700.woff2")format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Plus Jakarta Sans";src:url("./pjs-800.woff2")format("woff2");font-weight:800;font-display:swap}
 :root{
-  --blue:#0a6cff;--blue-deep:#0047c7;--blue-soft:#e3efff;
-  --ink:#0a0f1e;--muted:#46536e;--dim:#64738f;--black:#05070d;
-  --glass:rgba(255,255,255,.82);--glass-soft:rgba(255,255,255,.62);
-  --border:rgba(255,255,255,.92);
-  --spec:inset 0 1px 0 rgba(255,255,255,.95);
-  --shadow:0 24px 60px rgba(10,60,160,.14),0 4px 16px rgba(10,60,160,.08);
-  --shadow-sm:0 8px 28px rgba(10,60,160,.10);
-  --r-card:28px;--r-pill:999px;
+--blue:#0a6cff;--blue-deep:#0047c7;--blue-soft:#e3efff;--ink:#0a0f1e;
+--muted:#42506c;--dim:#71809c;--black:#05070d;
+--glass:rgba(255,255,255,.78);--glass-soft:rgba(255,255,255,.62);
+--line:rgba(255,255,255,.92);
+--spec:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(10,108,255,.07);
+--shadow:0 20px 48px rgba(10,60,160,.16),0 4px 14px rgba(10,60,160,.08);
+--shadow-sm:0 8px 24px rgba(10,60,160,.10);
+--r-card:26px;--r-pill:999px;
 }
-*{box-sizing:border-box}
-html{scroll-padding-top:92px}
+*{box-sizing:border-box;margin:0}
+html{scroll-padding-top:86px}
 body{
-  margin:0;color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;
-  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-  background:
-    radial-gradient(900px 620px at 12% -6%,rgba(10,108,255,.26),transparent 62%),
-    radial-gradient(820px 560px at 94% 2%,rgba(96,180,255,.32),transparent 60%),
-    radial-gradient(760px 640px at 82% 44%,rgba(10,108,255,.14),transparent 62%),
-    radial-gradient(700px 600px at 4% 74%,rgba(150,205,255,.26),transparent 60%),
-    linear-gradient(180deg,#f4f9ff,#eaf3ff 38%,#f7fbff 72%,#e9f2ff);
+font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-weight:500;
+color:var(--ink);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;
+background:#dcecff;
 }
-a{color:inherit}
+body::before{
+content:"";position:fixed;inset:0;z-index:-2;
+background:url("./bg-liquid.webp")center/cover no-repeat;
+}
+body::after{
+content:"";position:fixed;inset:0;z-index:-1;
+background:linear-gradient(180deg,rgba(244,249,255,.72),rgba(234,243,255,.86)34%,rgba(247,251,255,.9)68%,rgba(233,242,255,.84));
+}
+a{color:inherit;text-decoration:none}
+img{display:block}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:8px}
-.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
-h1{font-size:clamp(40px,8.6vw,66px);line-height:1.05;letter-spacing:-.032em;font-weight:850;margin:20px 0 16px}
-h2{font-size:clamp(26px,5vw,38px);line-height:1.12;letter-spacing:-.028em;font-weight:850;margin:0 0 10px}
-h3{letter-spacing:-.02em}
-.grad{background:linear-gradient(115deg,#2f8cff,var(--blue) 48%,#003a9e);-webkit-background-clip:text;background-clip:text;color:transparent}
-.swoosh{display:block;width:min(230px,52vw);height:14px;margin-top:2px}
-section{padding:44px 0 6px}
-.sec-label{font-size:12px;font-weight:900;letter-spacing:.14em;color:var(--blue);margin:0 0 8px}
-.sec-head{max-width:720px;margin-bottom:24px}
-.sec-head p{color:var(--muted);margin:0;font-size:16px}
-.sec-sub{color:var(--muted);margin:0 0 20px}
-.reveal{opacity:0;transition:opacity .45s ease}
-.reveal.in{opacity:1}
+::selection{background:var(--blue);color:#fff}
+.shell{max-width:480px;margin:0 auto;padding:0 18px 118px;position:relative}
+@media(min-width:520px){.shell{box-shadow:0 0 90px rgba(10,60,160,.22)}}
 
 /* Nav */
-.nav{position:sticky;top:12px;z-index:50;padding:0 14px}
-.nav-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:16px;padding:9px 10px 9px 16px;border-radius:var(--r-pill);
-  background:rgba(255,255,255,.66);-webkit-backdrop-filter:blur(16px) saturate(1.7);backdrop-filter:blur(16px) saturate(1.7);
-  border:1px solid var(--border);box-shadow:var(--spec),var(--shadow-sm)}
-.brand{display:flex;align-items:center;gap:11px;text-decoration:none;min-width:0}
-.logo{width:40px;height:40px;border-radius:13px;flex:none;display:grid;place-items:center;color:#fff;font-weight:900;font-size:21px;
-  background:linear-gradient(145deg,#4da3ff,var(--blue) 55%,var(--blue-deep));
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 8px 20px rgba(10,108,255,.4)}
-.brand b{font-size:17px;letter-spacing:-.02em;display:block;line-height:1.15;white-space:nowrap}
-.brand small{color:var(--dim);font-weight:600;font-size:11.5px;letter-spacing:.06em;display:block}
-.nav-links{display:none;gap:4px;margin-left:auto}
-.nav-links a{text-decoration:none;font-weight:650;font-size:14.5px;color:var(--muted);padding:9px 15px;border-radius:var(--r-pill)}
-.nav-links a:hover,.nav-links a.active{background:rgba(255,255,255,.88);color:var(--ink);box-shadow:var(--spec)}
-.nav-right{display:flex;align-items:center;gap:10px;margin-left:auto}
-.nav-icon{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;text-decoration:none;
-  background:var(--glass-soft);border:1px solid var(--border);box-shadow:var(--spec)}
-.nav-avatar{position:relative;width:44px;height:44px;border-radius:50%;flex:none}
-.nav-avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%;border:2px solid #fff;box-shadow:var(--shadow-sm);display:block}
-.nav-avatar::after{content:"";position:absolute;top:0;right:0;width:11px;height:11px;border-radius:50%;background:var(--blue);border:2px solid #fff}
+.nav{position:sticky;top:12px;z-index:50;max-width:480px;margin:12px auto 0;padding:0 14px}
+.nav-in{display:flex;align-items:center;gap:11px;padding:9px 9px 9px 13px;border-radius:var(--r-pill);
+background:rgba(255,255,255,.66);border:1px solid var(--line);box-shadow:var(--spec),var(--shadow-sm);
+-webkit-backdrop-filter:blur(14px)saturate(1.6);backdrop-filter:blur(14px)saturate(1.6)}
+.logo{width:40px;height:40px;border-radius:13px;flex:none;display:grid;place-items:center;color:#fff;
+font-weight:800;font-size:19px;background:linear-gradient(145deg,#4da3ff,var(--blue)55%,var(--blue-deep));
+box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 8px 18px rgba(10,108,255,.38)}
+.brand{line-height:1.18;min-width:0}
+.brand b{font-size:16.5px;font-weight:800;letter-spacing:-.02em;display:block}
+.brand span{font-size:11.5px;color:var(--dim);font-weight:700;letter-spacing:.04em}
+.nav-spacer{flex:1}
+.nav-btn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none;
+background:rgba(255,255,255,.7);border:1px solid var(--line);box-shadow:var(--spec)}
+.avatar{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none;
+border:2px solid #fff;box-shadow:var(--shadow-sm)}
 
-/* Buttons & pills */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:14px 24px;border-radius:var(--r-pill);
-  font-weight:750;font-size:15.5px;text-decoration:none;color:var(--ink);
-  background:var(--glass-soft);border:1px solid var(--border);box-shadow:var(--spec),var(--shadow-sm)}
+/* Hero */
+.hero{padding:34px 2px 8px}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:8px 15px;border-radius:var(--r-pill);
+font-size:12.5px;font-weight:700;color:var(--muted);background:var(--glass-soft);
+border:1px solid var(--line);box-shadow:var(--spec),var(--shadow-sm)}
+.badge i{color:var(--blue);font-style:normal}
+h1{font-size:42px;line-height:1.06;letter-spacing:-.032em;font-weight:800;margin:20px 0 14px}
+.grad{background:linear-gradient(115deg,#2f8cff,var(--blue)48%,#003a9e);
+-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{font-size:16px;color:var(--muted);max-width:40ch}
+.cta-row{display:flex;gap:11px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;flex:1;
+padding:15px 10px;border-radius:var(--r-pill);font-weight:800;font-size:14.5px;
+background:var(--glass);border:1px solid var(--line);box-shadow:var(--spec),var(--shadow-sm)}
 .btn.primary{color:#fff;border-color:rgba(255,255,255,.5);
-  background:linear-gradient(145deg,#4da3ff,var(--blue) 52%,var(--blue-deep));
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -8px 18px rgba(0,40,120,.32),0 14px 32px rgba(10,108,255,.36)}
-.btn.dark{color:#fff;border-color:rgba(255,255,255,.35);background:linear-gradient(145deg,#2a3350,var(--black) 62%);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 14px 32px rgba(5,7,13,.32)}
-.btn .ring{width:29px;height:29px;border-radius:50%;display:grid;place-items:center;flex:none;font-size:15px;
-  background:rgba(255,255,255,.28);border:1px solid rgba(255,255,255,.55)}
-.btn .play{width:29px;height:29px;border-radius:50%;display:grid;place-items:center;flex:none;border:1.8px solid var(--ink);font-size:11px;padding-left:2px}
-.badge{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:var(--r-pill);
-  font-size:13.5px;font-weight:700;color:var(--muted);background:var(--glass-soft);border:1px solid var(--border);box-shadow:var(--spec),var(--shadow-sm)}
-.badge .spark{color:var(--blue);font-size:15px}
-.badge b{color:var(--blue)}
-.cat{display:inline-block;font-size:11px;font-weight:900;letter-spacing:.09em;color:var(--blue-deep);
-  background:rgba(10,108,255,.13);padding:4px 11px;border-radius:var(--r-pill)}
-.price{display:inline-flex;align-items:center;gap:7px;flex:none;padding:9px 16px;border-radius:var(--r-pill);
-  font-weight:850;font-size:15px;background:rgba(255,255,255,.78);border:1px solid var(--border);box-shadow:var(--spec),var(--shadow-sm)}
-.price::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--blue)}
-.price.black{color:#fff;background:linear-gradient(145deg,#2a3350,var(--black) 65%);border-color:rgba(255,255,255,.4);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 14px 30px rgba(5,7,13,.35);font-size:17px;padding:12px 22px}
-.price.black::before{display:none}
-.tags{display:flex;gap:7px;flex-wrap:wrap}
-.tag{font-size:11.5px;font-weight:700;color:var(--muted);padding:4px 11px;border-radius:var(--r-pill);
-  background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.88);box-shadow:inset 0 1px 0 #fff}
-.status{display:inline-flex;align-items:center;gap:7px;flex:none;padding:5px 12px;border-radius:var(--r-pill);
-  font-size:11.5px;font-weight:800;color:var(--blue-deep);background:rgba(255,255,255,.7);border:1px solid var(--border);box-shadow:var(--spec)}
-.status::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--blue)}
-.status.dim{color:var(--ink)}.status.dim::before{background:var(--ink)}
+background:linear-gradient(145deg,#4da3ff,var(--blue)52%,var(--blue-deep));
+box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -8px 18px rgba(0,40,120,.32),0 14px 30px rgba(10,108,255,.38)}
+.btn .arr{display:grid;place-items:center;width:27px;height:27px;border-radius:50%;font-size:14px;
+background:rgba(255,255,255,.26);border:1px solid rgba(255,255,255,.55)}
+.btn .play{display:grid;place-items:center;width:27px;height:27px;border-radius:50%;
+border:1.8px solid var(--ink);font-size:10px;padding-left:2px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:30px}
+.stat{padding:0 14px;border-left:1px solid rgba(10,108,255,.25)}
+.stat:first-child{padding-left:0;border-left:0}
+.stat b{font-size:20px;font-weight:800;letter-spacing:-.02em;display:block}
+.stat span{font-size:11.5px;color:var(--muted);font-weight:700;line-height:1.35;display:block}
 
-/* Hero showcase */
-.hero{display:grid;gap:30px;padding:38px 0 26px;align-items:center}
-.hero-sub{font-size:17px;color:var(--muted);max-width:560px;margin:0 0 26px}
-.cta-row{display:flex;gap:12px;flex-wrap:wrap}
-.cta-row .btn{flex:1;min-width:158px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:32px}
-.stat{padding:0 16px;border-left:1px solid rgba(10,108,255,.24)}
-.stat:first-child{padding-left:0;border-left:none}
-.stat b{display:block;font-size:20px;font-weight:850;letter-spacing:-.02em}
-.stat span{color:var(--muted);font-size:12px;font-weight:600}
-.showcase{position:relative;padding:24px;border-radius:34px;
-  background:linear-gradient(150deg,rgba(255,255,255,.88),rgba(255,255,255,.6) 55%,rgba(200,230,255,.68));
-  border:1px solid rgba(255,255,255,.96);box-shadow:var(--spec),0 34px 80px rgba(10,60,160,.2)}
-.float-chip{position:absolute;display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:16px;
-  font-size:12px;font-weight:800;line-height:1.25;background:rgba(255,255,255,.86);border:1px solid var(--border);
-  box-shadow:var(--spec),var(--shadow-sm)}
-.float-chip svg{color:var(--blue);flex:none}
-.fc-aman{top:-16px;right:14px;transform:rotate(3deg)}
-.fc-file{bottom:96px;left:-8px;transform:rotate(-4deg)}
-.show-top{display:flex;gap:16px;align-items:flex-start}
-.show-icon{width:88px;height:88px;border-radius:25px;object-fit:cover;flex:none;border:1px solid var(--border);
-  box-shadow:var(--spec),0 18px 40px rgba(10,60,160,.24)}
+/* Showcase */
+.showcase{position:relative;margin-top:30px;padding:22px 20px 20px;border-radius:32px;
+background:linear-gradient(155deg,rgba(255,255,255,.88),rgba(255,255,255,.6)55%,rgba(205,232,255,.68));
+border:1px solid var(--line);box-shadow:var(--spec),var(--shadow)}
+.chip-float{position:absolute;z-index:2;padding:8px 13px;border-radius:var(--r-pill);
+font-size:11px;font-weight:800;line-height:1.3;text-align:center;color:var(--blue-deep);
+background:rgba(255,255,255,.88);border:1px solid var(--line);box-shadow:var(--spec),var(--shadow-sm)}
+.chip-float.a{top:-14px;right:16px}
+.chip-float.b{bottom:-14px;left:16px;color:var(--ink)}
+.show-top{display:flex;gap:15px;align-items:flex-start}
+.show-icon{width:78px;height:78px;border-radius:23px;object-fit:cover;flex:none;
+border:1px solid var(--line);box-shadow:var(--spec),0 16px 34px rgba(10,60,160,.24)}
 .show-id{flex:1;min-width:0}
-.show-id h2{font-size:26px;margin:7px 0 0;display:flex;align-items:center;gap:8px}
-.verified{width:20px;height:20px;flex:none}
-.show-id p{color:var(--muted);font-size:14px;margin:5px 0 0}
-.show-facts{display:grid;grid-template-columns:repeat(3,1fr);margin:22px 0 4px;padding-top:18px;border-top:1px solid rgba(10,108,255,.16)}
-.fact{padding:0 12px;border-left:1px solid rgba(10,108,255,.18);text-align:left}
-.fact:first-child{padding-left:0;border-left:none}
-.fact b{display:block;font-size:17px;font-weight:850}
-.fact span{color:var(--muted);font-size:11.5px;font-weight:600}
-.show-cta{display:flex;gap:12px;margin-top:20px}
-.show-cta .btn{flex:1;padding:16px}
-.heart{width:56px;border-radius:50%;display:grid;place-items:center;text-decoration:none;font-size:22px;color:var(--ink);
-  background:var(--glass-soft);border:1px solid var(--border);box-shadow:var(--spec),var(--shadow-sm)}
-.show-rows{display:grid;gap:10px;margin-top:16px}
-.show-row{display:flex;align-items:center;gap:13px;text-decoration:none;padding:11px 14px;border-radius:20px;
-  background:rgba(255,255,255,.66);border:1px solid var(--border);box-shadow:var(--spec),0 8px 22px rgba(10,60,160,.07)}
-.show-row img{width:44px;height:44px;border-radius:13px;object-fit:cover;flex:none}
-.sr-text{display:flex;flex-direction:column;flex:1;min-width:0}
-.sr-text b{font-size:15px;line-height:1.3}
-.sr-text span{color:var(--muted);font-size:12.5px;font-weight:600}
-.sr-price{font-weight:850;font-size:14px;color:var(--blue-deep);flex:none}
-.chev{font-size:24px;font-weight:700;color:var(--dim);line-height:1;flex:none}
+.cat{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.1em;color:var(--blue-deep);
+background:rgba(10,108,255,.13);padding:4px 10px;border-radius:var(--r-pill)}
+.show-id h2{font-size:23px;letter-spacing:-.025em;font-weight:800;margin-top:7px;display:flex;align-items:center;gap:7px}
+.verified{width:19px;height:19px;flex:none}
+.show-id p{color:var(--muted);font-size:13.5px;margin-top:4px}
+.price-black{flex:none;padding:9px 15px;border-radius:var(--r-pill);color:#fff;font-weight:800;font-size:14.5px;
+background:linear-gradient(145deg,#2a3350,var(--black));box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 12px 26px rgba(5,7,13,.32)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:18px}
+.fact{padding:11px 8px;border-radius:17px;text-align:center;background:rgba(255,255,255,.66);
+border:1px solid var(--line);box-shadow:var(--spec)}
+.fact b{font-size:14px;font-weight:800;display:block}
+.fact span{font-size:11px;color:var(--muted);font-weight:700;line-height:1.35;display:block}
+.buy-row{display:flex;gap:10px;margin-top:16px}
+.buy-row .btn{padding:15px 8px}
+.heart{width:52px;flex:none;display:grid;place-items:center;border-radius:var(--r-pill);font-size:20px;
+background:rgba(255,255,255,.72);border:1px solid var(--line);box-shadow:var(--spec),var(--shadow-sm)}
+.rows{display:grid;gap:9px;margin-top:16px}
+.row{display:flex;align-items:center;gap:12px;padding:10px 13px;border-radius:20px;
+background:rgba(255,255,255,.7);border:1px solid var(--line);box-shadow:var(--spec),0 8px 20px rgba(10,60,160,.07)}
+.row img{width:44px;height:44px;border-radius:13px;object-fit:cover;flex:none}
+.row-text{flex:1;min-width:0}
+.row-text b{font-size:14.5px;font-weight:800;display:block;line-height:1.3}
+.row-text span{font-size:12px;color:var(--muted);font-weight:700}
+.row-price{font-weight:800;font-size:13.5px;color:var(--blue-deep);flex:none}
+.chev{font-size:22px;font-weight:700;color:var(--dim);flex:none;line-height:1}
 
-/* Cards & grids */
-.feat-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
-.feat-all{color:var(--blue);font-weight:750;text-decoration:none;white-space:nowrap}
-.grid{display:grid;gap:16px}
-.card{padding:20px;border-radius:var(--r-card);display:flex;flex-direction:column;
-  background:linear-gradient(150deg,rgba(255,255,255,.9),rgba(235,245,255,.84));
-  border:1px solid var(--border);box-shadow:var(--spec),var(--shadow-sm)}
-.prod-row{display:flex;gap:15px;align-items:flex-start}
-.prod-icon{width:66px;height:66px;border-radius:20px;object-fit:cover;flex:none;border:1px solid var(--border);
-  box-shadow:var(--spec),0 14px 32px rgba(10,60,160,.2)}
-.prod-main{flex:1;min-width:0}
-.prod-main h3{font-size:18px;margin:6px 0 0;line-height:1.25}
-.prod-main p{color:var(--muted);font-size:13.5px;margin:5px 0 0}
-.prod-main .tags{margin-top:11px}
-details{margin-top:15px;padding-top:13px;border-top:1px solid rgba(10,108,255,.16)}
-summary{cursor:pointer;font-weight:800;font-size:14px;color:var(--blue-deep);list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:32px}
+/* Sections */
+section{padding-top:42px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:.15em;color:var(--blue)}
+h2.title{font-size:27px;letter-spacing:-.028em;font-weight:800;line-height:1.15;margin-top:5px}
+.sec-sub{color:var(--muted);font-size:14.5px;margin-top:8px}
+.see-all{color:var(--blue);font-weight:800;font-size:13.5px;white-space:nowrap}
+.menu{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.menu a{padding:9px 14px;border-radius:var(--r-pill);font-size:12.5px;font-weight:700;
+background:var(--glass-soft);border:1px solid var(--line);box-shadow:var(--spec)}
+.menu b{color:var(--blue)}
+.grid{display:grid;gap:14px;margin-top:18px}
+
+/* Cards */
+.card{padding:19px;border-radius:var(--r-card);
+background:linear-gradient(155deg,rgba(255,255,255,.9),rgba(238,247,255,.84));
+border:1px solid var(--line);box-shadow:var(--spec),var(--shadow-sm)}
+.card-top{display:flex;gap:14px;align-items:flex-start}
+.card-icon{width:64px;height:64px;border-radius:19px;object-fit:cover;flex:none;
+border:1px solid var(--line);box-shadow:var(--spec),0 12px 26px rgba(10,60,160,.18)}
+.card-id{flex:1;min-width:0}
+.card-id h3{font-size:17.5px;font-weight:800;letter-spacing:-.02em;line-height:1.28;margin-top:6px}
+.card-id p{color:var(--muted);font-size:13.5px;margin-top:5px}
+.price{flex:none;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:var(--r-pill);
+font-weight:800;font-size:13px;background:rgba(255,255,255,.85);border:1px solid var(--line);box-shadow:var(--spec)}
+.price i{width:6px;height:6px;border-radius:50%;background:var(--blue)}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.tag{font-size:11px;font-weight:700;color:var(--muted);padding:4px 10px;border-radius:var(--r-pill);
+background:rgba(255,255,255,.62);border:1px solid var(--line)}
+details{margin-top:14px;border-top:1px solid rgba(10,108,255,.15);padding-top:12px}
+summary{cursor:pointer;font-weight:800;font-size:13.5px;color:var(--blue-deep);list-style:none;
+display:flex;justify-content:space-between;align-items:center;min-height:28px}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"›";font-size:22px;transition:transform .25s}
+summary::after{content:"›";font-size:20px;transition:transform .25s}
 details[open] summary::after{transform:rotate(90deg)}
-details ul{margin:10px 0 2px;padding-left:18px;color:var(--muted);font-size:13.5px;display:grid;gap:7px}
+details ul{margin:10px 0 2px;padding-left:17px;color:var(--muted);font-size:13.5px;display:grid;gap:7px}
 details strong{color:var(--ink)}
-.card-foot{display:flex;align-items:center;gap:10px;margin-top:auto;padding-top:17px;flex-wrap:wrap}
-.card-foot .btn{flex:1;padding:13px 10px;font-size:14px;min-width:190px}
-.strike{color:var(--dim);font-size:13px;font-weight:650;margin:0}
-.chev-btn{width:46px;height:46px;border-radius:50%;flex:none;display:grid;place-items:center;text-decoration:none;
-  font-size:25px;font-weight:700;background:rgba(255,255,255,.72);border:1px solid var(--border);box-shadow:var(--spec),var(--shadow-sm)}
-.menu-pills{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:20px}
-.menu-pills a{text-decoration:none;font-weight:700;font-size:13.5px;padding:10px 16px;border-radius:var(--r-pill);
-  background:var(--glass-soft);border:1px solid var(--border);box-shadow:var(--spec)}
-.menu-pills b{color:var(--blue)}
-.all-link{margin-top:20px;color:var(--muted);font-size:14.5px}
-.all-link a{color:var(--blue);font-weight:750;text-decoration:none}
+.card-foot{display:flex;gap:10px;align-items:center;margin-top:16px}
+.card-foot .btn{padding:13px 8px;font-size:13.5px}
+.strike{font-size:12.5px;color:var(--dim);font-weight:700;flex:none}
+.chev-btn{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:50%;
+font-size:23px;font-weight:700;background:rgba(255,255,255,.78);border:1px solid var(--line);box-shadow:var(--spec),var(--shadow-sm)}
+.more{margin-top:16px;font-size:13.5px;color:var(--muted);font-weight:700}
+.more a{color:var(--blue);font-weight:800}
 
-/* Project / lab cards */
-.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:20px}
-.chip{font:inherit;font-weight:700;font-size:13.5px;cursor:pointer;padding:10px 17px;border-radius:var(--r-pill);
-  color:var(--muted);background:var(--glass-soft);border:1px solid var(--border);box-shadow:var(--spec)}
-.chip[aria-pressed="true"]{color:#fff;border-color:rgba(255,255,255,.5);
-  background:linear-gradient(145deg,#4da3ff,var(--blue) 55%,var(--blue-deep));
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 12px 28px rgba(10,108,255,.34)}
-.card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
-.id-row{display:flex;align-items:center;gap:13px;min-width:0}
-.tile{width:46px;height:46px;border-radius:15px;flex:none;display:grid;place-items:center;color:#fff;font-weight:900;font-size:19px;
-  background:linear-gradient(145deg,#4da3ff,var(--blue) 55%,var(--blue-deep));
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 10px 24px rgba(10,108,255,.32)}
-.tile.dark{background:linear-gradient(145deg,#3a4568,var(--black) 68%);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 10px 24px rgba(5,7,13,.3)}
-.tile.light{color:var(--blue-deep);background:linear-gradient(145deg,#fff,rgba(200,228,255,.85));border:1px solid var(--border)}
-.card h3{font-size:18.5px;margin:0}
-.card>p{color:var(--muted);font-size:14.5px;margin:13px 0 0}
-.card .tags{margin-top:14px}
-.meta{color:var(--dim);font-size:12.5px;font-weight:700;margin-top:auto;padding-top:15px}
-.text-link{color:var(--blue);font-weight:800;text-decoration:none;margin-top:13px;display:inline-block}
+/* Filters + project/lab */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.chip{font:inherit;font-size:13px;font-weight:700;color:var(--muted);cursor:pointer;
+padding:10px 16px;border-radius:var(--r-pill);background:var(--glass-soft);
+border:1px solid var(--line);box-shadow:var(--spec)}
+.chip[aria-pressed="true"]{color:#fff;background:linear-gradient(145deg,#4da3ff,var(--blue)55%,var(--blue-deep));
+box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 10px 24px rgba(10,108,255,.36)}
+.badge-live{flex:none;display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:var(--r-pill);
+font-size:11px;font-weight:800;color:var(--blue-deep);background:rgba(255,255,255,.78);border:1px solid var(--line)}
+.badge-live i{width:6px;height:6px;border-radius:50%;background:var(--blue)}
+.badge-live.dim{color:var(--ink)}.badge-live.dim i{background:var(--ink)}
+.meta{font-size:12px;color:var(--dim);font-weight:700;margin-top:13px}
+.link{color:var(--blue);font-weight:800;font-size:13.5px;display:inline-block;margin-top:12px}
 
 /* Download panel */
-.download{display:flex;align-items:center;justify-content:space-between;gap:26px;flex-wrap:wrap;
-  padding:30px 26px;border-radius:30px;color:#fff;
-  background:radial-gradient(520px 300px at 88% -20%,rgba(10,108,255,.65),transparent 62%),
-  linear-gradient(150deg,rgba(38,50,84,.94),rgba(5,7,13,.97) 62%);
-  border:1px solid rgba(255,255,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 34px 80px rgba(5,7,13,.38)}
-.dl-label{font-size:11.5px;font-weight:900;letter-spacing:.14em;color:#8fc4ff;margin:0 0 7px}
-.download h3{font-size:26px;margin:0 0 8px}
-.download p{color:rgba(255,255,255,.78);margin:0;max-width:560px;font-size:15px}
-.dl-meta{color:#8fc4ff!important;font-weight:700;font-size:13.5px!important;margin-top:14px!important}
-.dl-action{text-align:center}
-.dl-action .btn{padding:15px 28px}
-.dl-note{color:rgba(255,255,255,.6)!important;font-size:12px!important;margin-top:12px!important}
+.panel{padding:26px 22px;border-radius:30px;color:#fff;
+background:radial-gradient(380px 220px at 92% -20%,rgba(10,108,255,.7),transparent 62%),
+linear-gradient(150deg,rgba(38,50,84,.96),rgba(5,7,13,.98)62%);
+border:1px solid rgba(255,255,255,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 28px 64px rgba(5,7,13,.38)}
+.panel .eyebrow{color:#8fc4ff}
+.panel h3{font-size:24px;letter-spacing:-.025em;font-weight:800;margin-top:6px}
+.panel p{color:rgba(255,255,255,.8);font-size:14px;margin-top:8px}
+.panel .meta{color:#8fc4ff}
+.panel .btn{margin-top:18px;width:100%}
+.panel .note{font-size:11.5px;color:rgba(255,255,255,.6);text-align:center;margin-top:12px}
 
-/* Channel */
-.channel{padding:26px 24px;border-radius:var(--r-card);
-  background:linear-gradient(150deg,rgba(255,255,255,.9),rgba(235,245,255,.84));
-  border:1px solid var(--border);box-shadow:var(--spec),var(--shadow-sm)}
-.channel h3{font-size:24px;margin:0 0 8px}
-.channel h3 a{text-decoration:none}
-.channel p{color:var(--muted);margin:0;max-width:680px;font-size:15px}
-.channel .stats{max-width:560px}
+/* About + contact */
+.about p{color:var(--muted);font-size:15px;margin-top:10px}
+.stack{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}
+.contact{margin-top:18px;padding:24px 20px;border-radius:30px;
+background:linear-gradient(155deg,rgba(255,255,255,.9),rgba(238,247,255,.85));
+border:1px solid var(--line);box-shadow:var(--spec),var(--shadow-sm)}
+.contact h3{font-size:24px;font-weight:800;letter-spacing:-.025em;margin-top:5px}
+.contact .sub{color:var(--muted);font-size:13.5px;margin-top:6px}
+.c-row{display:flex;align-items:center;gap:13px;padding:12px 13px;margin-top:10px;border-radius:20px;
+background:rgba(255,255,255,.68);border:1px solid var(--line);box-shadow:var(--spec)}
+.c-row.wa{color:#fff;background:linear-gradient(135deg,#2f8cff,var(--blue)52%,var(--blue-deep));
+border-color:rgba(255,255,255,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 16px 36px rgba(10,108,255,.38)}
+.c-tile{width:45px;height:45px;border-radius:15px;flex:none;display:grid;place-items:center;color:#fff;
+font-weight:800;font-size:16px;background:linear-gradient(145deg,#4da3ff,var(--blue)55%,var(--blue-deep));
+box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 10px 20px rgba(10,108,255,.3)}
+.c-tile.dark{background:linear-gradient(145deg,#3a4568,var(--black)68%);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 10px 20px rgba(5,7,13,.3)}
+.c-tile.glass{background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.55)}
+.c-text{flex:1;min-width:0}
+.c-text b{font-size:15.5px;font-weight:800;display:block;line-height:1.3}
+.c-text span{font-size:12.5px;color:var(--muted);font-weight:700}
+.c-row.wa .c-text span{color:rgba(255,255,255,.86)}
+.c-go{flex:none;font-weight:800;font-size:13px;color:var(--blue-deep);background:#fff;
+padding:9px 15px;border-radius:var(--r-pill);box-shadow:0 8px 18px rgba(0,40,120,.25)}
 
-/* About & contact */
-.about{display:grid;gap:30px;align-items:start}
-.about h3{font-size:25px;margin:0 0 12px}
-.about-desc{color:var(--muted);font-size:16px;margin:0}
-.stack-label{font-size:11.5px;font-weight:900;letter-spacing:.14em;color:var(--blue);margin:26px 0 12px}
-.contact{padding:26px 22px;border-radius:var(--r-card);
-  background:linear-gradient(150deg,rgba(255,255,255,.9),rgba(235,245,255,.84));
-  border:1px solid var(--border);box-shadow:var(--spec),var(--shadow-sm)}
-.contact-eyebrow{font-size:11px;font-weight:900;letter-spacing:.16em;color:var(--blue);margin:0 0 5px}
-.contact h3{font-size:26px;margin:0 0 6px}
-.contact-sub{color:var(--muted);font-size:14px;margin:0 0 18px}
-.contact-row{display:flex;align-items:center;gap:13px;padding:12px 13px;margin-top:9px;border-radius:20px;text-decoration:none;
-  background:rgba(255,255,255,.66);border:1px solid var(--border);box-shadow:var(--spec),0 8px 22px rgba(10,60,160,.07)}
-.contact-row.wa{color:#fff;background:linear-gradient(135deg,#2f8cff,var(--blue) 52%,var(--blue-deep));
-  border-color:rgba(255,255,255,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 18px 40px rgba(10,108,255,.36)}
-.c-tile{width:45px;height:45px;border-radius:15px;flex:none;display:grid;place-items:center;color:#fff;font-weight:900;font-size:16px;
-  background:linear-gradient(145deg,#4da3ff,var(--blue) 55%,var(--blue-deep));
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 10px 22px rgba(10,108,255,.3)}
-.c-tile.dark{background:linear-gradient(145deg,#3a4568,var(--black) 68%);font-size:13px}
-.c-tile.wa-tile{background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
-.c-text{display:flex;flex-direction:column;flex:1;min-width:0}
-.c-name{font-weight:850;font-size:15.5px;line-height:1.3}
-.c-desc{color:var(--muted);font-size:12.5px;font-weight:600}
-.wa .c-desc{color:rgba(255,255,255,.86)}
-.c-go{flex:none;font-weight:850;font-size:13px;color:var(--blue-deep);background:#fff;padding:9px 15px;border-radius:var(--r-pill);
-  box-shadow:0 8px 20px rgba(0,40,120,.25)}
+/* CTA + footer */
+.cta{margin-top:42px;padding:28px 24px;border-radius:30px;color:#fff;
+background:radial-gradient(360px 210px at 94% -30%,rgba(140,205,255,.8),transparent 62%),
+linear-gradient(130deg,#2f8cff,var(--blue)48%,var(--blue-deep));
+border:1px solid rgba(255,255,255,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 26px 60px rgba(10,108,255,.4)}
+.cta h3{font-size:24px;font-weight:800;letter-spacing:-.025em}
+.cta p{color:rgba(255,255,255,.88);font-size:14px;margin-top:7px}
+.cta .btn{margin-top:18px;width:100%;color:#fff;border-color:rgba(255,255,255,.35);
+background:linear-gradient(145deg,#2a3350,var(--black));box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 14px 30px rgba(5,7,13,.35)}
+footer{margin-top:26px;padding:22px;border-radius:26px;background:var(--glass-soft);
+border:1px solid var(--line);box-shadow:var(--spec)}
+footer b{font-size:14px;font-weight:800;display:block}
+footer span{font-size:12.5px;color:var(--muted);font-weight:700}
 
-/* CTA + footer + bottom nav */
-.cta-banner{display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap;
-  margin-top:48px;padding:30px 26px;border-radius:30px;color:#fff;
-  background:radial-gradient(460px 260px at 92% -30%,rgba(120,195,255,.75),transparent 62%),
-  linear-gradient(130deg,#2f8cff,var(--blue) 48%,var(--blue-deep));
-  border:1px solid rgba(255,255,255,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 30px 70px rgba(10,108,255,.38)}
-.cta-banner h3{font-size:24px;margin:0 0 5px}
-.cta-banner p{margin:0;color:rgba(255,255,255,.88);font-size:15px}
-footer{margin-top:56px;padding:0 14px calc(118px + env(safe-area-inset-bottom))}
-.footer-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
-  padding:22px 26px;border-radius:26px;background:rgba(255,255,255,.62);border:1px solid var(--border);box-shadow:var(--spec),var(--shadow-sm)}
-.f-main{font-weight:800;margin:0}
-.f-sub{color:var(--muted);margin:2px 0 0;font-size:13.5px}
-.f-right{color:var(--dim);font-weight:700;margin:0;font-size:13.5px}
-.bottom-nav{position:fixed;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:60;
-  display:flex;padding:9px;border-radius:var(--r-pill);
-  background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(16px) saturate(1.7);backdrop-filter:blur(16px) saturate(1.7);
-  border:1px solid var(--border);box-shadow:var(--spec),0 24px 60px rgba(10,60,160,.26);transform:translateZ(0)}
-.bottom-nav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 0 7px;border-radius:var(--r-pill);
-  text-decoration:none;color:var(--muted);font-size:12px;font-weight:700;min-height:52px;justify-content:center}
-.bottom-nav a.active{color:#fff;background:linear-gradient(145deg,#4da3ff,var(--blue) 55%,var(--blue-deep));
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 12px 28px rgba(10,108,255,.38)}
-
-@media(min-width:901px){
-  .wrap{padding:0 28px}
-  .nav-links{display:flex}.nav-right{margin-left:0}
-  .hero{grid-template-columns:1.05fr .95fr;padding:64px 0 40px;gap:52px}
-  .cta-row .btn{flex:none}
-  .grid{grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:22px}
-  .card{padding:26px}
-  .prod-icon{width:84px;height:84px;border-radius:24px}
-  .prod-main h3{font-size:20px}
-  .about{grid-template-columns:1.05fr .95fr;gap:48px}
-  .bottom-nav{display:none}
-  footer{padding-bottom:28px}
-  .btn,.card,.show-row,.contact-row{transition:transform .25s ease,box-shadow .25s ease}
-  .btn:hover,.card:hover{transform:translateY(-3px);box-shadow:var(--spec),var(--shadow)}
-}
-@media(max-width:560px){
-  .show-top .price.black{display:none}
-  .fc-file{display:none}
-  .show-icon{width:72px;height:72px;border-radius:21px}
-  .show-id h2{font-size:22px}
-  .download,.channel,.cta-banner{padding:24px 20px}
-}
-@media(prefers-reduced-motion:reduce){
-  .reveal{opacity:1;transition:none}
-  summary::after{transition:none}
-}
+/* Bottom nav */
+.bottom-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));
+width:min(452px,calc(100% - 28px));z-index:60;display:flex;padding:8px;border-radius:var(--r-pill);
+background:rgba(255,255,255,.72);border:1px solid var(--line);
+box-shadow:var(--spec),0 22px 52px rgba(10,60,160,.26);
+-webkit-backdrop-filter:blur(14px)saturate(1.6);backdrop-filter:blur(14px)saturate(1.6)}
+.bottom-nav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;
+padding:8px 0 6px;border-radius:var(--r-pill);color:var(--muted);font-size:11.5px;font-weight:800}
+.bottom-nav a.active{color:#fff;background:linear-gradient(145deg,#4da3ff,var(--blue)55%,var(--blue-deep));
+box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 10px 24px rgba(10,108,255,.4)}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 
-<nav class="nav" aria-label="Navigasi utama">
+<nav class="nav" aria-label="Utama">
   <div class="nav-in">
-    <a class="brand" href="#" aria-label="Sendy Syah — ke atas">
-      <span class="logo" aria-hidden="true">S</span>
-      <span><b>Sendy Syah</b><small>Digital Store</small></span>
+    <span class="logo" aria-hidden="true">S</span>
+    <span class="brand"><b>Sendy Syah</b><span>DIGITAL STORE</span></span>
+    <span class="nav-spacer"></span>
+    <a class="nav-btn" href="#toko" aria-label="Lihat produk">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
     </a>
-    <div class="nav-links">
-      <a href="#" class="active">Home</a>
-      <a href="#toko">Produk</a>
-      <a href="#proyek">Proyek</a>
-      <a href="#kontak">Tentang</a>
-    </div>
-    <div class="nav-right">
-      <a class="nav-icon" href="#toko" aria-label="Lihat produk">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-      </a>
-      <a class="nav-avatar" href="#kontak" aria-label="Tentang Sendy">
-        <img src="./avatar.jpg" alt="Sendy Syah" width="44" height="44" decoding="async">
-      </a>
-    </div>
+    <a href="#kontak" aria-label="Kontak Sendy"><img class="avatar" src="./avatar.jpg" alt="Sendy Syah" width="40" height="40" decoding="async"></a>
   </div>
 </nav>
 
-<main class="wrap">
+<div class="shell">
+<header class="hero">
+  <span class="badge"><i>✦</i> Koleksi Produk Digital 2026</span>
+  <h1>Produk digital yang benar-benar <span class="grad">berfungsi.</span></h1>
+  <p class="lede">Aplikasi, bot, dan sistem buat kebutuhan nyata — catat keuangan, kasir warung, sampai undangan digital. Sudah jalan, sudah dipakai, tanpa ribet.</p>
+  <div class="cta-row">
+    <a class="btn primary" href="#toko">Jelajahi Produk <span class="arr">→</span></a>
+    <a class="btn" href="#proyek"><span class="play">▶</span> Lihat Proyek</a>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>9+</b><span>proyek berjalan</span></div>
+    <div class="stat"><b>66</b><span>template undangan</span></div>
+    <div class="stat"><b>3</b><span>produk siap beli</span></div>
+  </div>
 
-  <header class="hero">
-    <div>
-      <span class="badge"><span class="spark" aria-hidden="true">✦</span> Koleksi Produk Digital <b>2026</b></span>
-      <h1>Produk digital yang benar-benar <span class="grad">berfungsi.</span>
-        <svg class="swoosh" viewBox="0 0 230 14" fill="none" aria-hidden="true"><path d="M3 11C60 3 150 2 227 8" stroke="#0a6cff" stroke-width="3" stroke-linecap="round" opacity=".55"/></svg>
-      </h1>
-      <p class="hero-sub">Aplikasi, bot, dan sistem buat kebutuhan nyata — dari catat keuangan, kasir warung, sampai undangan digital. Semuanya sudah jalan dan dipakai, tanpa ribet.</p>
-      <div class="cta-row">
-        <a class="btn primary" href="#toko">Jelajahi Produk <span class="ring" aria-hidden="true">→</span></a>
-        <a class="btn" href="#proyek"><span class="play" aria-hidden="true">▶</span> Lihat Katalog</a>
+  <article class="showcase">
+    <span class="chip-float a">Bayar sekali<br>File langsung</span>
+    <span class="chip-float b">Tanpa langganan</span>
+    <div class="show-top">
+      <img class="show-icon" src="./icon-ssrspace.webp" alt="SSR Space" width="78" height="78" decoding="async">
+      <div class="show-id">
+        <span class="cat">♛ REKOMENDASI</span>
+        <h2>SSR Space
+          <svg class="verified" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#0a6cff"/><path d="m8 12.5 2.6 2.6L16 9.5" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </h2>
+        <p>Keuangan rapi per dompet, dicatat semudah ngomong.</p>
       </div>
-      <div class="stats" aria-label="Ringkasan">
-        <div class="stat"><b>9+</b><span>proyek berjalan</span></div>
-        <div class="stat"><b>66</b><span>template undangan</span></div>
-        <div class="stat"><b>EP57</b><span>seri POV YouTube</span></div>
+      <span class="price-black">Rp15.000</span>
+    </div>
+    <div class="facts">
+      <div class="fact"><b>Suara</b><span>catat tanpa ngetik</span></div>
+      <div class="fact"><b>Scan</b><span>struk jadi transaksi</span></div>
+      <div class="fact"><b>NFC</b><span>cek saldo e-money</span></div>
+    </div>
+    <div class="buy-row">
+      <a class="btn primary" href="https://lynk.id/senzwh/0w7dzzkooz2r" target="_blank" rel="noopener">Beli Sekarang — Rp15.000</a>
+      <a class="heart" href="#toko-ssrspace" aria-label="Detail SSR Space">♡</a>
+    </div>
+    <div class="rows">
+      <a class="row" href="https://lynk.id/senzwh/jxyzd1w94761" target="_blank" rel="noopener">
+        <img src="./icon-kasirteh.webp" alt="Kasir Teh" width="44" height="44" loading="lazy" decoding="async">
+        <span class="row-text"><b>Kasir Teh</b><span>POS + QRIS buat warung es teh</span></span>
+        <span class="row-price">Rp9.900</span><span class="chev">›</span>
+      </a>
+      <a class="row" href="https://lynk.id/senzwh/10rz5jwj3e5g" target="_blank" rel="noopener">
+        <img src="./icon-bundle.webp" alt="Bundle Motion Graphics" width="44" height="44" loading="lazy" decoding="async">
+        <span class="row-text"><b>Bundle Motion Graphics</b><span>Skill + tutorial video edukasi</span></span>
+        <span class="row-price">Rp14.900</span><span class="chev">›</span>
+      </a>
+      <a class="row" href="https://invwed.pos-ssr.site" target="_blank" rel="noopener">
+        <img src="./icon-undanganku.webp" alt="UndanganKu Studio" width="44" height="44" loading="lazy" decoding="async">
+        <span class="row-text"><b>UndanganKu Studio</b><span>66 template undangan digital</span></span>
+        <span class="row-price">Mulai Rp0</span><span class="chev">›</span>
+      </a>
+    </div>
+  </article>
+</header>
+
+<main>
+<section id="toko">
+  <div class="sec-head"><div><p class="eyebrow">ETALASE</p><h2 class="title">Produk Pilihan</h2></div>
+  <a class="see-all" href="https://lynk.id/senzwh" target="_blank" rel="noopener">Lihat Semua &gt;</a></div>
+  <p class="sec-sub">Semua dibeli lewat Lynk.id — bayar sekali, file langsung dikirim ke kamu.</p>
+  <nav class="menu" aria-label="Menu produk">
+    <a href="#toko-ssrspace">SSR Space · <b>Rp15.000</b></a>
+    <a href="#toko-kasirteh">Kasir Teh · <b>Rp9.900</b></a>
+    <a href="#toko-bundle">Bundle Motion Graphics SSR · <b>Rp14.900</b></a>
+  </nav>
+  <div class="grid">
+
+    <article class="card" id="toko-ssrspace">
+      <div class="card-top">
+        <img class="card-icon" src="./icon-ssrspace.webp" alt="SSR Space" width="64" height="64" loading="lazy" decoding="async">
+        <div class="card-id"><span class="cat">APLIKASI KEUANGAN</span><h3>SSR Space</h3>
+        <p>Catat keuangan per dompet pakai suara, scan struk, widget, dan NFC e-money.</p></div>
+        <span class="price"><i></i>Rp15.000</span>
       </div>
-    </div>
-
-    <div class="showcase reveal" aria-label="Produk rekomendasi">
-      <span class="float-chip fc-aman">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>
-        <span>Bayar sekali<br>File langsung</span>
-      </span>
-      <span class="float-chip fc-file">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5z"/></svg>
-        <span>Tanpa<br>langganan</span>
-      </span>
-      <div class="show-top">
-        <img class="show-icon" src="./icon-ssrspace.webp" alt="Ikon SSR Space — kucing berkacamata" width="88" height="88" decoding="async">
-        <div class="show-id">
-          <span class="cat">♛ REKOMENDASI</span>
-          <h2>SSR Space
-            <svg class="verified" viewBox="0 0 24 24" aria-label="Produk unggulan"><path fill="#0a6cff" d="M12 1.8 14.5 4l3.2-.3 1 3.1 2.9 1.4-1.3 3 1.3 3-2.9 1.4-1 3.1-3.2-.3L12 20.6 9.5 18.4l-3.2.3-1-3.1L2.4 14.2l1.3-3-1.3-3 2.9-1.4 1-3.1 3.2.3z"/><path fill="#fff" d="m10.6 15.6-2.7-2.7 1.4-1.4 1.3 1.3 4.1-4.1 1.4 1.4z"/></svg>
-          </h2>
-          <p>Catat keuangan per dompet pakai suara, scan struk, widget, dan NFC e-money.</p>
-        </div>
-        <span class="price black">Rp15.000</span>
+      <div class="tags"><span class="tag">Suara</span><span class="tag">Scan struk</span><span class="tag">NFC</span></div>
+      <details><summary>Lihat detail</summary><ul>
+        <li><strong>Per dompet</strong> — pemasukan &amp; pengeluaran tercatat rapi, nggak kecampur.</li>
+        <li><strong>Laporan rapi</strong> — per hari, minggu, bulan, sampai tahun.</li>
+        <li><strong>Suara + scan struk</strong> — ngomong atau foto struk, transaksi tercatat sendiri.</li>
+        <li><strong>Widget + NFC e-money</strong> — catat dari layar utama, cek saldo tinggal tempel.</li>
+        <li><strong>Enak dilihat</strong> — tampilan monokrom bersih, angka gampang dibaca.</li>
+        <li><strong>File APK</strong> — beli sekali, langsung bisa diunduh.</li>
+      </ul></details>
+      <div class="card-foot">
+        <a class="btn primary" href="https://lynk.id/senzwh/0w7dzzkooz2r" target="_blank" rel="noopener">Beli di Lynk.id — Rp15.000 →</a>
+        <a class="chev-btn" href="https://lynk.id/senzwh/0w7dzzkooz2r" target="_blank" rel="noopener" aria-label="Beli SSR Space">›</a>
       </div>
-      <div class="show-facts">
-        <div class="fact"><b>Suara</b><span>catat tanpa ngetik</span></div>
-        <div class="fact"><b>Scan</b><span>struk jadi transaksi</span></div>
-        <div class="fact"><b>NFC</b><span>cek saldo e-money</span></div>
+    </article>
+
+    <article class="card" id="toko-kasirteh">
+      <div class="card-top">
+        <img class="card-icon" src="./icon-kasirteh.webp" alt="Kasir Teh" width="64" height="64" loading="lazy" decoding="async">
+        <div class="card-id"><span class="cat">POS &amp; KASIR</span><h3>Kasir Teh</h3>
+        <p>Aplikasi kasir + keuangan buat warung es teh — POS tunai + QRIS, tutup shift, stok gudang.</p></div>
+        <span class="price"><i></i>Rp9.900</span>
       </div>
-      <div class="show-cta">
-        <a class="btn primary" href="https://lynk.id/senzwh/0w7dzzkooz2r" target="_blank" rel="noopener">Beli Sekarang — Rp15.000</a>
-        <a class="heart" href="#toko-ssrspace" aria-label="Lihat detail SSR Space">♡</a>
+      <div class="tags"><span class="tag">POS</span><span class="tag">QRIS</span><span class="tag">Offline</span></div>
+      <details><summary>Lihat detail</summary><ul>
+        <li><strong>POS tunai + QRIS</strong> — dua cara bayar dalam satu aplikasi.</li>
+        <li><strong>Tutup shift &amp; Kelola Kasir</strong> — kasir tercatat per shift, selisih ketahuan.</li>
+        <li><strong>Stok gudang</strong> — stok warung kepantau, nggak tebak-tebakan.</li>
+        <li><strong>Database lokal</strong> — data di HP sendiri, tanpa langganan bulanan.</li>
+        <li><strong>Bebas penuh</strong> — setelah dibeli, file ini sepenuhnya milik pembeli: bebas dipakai, diubah, atau dibagikan dengan cara apa pun.</li>
+      </ul></details>
+      <div class="card-foot"><span class="strike">Harga coret <s>Rp25.000</s></span>
+        <a class="btn primary" href="https://lynk.id/senzwh/jxyzd1w94761" target="_blank" rel="noopener">Beli — Rp9.900 →</a>
+        <a class="chev-btn" href="https://lynk.id/senzwh/jxyzd1w94761" target="_blank" rel="noopener" aria-label="Beli Kasir Teh">›</a>
       </div>
-      <div class="show-rows">
-        <a class="show-row" href="https://lynk.id/senzwh/jxyzd1w94761" target="_blank" rel="noopener">
-          <img src="./icon-kasirteh.webp" alt="" width="44" height="44" loading="lazy" decoding="async">
-          <span class="sr-text"><b>Kasir Teh</b><span>POS + QRIS buat warung es teh</span></span>
-          <span class="sr-price">Rp9.900</span><span class="chev" aria-hidden="true">›</span>
-        </a>
-        <a class="show-row" href="https://lynk.id/senzwh/10rz5jwj3e5g" target="_blank" rel="noopener">
-          <img src="./icon-bundle.webp" alt="" width="44" height="44" loading="lazy" decoding="async">
-          <span class="sr-text"><b>Bundle Motion Graphics</b><span>Skill + tutorial video edukasi</span></span>
-          <span class="sr-price">Rp14.900</span><span class="chev" aria-hidden="true">›</span>
-        </a>
-        <a class="show-row" href="https://invwed.pos-ssr.site" target="_blank" rel="noopener">
-          <img src="./icon-undanganku.webp" alt="" width="44" height="44" loading="lazy" decoding="async">
-          <span class="sr-text"><b>UndanganKu Studio</b><span>66 template undangan digital</span></span>
-          <span class="sr-price">Mulai Rp0</span><span class="chev" aria-hidden="true">›</span>
-        </a>
+    </article>
+
+    <article class="card" id="toko-bundle">
+      <div class="card-top">
+        <img class="card-icon" src="./icon-bundle.webp" alt="Bundle Motion Graphics SSR" width="64" height="64" loading="lazy" decoding="async">
+        <div class="card-id"><span class="cat">MOTION GRAPHICS</span><h3>Bundle Motion Graphics SSR</h3>
+        <p>Skill Claude v5 + tutorial + workflow buat video edukasi gaya SSR.</p></div>
+        <span class="price"><i></i>Rp14.900</span>
       </div>
-    </div>
-  </header>
-
-  <section id="toko" aria-labelledby="toko-judul">
-    <div class="feat-head">
-      <h2 id="toko-judul">Produk Pilihan</h2>
-      <a class="feat-all" href="https://lynk.id/senzwh" target="_blank" rel="noopener">Lihat Semua &gt;</a>
-    </div>
-    <p class="sec-sub">Semua dibeli lewat Lynk.id — bayar sekali, file langsung dikirim.</p>
-    <nav class="menu-pills" aria-label="Menu produk">
-      <a href="#toko-ssrspace">SSR Space · <b>Rp15.000</b></a>
-      <a href="#toko-kasirteh">Kasir Teh · <b>Rp9.900</b></a>
-      <a href="#toko-bundle">Bundle Motion Graphics SSR · <b>Rp14.900</b></a>
-    </nav>
-    <div class="grid">
-
-      <article class="card reveal" id="toko-ssrspace">
-        <div class="prod-row">
-          <img class="prod-icon" src="./icon-ssrspace.webp" alt="Ikon SSR Space" width="84" height="84" loading="lazy" decoding="async">
-          <div class="prod-main">
-            <span class="cat">APLIKASI KEUANGAN</span>
-            <h3>SSR Space</h3>
-            <p>Catat keuangan per dompet pakai suara, scan struk, widget, dan NFC e-money.</p>
-            <div class="tags"><span class="tag">Suara</span><span class="tag">Scan struk</span><span class="tag">NFC</span></div>
-          </div>
-          <span class="price">Rp15.000</span>
-        </div>
-        <details>
-          <summary>Lihat detail</summary>
-          <ul>
-            <li><strong>Per dompet</strong> — pemasukan &amp; pengeluaran tercatat rapi per dompet, nggak kecampur.</li>
-            <li><strong>Laporan rapi</strong> — lihat pemasukan vs pengeluaran per hari, minggu, bulan, sampai tahun.</li>
-            <li><strong>Catat pakai suara + scan struk</strong> — ngomong atau foto struk, transaksi tercatat sendiri.</li>
-            <li><strong>Widget + NFC e-money</strong> — catat cepat dari layar utama, cek saldo kartu tinggal tempel.</li>
-            <li><strong>Enak dilihat</strong> — tampilan monokrom bersih, angka gampang dibaca, nggak bikin pusing.</li>
-            <li><strong>File APK</strong> — beli sekali, file APK Android langsung bisa diunduh.</li>
-          </ul>
-        </details>
-        <div class="card-foot">
-          <a class="btn primary" href="https://lynk.id/senzwh/0w7dzzkooz2r" target="_blank" rel="noopener">Beli di Lynk.id — Rp15.000 →</a>
-          <a class="chev-btn" href="https://lynk.id/senzwh/0w7dzzkooz2r" target="_blank" rel="noopener" aria-label="Beli SSR Space">›</a>
-        </div>
-      </article>
-
-      <article class="card reveal" id="toko-kasirteh">
-        <div class="prod-row">
-          <img class="prod-icon" src="./icon-kasirteh.webp" alt="Ikon Kasir Teh" width="84" height="84" loading="lazy" decoding="async">
-          <div class="prod-main">
-            <span class="cat">POS &amp; KASIR</span>
-            <h3>Kasir Teh</h3>
-            <p>POS tunai + QRIS buat warung es teh, tutup shift, dan stok gudang.</p>
-            <div class="tags"><span class="tag">POS</span><span class="tag">QRIS</span><span class="tag">Offline</span></div>
-          </div>
-          <span class="price">Rp9.900</span>
-        </div>
-        <details>
-          <summary>Lihat detail</summary>
-          <ul>
-            <li><strong>POS tunai + QRIS</strong> — terima pembayaran tunai dan QRIS dalam satu aplikasi.</li>
-            <li><strong>Tutup shift &amp; Kelola Kasir</strong> — kasir tercatat per shift, selisih ketahuan.</li>
-            <li><strong>Stok gudang</strong> — stok warung kepantau, nggak tebak-tebakan.</li>
-            <li><strong>Database lokal</strong> — data di HP sendiri, tanpa langganan bulanan.</li>
-            <li><strong>Bebas penuh</strong> — setelah dibeli, file ini sepenuhnya milik pembeli: bebas dipakai, diubah, atau dibagikan dengan cara apa pun.</li>
-          </ul>
-        </details>
-        <div class="card-foot">
-          <p class="strike">Harga coret <s>Rp25.000</s></p>
-          <a class="btn primary" href="https://lynk.id/senzwh/jxyzd1w94761" target="_blank" rel="noopener">Beli di Lynk.id — Rp9.900 →</a>
-          <a class="chev-btn" href="https://lynk.id/senzwh/jxyzd1w94761" target="_blank" rel="noopener" aria-label="Beli Kasir Teh">›</a>
-        </div>
-      </article>
-
-      <article class="card reveal" id="toko-bundle">
-        <div class="prod-row">
-          <img class="prod-icon" src="./icon-bundle.webp" alt="Ikon Bundle Motion Graphics" width="84" height="84" loading="lazy" decoding="async">
-          <div class="prod-main">
-            <span class="cat">MOTION GRAPHICS</span>
-            <h3>Bundle Motion Graphics SSR</h3>
-            <p>Skill Claude v5 + tutorial + workflow buat video edukasi gaya SSR.</p>
-            <div class="tags"><span class="tag">Skill Claude</span><span class="tag">Tutorial</span><span class="tag">Workflow</span></div>
-          </div>
-          <span class="price">Rp14.900</span>
-        </div>
-        <details>
-          <summary>Lihat detail</summary>
-          <ul>
-            <li><strong>Skill Claude v5</strong> — skill motion graphics buat Claude, siap pakai.</li>
-            <li><strong>Tutorial lengkap</strong> — dari cari ide, nulis naskah, sampai video jadi.</li>
-            <li><strong>Workflow SenzSpace</strong> — cara kerja yang dipakai tiap hari buat produksi.</li>
-            <li><strong>Video edukasi</strong> — gaya visual SSR yang konsisten, bukan asal tempel.</li>
-            <li><strong>Bebas penuh</strong> — setelah dibeli, file ini sepenuhnya milik pembeli: bebas dipakai, diubah, atau dibagikan dengan cara apa pun.</li>
-          </ul>
-        </details>
-        <div class="card-foot">
-          <a class="btn primary" href="https://lynk.id/senzwh/10rz5jwj3e5g" target="_blank" rel="noopener">Beli di Lynk.id — Rp14.900 →</a>
-          <a class="chev-btn" href="https://lynk.id/senzwh/10rz5jwj3e5g" target="_blank" rel="noopener" aria-label="Beli Bundle Motion Graphics">›</a>
-        </div>
-      </article>
-    </div>
-    <p class="all-link"><a href="https://lynk.id/senzwh" target="_blank" rel="noopener">Lihat semua di lynk.id/senzwh →</a> · <a href="#belajar">Ebook trading ada di bawah — Belajar Trading Bareng ↓</a></p>
-  </section>
-
-  <section id="proyek" aria-labelledby="proyek-judul">
-    <div class="sec-head">
-      <p class="sec-label">PROYEK UTAMA</p>
-      <h2 id="proyek-judul">Enam yang paling aktif dirawat.</h2>
-      <p>Saring per kategori — semuanya mulai dari masalah nyata sehari-hari: selisih kas, laci yang nggak cocok, stok yang susah dicek.</p>
-    </div>
-    <div class="filters" role="group" aria-label="Saring proyek">
-      <button class="chip" type="button" data-filter="all" aria-pressed="true">Semua</button>
-      <button class="chip" type="button" data-filter="app" aria-pressed="false">Aplikasi</button>
-      <button class="chip" type="button" data-filter="bot" aria-pressed="false">Bot &amp; Otomasi</button>
-      <button class="chip" type="button" data-filter="ai" aria-pressed="false">AI &amp; Konten</button>
-    </div>
-    <div class="grid" id="proyek-grid">
-
-      <article class="card reveal" data-cat="app">
-        <div class="card-top"><div class="id-row"><span class="tile" aria-hidden="true">U</span><h3>UndanganKu Studio</h3></div><span class="status">Live</span></div>
-        <p>Studio bikin undangan pernikahan digital: 66 template premium, editor lengkap, publish jadi link, RSVP + QR check-in, sampai sebar undangan lewat WhatsApp — langsung dari browser, tanpa install.</p>
-        <div class="tags"><span class="tag">Website</span><span class="tag">66 template</span><span class="tag">RSVP + QR check-in</span></div>
-        <details><summary>Lihat proyek</summary>
-          <ul>
-            <li><strong>66 template premium</strong> — Adat, Gen Z, Luxury, Islami, sampai tanpa foto; tiap template mengubah keseluruhan undangan, bukan cuma warna.</li>
-            <li><strong>Editor + preview live</strong> — atur data mempelai, acara, foto, musik, dan transisi; hasilnya langsung kelihatan di HP.</li>
-            <li><strong>RSVP per sesi + QR check-in</strong> — tamu pilih Akad/Resepsi dan dapat QR; di pintu masuk tinggal scan.</li>
-            <li><strong>Sebar Undangan</strong> — daftar tamu, link personal per tamu, kirim lewat WhatsApp, rekap status otomatis.</li>
-            <li><strong>Mulai gratis</strong> — coba dulu Rp0; paket berbayar Rp49.900–Rp129rb sekali bayar.</li>
-          </ul>
-        </details>
-        <div class="card-foot"><a class="btn primary" href="https://invwed.pos-ssr.site/" target="_blank" rel="noopener">Buka UndanganKu Studio →</a></div>
-      </article>
-
-      <article class="card reveal" data-cat="app ai">
-        <div class="card-top"><div class="id-row"><span class="tile dark" aria-hidden="true">S</span><h3>SSR-SPACE</h3></div><span class="status">Live · v2.88.44</span></div>
-        <p>Aplikasi keuangan pribadi monokrom premium: catat per dompet lewat suara, scan struk, widget Catat Cepat, sampai cek saldo e-money pakai NFC. Terkunci PIN + sidik jari.</p>
-        <div class="tags"><span class="tag">Flutter</span><span class="tag">Suara</span><span class="tag">Scan struk</span><span class="tag">NFC e-money</span><span class="tag">Offline-first</span></div>
-        <details><summary>Lihat proyek</summary>
-          <ul>
-            <li><strong>Catat pakai suara</strong> — ngomong aja, langsung jadi transaksi rapi per dompet.</li>
-            <li><strong>Scan struk otomatis</strong> — foto struk, transaksi langsung tercatat.</li>
-            <li><strong>Widget Catat Cepat</strong> — catat pengeluaran, pemasukan, transfer, dan scan langsung dari layar utama.</li>
-            <li><strong>NFC e-money</strong> — tempel kartu, saldo terbaca dan tertaut ke dompetnya.</li>
-            <li><strong>Reminder harian</strong> — pengingat lembut biar nggak ada hari yang kelewat dicatat.</li>
-            <li><strong>Aman</strong> — kunci PIN + sidik jari, offline-first, sinkron cloud belakangan.</li>
-          </ul>
-        </details>
-      </article>
-
-      <article class="card reveal" data-cat="app">
-        <div class="card-top"><div class="id-row"><span class="tile light" aria-hidden="true">L</span><h3>LACI</h3></div><span class="status dim">Dikembangkan</span></div>
-        <p>Pengganti SSR POS yang jauh lebih ringan: aplikasi Android native buat kasir mencatat laci kas sendiri per shift. Jalan 100% offline tanpa backend — buka, catat, beres.</p>
-        <div class="tags"><span class="tag">Kotlin</span><span class="tag">Jetpack Compose</span><span class="tag">Tanpa backend</span></div>
-        <details><summary>Lihat proyek</summary>
-          <ul>
-            <li><strong>Per shift</strong> — kasir mencatat isi laci kasnya sendiri tiap pergantian shift.</li>
-            <li><strong>100% offline</strong> — tanpa backend, tanpa server, data aman di HP kasir.</li>
-            <li><strong>Jauh lebih ringan dari SSR POS</strong> — buka, catat, beres.</li>
-          </ul>
-        </details>
-      </article>
-
-      <article class="card reveal" data-cat="app ai">
-        <div class="card-top"><div class="id-row"><span class="tile" aria-hidden="true">S</span><h3>Senz Browser</h3></div><span class="status">Live</span></div>
-        <p>Browser Android dengan “mesin mod” per situs: ganti warna halaman, hapus banner, ekspor data — plus panel pintar, scraper Tokopedia, dan Karir Toolkit 7 alat.</p>
-        <div class="tags"><span class="tag">Kotlin</span><span class="tag">WebView</span><span class="tag">Mod per situs</span></div>
-        <details><summary>Lihat proyek</summary>
-          <ul>
-            <li><strong>Mesin mod per situs</strong> — ganti warna halaman, hapus banner, ekspor data, tiap situs bisa punya mod sendiri.</li>
-            <li><strong>Panel perintah</strong> — modding halaman cukup pakai perintah bahasa biasa.</li>
-            <li><strong>Scraper Tokopedia</strong> — bawaan buat narik data produk.</li>
-            <li><strong>Karir Toolkit</strong> — 7 alat bantu cari kerja dalam satu browser.</li>
-          </ul>
-        </details>
-      </article>
-
-      <article class="card reveal" data-cat="ai app">
-        <div class="card-top"><div class="id-row"><span class="tile dark" aria-hidden="true">D</span><h3>DeepSeek Harness</h3></div><span class="status">Live · vc331</span></div>
-        <p>Aplikasi agent Android: tool-calling, Artifacts, worker device-as-server, dan memori ber-provenance.</p>
-        <div class="tags"><span class="tag">Kotlin</span><span class="tag">Tool-calling</span><span class="tag">Artifacts</span></div>
-        <details><summary>Lihat proyek</summary>
-          <ul>
-            <li><strong>Tool-calling</strong> — agent ngerjain tugas, buka aplikasi, kelola file, bikin dokumen.</li>
-            <li><strong>Artifacts</strong> — bikin halaman &amp; dokumen langsung dari chat.</li>
-            <li><strong>Device-as-server</strong> — worker jalan sendiri, tanpa server terpisah.</li>
-            <li><strong>Memori ber-provenance</strong> — tiap fakta yang diingat bisa dilacak sumbernya dan dikoreksi.</li>
-          </ul>
-        </details>
-      </article>
-
-      <article class="card reveal" data-cat="app bot">
-        <div class="card-top"><div class="id-row"><span class="tile light" aria-hidden="true">P</span><h3>SSR-POS</h3></div><span class="status">Live · arm64</span></div>
-        <p>Sistem POS kasir — frontend Capacitor, backend di HP. Catat transaksi dan pantau selisih kas langsung dari HP Android 64-bit, tanpa server terpisah.</p>
-        <div class="tags"><span class="tag">Capacitor</span><span class="tag">Android</span><span class="tag">arm64-v8a</span></div>
-        <details><summary>Lihat proyek</summary>
-          <ul>
-            <li><strong>Frontend Capacitor</strong> — antarmuka kasir jalan sebagai aplikasi Android.</li>
-            <li><strong>Backend di HP</strong> — server FastAPI auto-start tiap HP nyala, sembuh sendiri kalau crash.</li>
-            <li><strong>arm64 only</strong> — khusus HP Android 64-bit (hampir semua HP modern); HP 32-bit/x86 tidak bisa.</li>
-            <li><strong>CI hijau</strong> — Build APK + E2E + Native semua sukses, commit 4991bbf di main.</li>
-          </ul>
-        </details>
-        <div class="card-foot">
-          <a class="btn dark" href="./SSR-POS-capacitor-arm64-20261202.apk" download>Download APK ↓</a>
-        </div>
-        <p class="meta">arm64 only · 11 MB · build 2 Des 2026 · CI hijau</p>
-      </article>
-    </div>
-  </section>
-
-  <section aria-label="Download publik">
-    <div class="download reveal">
-      <div>
-        <p class="dl-label">DOWNLOAD PUBLIK</p>
-        <h3>DeepSeek Harness — Pure</h3>
-        <p>Aplikasi agent Android, build Pure terbaru. Tool-calling, Artifacts, worker device-as-server, memori ber-provenance.</p>
-        <p class="dl-meta">vc331 · 4.48.9.165 · APK 14,2 MB · Android</p>
+      <div class="tags"><span class="tag">Skill Claude</span><span class="tag">Tutorial</span><span class="tag">Workflow</span></div>
+      <details><summary>Lihat detail</summary><ul>
+        <li><strong>Skill Claude v5</strong> — skill motion graphics siap pakai.</li>
+        <li><strong>Tutorial lengkap</strong> — dari cari ide, nulis naskah, sampai video jadi.</li>
+        <li><strong>Workflow SenzSpace</strong> — cara kerja produksi tiap hari.</li>
+        <li><strong>Video edukasi</strong> — gaya visual SSR yang konsisten.</li>
+        <li><strong>Bebas penuh</strong> — setelah dibeli, file ini sepenuhnya milik pembeli: bebas dipakai, diubah, atau dibagikan dengan cara apa pun.</li>
+      </ul></details>
+      <div class="card-foot">
+        <a class="btn primary" href="https://lynk.id/senzwh/10rz5jwj3e5g" target="_blank" rel="noopener">Beli di Lynk.id — Rp14.900 →</a>
+        <a class="chev-btn" href="https://lynk.id/senzwh/10rz5jwj3e5g" target="_blank" rel="noopener" aria-label="Beli Bundle Motion Graphics">›</a>
       </div>
-      <div class="dl-action">
-        <a class="btn primary" href="./Harness-v4.48.9.165-pure.apk" download>Download APK ↓</a>
-        <p class="dl-note">MD5: fa05fb3b…370d9<br>Install manual: izinkan “sumber tak dikenal”.</p>
-      </div>
-    </div>
-  </section>
+    </article>
+  </div>
+  <p class="more"><a href="https://lynk.id/senzwh" target="_blank" rel="noopener">Lihat semua di lynk.id/senzwh →</a> · <a href="#belajar">Ebook trading di bawah ↓</a></p>
+</section>
 
-  <section id="lab" aria-labelledby="lab-judul">
-    <div class="sec-head">
-      <p class="sec-label">DARI LAB</p>
-      <h2 id="lab-judul">Sistem &amp; bot lainnya.</h2>
-      <p>Yang jalan di belakang layar: bot yang jaga grup dan stok toko, studio produksi, sampai rak buku digital.</p>
-    </div>
-    <div class="grid">
-      <article class="card reveal">
-        <div class="card-top"><h3>Studio Dubbing Senzwh</h3><span class="status dim">Studio</span></div>
-        <p>Web app booth dubbing + kantor produksi virtual: 6 agent — naskah, animasi, audio, render, publish, analis data.</p>
-        <p class="meta">6 agent · Remotion</p>
-      </article>
-      <article class="card reveal">
-        <div class="card-top"><h3>Klikbot</h3><span class="status">Live</span></div>
-        <p>Bot Telegram buat cek stok Klik Indomaret secara real-time. Jalan 24/7 dengan watchdog yang ngejagain dia tetap hidup.</p>
-        <p class="meta">Telegram · 24/7</p>
-      </article>
-      <article class="card reveal">
-        <div class="card-top"><h3>Bot WhatsApp Toko</h3><span class="status dim">Bertahap</span></div>
-        <p>Bot monitoring tim toko: laporan selisih kas, BAP, promo, member, display, rekap harian dan handover shift.</p>
-        <p class="meta">WhatsApp · porting Telegram</p>
-      </article>
-      <article class="card reveal">
-        <div class="card-top"><h3>Ebook Pria Satu Persen</h3><span class="status dim">Privat</span></div>
-        <p>Rak buku digital pribadi: 7 buku pengembangan diri yang terstruktur jadi 883 bagian enak dibaca dari HP — ada pencarian, bookmark, mode gelap, dan progres baca yang kesimpen.</p>
-        <p class="meta">Privat · tidak dijual</p>
-      </article>
-    </div>
-  </section>
+<section id="proyek">
+  <p class="eyebrow">PROYEK UTAMA</p>
+  <h2 class="title">Enam yang paling aktif dirawat.</h2>
+  <p class="sec-sub">Semuanya mulai dari masalah nyata: selisih kas, laci yang nggak cocok, stok yang susah dicek.</p>
+  <div class="filters" role="group" aria-label="Saring proyek">
+    <button class="chip" type="button" data-filter="all" aria-pressed="true">Semua</button>
+    <button class="chip" type="button" data-filter="app" aria-pressed="false">Aplikasi</button>
+    <button class="chip" type="button" data-filter="bot" aria-pressed="false">Bot &amp; Otomasi</button>
+    <button class="chip" type="button" data-filter="ai" aria-pressed="false">AI &amp; Konten</button>
+  </div>
+  <div class="grid">
 
-  <section id="konten" aria-labelledby="konten-judul">
-    <div class="sec-head"><p class="sec-label" id="konten-judul">KONTEN</p></div>
-    <div class="channel reveal">
-      <h3><a href="https://www.youtube.com/@senzwh_" target="_blank" rel="noopener">YouTube @senzwh_</a></h3>
-      <p>Seri POV finansial yang relate sama ekonomi Indonesia: gaji, inflasi, dan keputusan uang sehari-hari — diceritain pakai maskot dan suara khas channel. Serinya sudah sampai EP57.</p>
-      <div class="stats">
-        <div class="stat"><b>Long</b><span>Video panjang POV</span></div>
-        <div class="stat"><b>Shorts</b><span>Potongan vertikal</span></div>
-        <div class="stat"><b>EP57</b><span>POV kartun · dubbing sendiri</span></div>
+    <article class="card" data-cat="app ai">
+      <div class="card-top">
+        <img class="card-icon" src="./icon-undanganku.webp" alt="UndanganKu Studio" width="64" height="64" loading="lazy" decoding="async">
+        <div class="card-id"><h3>UndanganKu Studio</h3>
+        <p>Undangan pernikahan digital: 66 template premium, editor lengkap, publish jadi link, RSVP + QR check-in, sebar lewat WhatsApp — dari browser, tanpa install.</p></div>
+        <span class="badge-live"><i></i>Live</span>
       </div>
-    </div>
-  </section>
+      <div class="tags"><span class="tag">Website</span><span class="tag">66 template</span><span class="tag">RSVP + QR</span></div>
+      <details><summary>Lihat proyek</summary><ul>
+        <li><strong>66 template premium</strong> — Adat, Gen Z, Luxury, Islami, sampai tanpa foto.</li>
+        <li><strong>Editor + preview live</strong> — atur mempelai, acara, foto, musik; hasil langsung kelihatan di HP.</li>
+        <li><strong>RSVP per sesi + QR check-in</strong> — tamu pilih Akad/Resepsi, di pintu tinggal scan.</li>
+        <li><strong>Sebar Undangan</strong> — link personal per tamu lewat WhatsApp, rekap otomatis.</li>
+        <li><strong>Mulai gratis</strong> — coba dulu Rp0; berbayar Rp49.900–Rp129rb sekali bayar.</li>
+      </ul>
+      <a class="link" href="https://invwed.pos-ssr.site/" target="_blank" rel="noopener">Buka UndanganKu Studio →</a></details>
+    </article>
 
-  <section id="belajar" aria-labelledby="belajar-judul">
-    <div class="sec-head">
-      <p class="sec-label">BELAJAR TRADING BARENG</p>
-      <h2 id="belajar-judul">Belajar trading bareng.</h2>
-      <p>Sendy juga lagi belajar trading dari nol. Dua ebook ini fondasi belajarnya — mau belajar bareng, mulai dari sini.</p>
-    </div>
-    <div class="grid">
-      <article class="card reveal">
-        <div class="card-top"><div class="id-row"><span class="tile" aria-hidden="true">T</span><h3>Sekolah Trading Crypto</h3></div><span class="price">Rp7.900</span></div>
-        <p>Ebook 110 halaman — belajar trading crypto dari nol, full Bahasa Indonesia, buat pemula yang baru mau mulai.</p>
-        <div class="tags"><span class="tag">Ebook</span><span class="tag">110 halaman</span><span class="tag">Pemula</span></div>
-        <details><summary>Lihat detail</summary>
-          <ul>
-            <li><strong>Dari nol</strong> — nggak perlu pengalaman trading sama sekali.</li>
-            <li><strong>110 halaman</strong> — materi runtut dari dasar, bukan cuplikan.</li>
-            <li><strong>Bahasa Indonesia</strong> — penjelasan gampang dipahami, tanpa istilah berbelit.</li>
-            <li><strong>Buat pemula</strong> — yang baru mau mulai dan pengen fondasi yang benar.</li>
-            <li><strong>Bebas penuh</strong> — setelah dibeli, file ini sepenuhnya milik pembeli: bebas dipakai, diubah, atau dibagikan dengan cara apa pun.</li>
-          </ul>
-        </details>
-        <div class="card-foot"><a class="btn primary" href="https://lynk.id/senzwh/237zqdpmvk09" target="_blank" rel="noopener">Beli di Lynk.id — Rp7.900 →</a></div>
-      </article>
-      <article class="card reveal">
-        <div class="card-top"><div class="id-row"><span class="tile dark" aria-hidden="true">P</span><h3>Panduan Bedah Akademi Crypto</h3></div><span class="price">Rp7.900</span></div>
-        <p>Study guide 50 halaman — bedah akademi crypto langkah demi langkah, ringkas dan terstruktur.</p>
-        <div class="tags"><span class="tag">Study Guide</span><span class="tag">50 halaman</span><span class="tag">Terstruktur</span></div>
-        <details><summary>Lihat detail</summary>
-          <ul>
-            <li><strong>Bedah akademi</strong> — dibongkar bagian per bagian sampai paham.</li>
-            <li><strong>50 halaman</strong> — ringkas, langsung ke intinya, nggak bertele-tele.</li>
-            <li><strong>Terstruktur</strong> — urut langkahnya, gampang diikuti dari awal.</li>
-            <li><strong>Sebelum terjun</strong> — pahami dulu, baru mulai, biar nggak asal ikut-ikutan.</li>
-            <li><strong>Bebas penuh</strong> — setelah dibeli, file ini sepenuhnya milik pembeli: bebas dipakai, diubah, atau dibagikan dengan cara apa pun.</li>
-          </ul>
-        </details>
-        <div class="card-foot"><a class="btn primary" href="https://lynk.id/senzwh/xjd95yoqj9dy" target="_blank" rel="noopener">Beli di Lynk.id — Rp7.900 →</a></div>
-      </article>
-    </div>
-  </section>
+    <article class="card" data-cat="app ai">
+      <div class="card-top">
+        <img class="card-icon" src="./icon-ssrspace.webp" alt="SSR-SPACE" width="64" height="64" loading="lazy" decoding="async">
+        <div class="card-id"><h3>SSR-SPACE</h3>
+        <p>Keuangan pribadi monokrom premium: suara, scan struk, widget Catat Cepat, NFC e-money. Terkunci PIN + sidik jari.</p></div>
+        <span class="badge-live"><i></i>v2.88.44</span>
+      </div>
+      <div class="tags"><span class="tag">Flutter</span><span class="tag">Suara</span><span class="tag">Scan struk</span><span class="tag">NFC</span><span class="tag">Offline-first</span></div>
+      <details><summary>Lihat proyek</summary><ul>
+        <li><strong>Catat pakai suara</strong> — ngomong aja, jadi transaksi rapi per dompet.</li>
+        <li><strong>Scan struk otomatis</strong> — foto struk, langsung tercatat.</li>
+        <li><strong>Widget Catat Cepat</strong> — dari layar utama, tanpa buka aplikasi.</li>
+        <li><strong>NFC e-money</strong> — tempel kartu, saldo terbaca dan tertaut.</li>
+        <li><strong>Aman</strong> — PIN + sidik jari, offline-first, sinkron cloud belakangan.</li>
+      </ul></details>
+    </article>
 
-  <section id="kontak" aria-labelledby="kontak-judul">
-    <div class="sec-head"><p class="sec-label" id="kontak-judul">TENTANG &amp; KONTAK</p></div>
-    <div class="about">
-      <div class="reveal">
-        <h3>Cara kerjanya.</h3>
-        <p class="about-desc">Setiap produk di sini mulai dari masalah nyata, dibangun bertahap, diuji di HP beneran, lalu dirawat terus. Nggak ada tim besar, nggak ada modal gede — yang ada konsistensi dan sistem yang nggak ditinggal habis rilis.</p>
-        <p class="stack-label">STACK YANG DIPAKAI</p>
-        <div class="tags">
-          <span class="tag">Kotlin</span><span class="tag">Jetpack Compose</span><span class="tag">Flutter</span>
-          <span class="tag">Python · FastAPI</span><span class="tag">Node.js</span><span class="tag">Remotion</span>
-          <span class="tag">Whisper</span><span class="tag">Bot Telegram</span><span class="tag">Bot WhatsApp</span>
-        </div>
+    <article class="card" data-cat="app">
+      <div class="card-top">
+        <img class="card-icon" src="./icon-laci.webp" alt="LACI" width="64" height="64" loading="lazy" decoding="async">
+        <div class="card-id"><h3>LACI</h3>
+        <p>Kasir mencatat laci kas sendiri per shift. Android native, 100% offline tanpa backend — buka, catat, beres.</p></div>
+        <span class="badge-live dim"><i></i>Dikembangkan</span>
       </div>
-      <div class="contact reveal">
-        <p class="contact-eyebrow">KONTAK</p>
-        <h3>Hubungi Sendy di</h3>
-        <p class="contact-sub">Paling cepat dibalas lewat WhatsApp. Sisanya buat lihat produk dan prosesnya.</p>
-        <a class="contact-row wa" href="https://wa.me/62895377201804?text=Halo%20Sendy%2C%20gua%20mau%20ngobrol%20soal%20aplikasi%20custom." target="_blank" rel="noopener">
-          <span class="c-tile wa-tile"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg></span>
-          <span class="c-text"><span class="c-name">WhatsApp</span><span class="c-desc">Chat langsung, paling cepat</span></span>
-          <span class="c-go">Chat →</span>
-        </a>
-        <a class="contact-row" href="https://www.youtube.com/@senzwh_" target="_blank" rel="noopener">
-          <span class="c-tile" aria-hidden="true">▶</span>
-          <span class="c-text"><span class="c-name">YouTube</span><span class="c-desc">@senzwh_</span></span>
-          <span class="chev" aria-hidden="true">›</span>
-        </a>
-        <a class="contact-row" href="https://www.instagram.com/senzwh_" target="_blank" rel="noopener">
-          <span class="c-tile dark" aria-hidden="true">◎</span>
-          <span class="c-text"><span class="c-name">Instagram</span><span class="c-desc">@senzwh_</span></span>
-          <span class="chev" aria-hidden="true">›</span>
-        </a>
-        <a class="contact-row" href="https://www.threads.net/@senzwh_" target="_blank" rel="noopener">
-          <span class="c-tile" aria-hidden="true">@</span>
-          <span class="c-text"><span class="c-name">Threads</span><span class="c-desc">@senzwh_</span></span>
-          <span class="chev" aria-hidden="true">›</span>
-        </a>
-        <a class="contact-row" href="https://github.com/Sendysyah27" target="_blank" rel="noopener">
-          <span class="c-tile dark" aria-hidden="true">&lt;/&gt;</span>
-          <span class="c-text"><span class="c-name">GitHub</span><span class="c-desc">Sendysyah27</span></span>
-          <span class="chev" aria-hidden="true">›</span>
-        </a>
-      </div>
-    </div>
+      <div class="tags"><span class="tag">Kotlin</span><span class="tag">Jetpack Compose</span><span class="tag">Tanpa backend</span></div>
+      <details><summary>Lihat proyek</summary><ul>
+        <li><strong>Per shift</strong> — isi laci tercatat tiap pergantian shift.</li>
+        <li><strong>100% offline</strong> — data aman di HP kasir.</li>
+        <li><strong>Jauh lebih ringan</strong> dari SSR POS.</li>
+      </ul></details>
+    </article>
 
-    <div class="cta-banner reveal">
-      <div>
-        <h3>Butuh aplikasi custom?</h3>
-        <p>Ceritain kebutuhan lu, kita bangun bareng sampai jalan.</p>
+    <article class="card" data-cat="app ai">
+      <div class="card-top">
+        <img class="card-icon" src="./icon-senzbrowser.webp" alt="Senz Browser" width="64" height="64" loading="lazy" decoding="async">
+        <div class="card-id"><h3>Senz Browser</h3>
+        <p>Browser Android dengan mesin mod per situs: ganti warna, hapus banner, ekspor data — plus panel pintar dan Karir Toolkit 7 alat.</p></div>
+        <span class="badge-live"><i></i>Live</span>
       </div>
-      <a class="btn dark" href="https://wa.me/62895377201804?text=Halo%20Sendy%2C%20gua%20mau%20ngobrol%20soal%20aplikasi%20custom." target="_blank" rel="noopener">Ngobrol di WhatsApp →</a>
-    </div>
-  </section>
-</main>
+      <div class="tags"><span class="tag">Kotlin</span><span class="tag">WebView</span><span class="tag">Mod per situs</span></div>
+      <details><summary>Lihat proyek</summary><ul>
+        <li><strong>Mesin mod per situs</strong> — tiap situs bisa punya mod sendiri.</li>
+        <li><strong>Panel perintah</strong> — cukup pakai bahasa biasa.</li>
+        <li><strong>Scraper Tokopedia</strong> — narik data produk.</li>
+        <li><strong>Karir Toolkit</strong> — 7 alat bantu cari kerja.</li>
+      </ul></details>
+    </article>
+
+    <article class="card" data-cat="app ai bot">
+      <div class="card-top">
+        <img class="card-icon" src="./icon-harness.webp" alt="DeepSeek Harness" width="64" height="64" loading="lazy" decoding="async">
+        <div class="card-id"><h3>DeepSeek Harness</h3>
+        <p>Aplikasi agent Android: tool-calling, Artifacts, worker device-as-server, memori ber-provenance.</p></div>
+        <span class="badge-live"><i></i>vc331</span>
+      </div>
+      <div class="tags"><span class="tag">Kotlin</span><span class="tag">Tool-calling</span><span class="tag">Artifacts</span></div>
+      <details><summary>Lihat proyek</summary><ul>
+        <li><strong>Tool-calling</strong> — ngerjain tugas, buka aplikasi, kelola file.</li>
+        <li><strong>Artifacts</strong> — halaman &amp; dokumen langsung dari chat.</li>
+        <li><strong>Device-as-server</strong> — worker jalan sendiri.</li>
+        <li><strong>Memori ber-provenance</strong> — tiap fakta bisa dilacak sumbernya.</li>
+      </ul></details>
+    </article>
+
+    <article class="card" data-cat="app">
+      <div class="card-top">
+        <img class="card-icon" src="./icon-ssrpos.webp" alt="SSR-POS" width="64" height="64" loading="lazy" decoding="async">
+        <div class="card-id"><h3>SSR-POS</h3>
+        <p>Sistem POS kasir — frontend Capacitor, backend di HP. Pantau selisih kas dari Android 64-bit, tanpa server terpisah.</p></div>
+        <span class="badge-live"><i></i>arm64</span>
+      </div>
+      <div class="tags"><span class="tag">Capacitor</span><span class="tag">Android</span><span class="tag">arm64-v8a</span></div>
+      <details><summary>Lihat proyek</summary><ul>
+        <li><strong>Frontend Capacitor</strong> — antarmuka kasir sebagai aplikasi Android.</li>
+        <li><strong>Backend di HP</strong> — FastAPI auto-start, sembuh sendiri kalau crash.</li>
+        <li><strong>arm64 only</strong> — hampir semua HP modern; 32-bit/x86 tidak bisa.</li>
+      </ul>
+      <a class="link" href="./SSR-POS-capacitor-arm64-20261202.apk" download>Download APK ↓</a>
+      <p class="meta">arm64 only · 11 MB · build 2 Des 2026</p></details>
+    </article>
+  </div>
+</section>
+
+<section>
+  <div class="panel">
+    <p class="eyebrow">DOWNLOAD PUBLIK</p>
+    <h3>DeepSeek Harness — Pure</h3>
+    <p>Build Pure terbaru. Tool-calling, Artifacts, worker device-as-server, memori ber-provenance.</p>
+    <p class="meta">vc331 · 4.48.9.165 · APK 14,2 MB · Android</p>
+    <a class="btn primary" href="./Harness-v4.48.9.165-pure.apk" download>Download APK ↓</a>
+    <p class="note">MD5: fa05fb3b…370d9 · Install manual: izinkan “sumber tak dikenal”.</p>
+  </div>
+</section>
+
+<section id="lab">
+  <p class="eyebrow">DARI LAB</p>
+  <h2 class="title">Sistem &amp; bot lainnya.</h2>
+  <p class="sec-sub">Yang jalan di belakang layar: bot penjaga grup dan stok, studio produksi, sampai rak buku digital.</p>
+  <div class="grid">
+    <article class="card"><div class="card-top">
+      <img class="card-icon" src="./icon-studio.webp" alt="Studio Dubbing Senzwh" width="64" height="64" loading="lazy" decoding="async">
+      <div class="card-id"><h3>Studio Dubbing Senzwh</h3>
+      <p>Booth dubbing + kantor produksi virtual: 6 agent — naskah, animasi, audio, render, publish, analis data.</p></div>
+      <span class="badge-live dim"><i></i>Studio</span></div>
+      <p class="meta">6 agent · Remotion</p></article>
+
+    <article class="card"><div class="card-top">
+      <img class="card-icon" src="./icon-klikbot.webp" alt="Klikbot" width="64" height="64" loading="lazy" decoding="async">
+      <div class="card-id"><h3>Klikbot</h3>
+      <p>Bot Telegram cek stok Klik Indomaret real-time, jalan 24/7 dengan watchdog penjaga.</p></div>
+      <span class="badge-live"><i></i>Live</span></div>
+      <p class="meta">Telegram · 24/7</p></article>
+
+    <article class="card"><div class="card-top">
+      <img class="card-icon" src="./icon-botwa.webp" alt="Bot WhatsApp Toko" width="64" height="64" loading="lazy" decoding="async">
+      <div class="card-id"><h3>Bot WhatsApp Toko</h3>
+      <p>Monitoring tim toko: selisih kas, BAP, promo, member, display, rekap harian, handover shift.</p></div>
+      <span class="badge-live dim"><i></i>Bertahap</span></div>
+      <p class="meta">WhatsApp · porting Telegram</p></article>
+
+    <article class="card"><div class="card-top">
+      <img class="card-icon" src="./icon-ebook.webp" alt="Ebook Pria Satu Persen" width="64" height="64" loading="lazy" decoding="async">
+      <div class="card-id"><h3>Ebook Pria Satu Persen</h3>
+      <p>Rak buku digital pribadi: 7 buku pengembangan diri, 883 bagian enak dibaca dari HP, progres tersimpan.</p></div>
+      <span class="badge-live dim"><i></i>Privat</span></div>
+      <p class="meta">Privat · tidak dijual</p></article>
+  </div>
+</section>
+
+<section id="belajar">
+  <p class="eyebrow">BELAJAR TRADING BARENG</p>
+  <h2 class="title">Mulai dari fondasi yang benar.</h2>
+  <p class="sec-sub">Sendy juga lagi belajar trading dari nol. Dua ebook ini fondasi belajarnya.</p>
+  <div class="grid">
+    <article class="card"><div class="card-top">
+      <img class="card-icon" src="./icon-sekolah.webp" alt="Sekolah Trading Crypto" width="64" height="64" loading="lazy" decoding="async">
+      <div class="card-id"><span class="cat">EBOOK · 110 HALAMAN</span><h3>Sekolah Trading Crypto</h3>
+      <p>Belajar trading crypto dari nol, full Bahasa Indonesia, buat pemula.</p></div>
+      <span class="price"><i></i>Rp7.900</span></div>
+      <details><summary>Lihat detail</summary><ul>
+        <li><strong>Dari nol</strong> — tanpa pengalaman trading.</li>
+        <li><strong>110 halaman</strong> — materi runtut dari dasar.</li>
+        <li><strong>Bahasa Indonesia</strong> — tanpa istilah berbelit.</li>
+        <li><strong>Bebas penuh</strong> — setelah dibeli, file ini sepenuhnya milik pembeli: bebas dipakai, diubah, atau dibagikan dengan cara apa pun.</li>
+      </ul></details>
+      <div class="card-foot">
+        <a class="btn primary" href="https://lynk.id/senzwh/237zqdpmvk09" target="_blank" rel="noopener">Beli di Lynk.id — Rp7.900 →</a>
+        <a class="chev-btn" href="https://lynk.id/senzwh/237zqdpmvk09" target="_blank" rel="noopener" aria-label="Beli Sekolah Trading Crypto">›</a>
+      </div></article>
+
+    <article class="card"><div class="card-top">
+      <img class="card-icon" src="./icon-panduan.webp" alt="Panduan Bedah Akademi Crypto" width="64" height="64" loading="lazy" decoding="async">
+      <div class="card-id"><span class="cat">STUDY GUIDE · 50 HALAMAN</span><h3>Panduan Bedah Akademi Crypto</h3>
+      <p>Bedah akademi crypto langkah demi langkah, ringkas dan terstruktur.</p></div>
+      <span class="price"><i></i>Rp7.900</span></div>
+      <details><summary>Lihat detail</summary><ul>
+        <li><strong>Bedah akademi</strong> — dibongkar bagian per bagian.</li>
+        <li><strong>50 halaman</strong> — ringkas, langsung ke intinya.</li>
+        <li><strong>Sebelum terjun</strong> — pahami dulu, baru mulai.</li>
+        <li><strong>Bebas penuh</strong> — setelah dibeli, file ini sepenuhnya milik pembeli: bebas dipakai, diubah, atau dibagikan dengan cara apa pun.</li>
+      </ul></details>
+      <div class="card-foot">
+        <a class="btn primary" href="https://lynk.id/senzwh/xjd95yoqj9dy" target="_blank" rel="noopener">Beli di Lynk.id — Rp7.900 →</a>
+        <a class="chev-btn" href="https://lynk.id/senzwh/xjd95yoqj9dy" target="_blank" rel="noopener" aria-label="Beli Panduan Bedah Akademi Crypto">›</a>
+      </div></article>
+  </div>
+</section>
+
+<section id="kontak" class="about">
+  <p class="eyebrow">TENTANG &amp; KONTAK</p>
+  <h2 class="title">Cara kerjanya.</h2>
+  <p>Setiap produk mulai dari masalah nyata, dibangun bertahap, diuji di HP beneran, lalu dirawat terus. Nggak ada tim besar, nggak ada modal gede — yang ada konsistensi dan sistem yang nggak ditinggal habis rilis.</p>
+  <p class="eyebrow">STACK YANG DIPAKAI</p>
+  <div class="stack">
+    <span class="tag">Kotlin</span><span class="tag">Jetpack Compose</span><span class="tag">Flutter</span>
+    <span class="tag">Python · FastAPI</span><span class="tag">Node.js</span><span class="tag">Remotion</span>
+    <span class="tag">Whisper</span><span class="tag">Bot Telegram</span><span class="tag">Bot WhatsApp</span>
+  </div>
+
+  <div class="contact">
+    <p class="eyebrow">KONTAK</p>
+    <h3>Hubungi Sendy di</h3>
+    <p class="sub">Paling cepat dibalas lewat WhatsApp. Sisanya buat lihat produk dan prosesnya.</p>
+    <a class="c-row wa" href="https://wa.me/62895377201804?text=Halo%20Sendy%2C%20gua%20mau%20ngobrol%20soal%20aplikasi%20custom." target="_blank" rel="noopener">
+      <span class="c-tile glass"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg></span>
+      <span class="c-text"><b>WhatsApp</b><span>Chat langsung, paling cepat</span></span>
+      <span class="c-go">Chat →</span>
+    </a>
+    <a class="c-row" href="https://www.instagram.com/senzwh_" target="_blank" rel="noopener">
+      <span class="c-tile">◎</span>
+      <span class="c-text"><b>Instagram</b><span>@senzwh_</span></span><span class="chev">›</span>
+    </a>
+    <a class="c-row" href="https://www.threads.net/@senzwh_" target="_blank" rel="noopener">
+      <span class="c-tile dark">@</span>
+      <span class="c-text"><b>Threads</b><span>@senzwh_</span></span><span class="chev">›</span>
+    </a>
+  </div>
+</section>
+
+<div class="cta">
+  <h3>Butuh aplikasi custom?</h3>
+  <p>Ceritain kebutuhanmu, kita bangun bareng sampai jalan.</p>
+  <a class="btn" href="https://wa.me/62895377201804?text=Halo%20Sendy%2C%20gua%20mau%20ngobrol%20soal%20aplikasi%20custom." target="_blank" rel="noopener">Ngobrol di WhatsApp →</a>
+</div>
 
 <footer>
-  <div class="footer-in">
-    <div>
-      <p class="f-main">© 2026 Sendy Syah Ramadhan — pos-ssr.site</p>
-      <p class="f-sub">Produk digital yang benar-benar berfungsi · SSR • senzwh_</p>
-    </div>
-    <p class="f-right">Produk Digital 2026</p>
-  </div>
+  <b>© 2026 Sendy Syah Ramadhan — pos-ssr.site</b>
+  <span>Produk digital yang benar-benar berfungsi · SSR • senzwh_</span>
 </footer>
+</main>
+</div>
 
 <nav class="bottom-nav" aria-label="Navigasi bawah">
-  <a href="#" class="active">
-    <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3l9 8h-3v9h-4v-6H10v6H6v-9H3z"/></svg><span>Home</span>
-  </a>
-  <a href="#toko">
-    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2.5"/><rect x="13" y="3" width="8" height="8" rx="2.5"/><rect x="3" y="13" width="8" height="8" rx="2.5"/><rect x="13" y="13" width="8" height="8" rx="2.5"/></svg><span>Produk</span>
-  </a>
-  <a href="#proyek">
-    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 5.6L20 10l-5.8 1.4L12 17l-2.2-5.6L4 10l5.8-1.4z"/></svg><span>Proyek</span>
-  </a>
-  <a href="#kontak">
-    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-3.6 4.5-5.4 8-5.4s6.5 1.8 8 5.4"/></svg><span>Kontak</span>
-  </a>
+  <a href="#" class="active"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3l9 8h-3v9h-4v-6H10v6H6v-9H3z"/></svg>Home</a>
+  <a href="#toko"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2.5"/><rect x="13" y="3" width="8" height="8" rx="2.5"/><rect x="3" y="13" width="8" height="8" rx="2.5"/><rect x="13" y="13" width="8" height="8" rx="2.5"/></svg>Produk</a>
+  <a href="#proyek"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 5.6L20 10l-5.8 1.4L12 17l-2.2-5.6L4 10l5.8-1.4z"/></svg>Proyek</a>
+  <a href="#kontak"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-3.6 4.5-5.4 8-5.4s6.5 1.8 8 5.4"/></svg>Kontak</a>
 </nav>
 
 <script>
 (function(){
-  "use strict";
-  /* Reveal sekali jalan */
-  var els=document.querySelectorAll(".reveal");
-  if("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches){
-    var io=new IntersectionObserver(function(es){
-      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} });
-    },{threshold:.08});
-    els.forEach(function(el){ io.observe(el); });
-  }else{
-    els.forEach(function(el){ el.classList.add("in"); });
-  }
-
-  /* Filter proyek */
-  var chips=document.querySelectorAll(".chip");
-  var items=document.querySelectorAll("#proyek-grid [data-cat]");
-  chips.forEach(function(chip){
-    chip.addEventListener("click",function(){
-      var f=chip.getAttribute("data-filter");
-      chips.forEach(function(c){ c.setAttribute("aria-pressed", c===chip ? "true" : "false"); });
-      items.forEach(function(item){
-        var cats=(item.getAttribute("data-cat")||"").split(" ");
-        item.hidden = !(f==="all" || cats.indexOf(f)!==-1);
-      });
+"use strict";
+var chips=[].slice.call(document.querySelectorAll(".chip"));
+var items=[].slice.call(document.querySelectorAll("[data-cat]"));
+chips.forEach(function(chip){
+  chip.addEventListener("click",function(){
+    var f=chip.getAttribute("data-filter");
+    chips.forEach(function(c){c.setAttribute("aria-pressed",c===chip?"true":"false")});
+    items.forEach(function(it){
+      it.hidden=f!=="all"&&it.getAttribute("data-cat").split(" ").indexOf(f)===-1;
     });
   });
-
-  /* Bottom nav: lompat instan + aktif (tanpa smooth-scroll berat) */
-  var links=document.querySelectorAll(".bottom-nav a");
-  links.forEach(function(link){
-    link.addEventListener("click",function(e){
-      var href=link.getAttribute("href");
-      links.forEach(function(l){ l.classList.toggle("active", l===link); });
-      if(href==="#"){ e.preventDefault(); window.scrollTo(0,0); history.replaceState(null,""," "); }
-      else if(href && href.charAt(0)==="#"){
-        var t=document.querySelector(href);
-        if(t){ e.preventDefault();
-          window.scrollTo(0, t.getBoundingClientRect().top + window.pageYOffset - 84);
-          history.replaceState(null,"",href);
-        }
-      }
-    });
+});
+var links=[].slice.call(document.querySelectorAll(".bottom-nav a"));
+links.forEach(function(link){
+  link.addEventListener("click",function(e){
+    links.forEach(function(l){l.classList.toggle("active",l===link)});
+    var href=link.getAttribute("href");
+    if(href==="#"){e.preventDefault();window.scrollTo(0,0);return}
+    var t=document.querySelector(href);
+    if(t){e.preventDefault();
+      window.scrollTo(0,t.getBoundingClientRect().top+window.pageYOffset-80);
+      history.replaceState(null,"",href);}
   });
+});
 })();
 </script>
 </body>
