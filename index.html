@@ -579,6 +579,26 @@
         .toko-menu a { padding: 9px 14px; font-size: 13px; }
         .footer-in { padding: 20px; border-radius: 24px; }
       }
+
+      /* ---------- Bottom nav anti-lag ---------- */
+      html { scroll-padding-top: 84px; }
+      @media (max-width: 900px) {
+        html { scroll-behavior: auto; }
+        section { content-visibility: visible; }
+        .bottom-nav {
+          -webkit-backdrop-filter: blur(10px) saturate(1.4);
+          backdrop-filter: blur(10px) saturate(1.4);
+          background: rgba(255,255,255,0.82);
+          transform: translateZ(0);
+        }
+        .nav-in {
+          -webkit-backdrop-filter: blur(10px) saturate(1.4);
+          backdrop-filter: blur(10px) saturate(1.4);
+          background: rgba(255,255,255,0.82);
+        }
+        .pulse-dot::after { animation: none; }
+        .reveal { opacity: 1; transition: none; }
+      }
     </style>
   </head>
   <body>
@@ -1180,6 +1200,27 @@
             if (e.target.closest("a") || e.target.closest("button")) return;
             var btn = card.querySelector("[data-expand]");
             if (btn) toggleDetail(btn);
+          });
+        });
+
+        /* Bottom nav: lompat instan + tandai aktif, tanpa smooth-scroll berat */
+        var bottomLinks = Array.prototype.slice.call(document.querySelectorAll(".bottom-nav a"));
+        bottomLinks.forEach(function (link) {
+          link.addEventListener("click", function (e) {
+            var href = link.getAttribute("href");
+            bottomLinks.forEach(function (l) { l.classList.toggle("active", l === link); });
+            if (href === "#") {
+              e.preventDefault();
+              window.scrollTo(0, 0);
+            } else if (href && href.charAt(0) === "#") {
+              var target = document.querySelector(href);
+              if (target) {
+                e.preventDefault();
+                var y = target.getBoundingClientRect().top + window.pageYOffset - 76;
+                window.scrollTo(0, y);
+                history.replaceState(null, "", href);
+              }
+            }
           });
         });
       })();
