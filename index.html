@@ -599,6 +599,54 @@
         .pulse-dot::after { animation: none; }
         .reveal { opacity: 1; transition: none; }
       }
+
+      /* ---------- Contact premium ---------- */
+      .contact-card { padding: 28px 24px; }
+      .contact-eyebrow { font-size: 11px; font-weight: 900; letter-spacing: 0.16em; color: var(--blue); margin: 0 0 6px; }
+      .contact-card h3 { font-size: 27px; margin: 0 0 6px; }
+      .contact-sub { color: var(--muted); font-size: 14px; margin: 0 0 20px; }
+      .contact-row {
+        display: flex; align-items: center; gap: 14px;
+        padding: 13px 14px; margin-top: 10px; border-radius: 20px; text-decoration: none;
+        background: rgba(255,255,255,0.62);
+        border: 1px solid rgba(255,255,255,0.92);
+        box-shadow: var(--specular), 0 8px 22px rgba(10,60,160,0.08);
+        transition: transform 0.25s ease;
+      }
+      .contact-row:hover { padding-left: 14px; transform: translateY(-2px); }
+      .contact-row.wa {
+        color: #fff;
+        background: linear-gradient(135deg, #2f8cff, var(--blue) 52%, var(--blue-deep));
+        border-color: rgba(255,255,255,0.55);
+        box-shadow: inset 0 1px 0 rgba(255,255,255,0.7), 0 18px 40px rgba(10,108,255,0.38);
+      }
+      .c-tile {
+        width: 46px; height: 46px; border-radius: 15px; flex: none;
+        display: grid; place-items: center; color: #fff;
+        font-weight: 900; font-size: 17px;
+        background: linear-gradient(145deg, #4da3ff, var(--blue) 55%, var(--blue-deep));
+        box-shadow: inset 0 1px 0 rgba(255,255,255,0.75), 0 10px 22px rgba(10,108,255,0.32);
+      }
+      .c-tile.dark {
+        background: linear-gradient(145deg, #3a4568, var(--black) 68%);
+        box-shadow: inset 0 1px 0 rgba(255,255,255,0.5), 0 10px 22px rgba(5,7,13,0.3);
+        font-size: 14px;
+      }
+      .c-tile.wa-tile {
+        background: rgba(255,255,255,0.22);
+        border: 1px solid rgba(255,255,255,0.55);
+        box-shadow: inset 0 1px 0 rgba(255,255,255,0.7);
+      }
+      .c-text { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+      .c-name { font-weight: 850; font-size: 16px; line-height: 1.3; }
+      .c-desc { color: var(--muted); font-size: 13px; font-weight: 600; }
+      .contact-row.wa .c-desc { color: rgba(255,255,255,0.85); }
+      .c-go {
+        flex: none; font-weight: 850; font-size: 13.5px; color: var(--blue-deep);
+        background: #fff; padding: 9px 16px; border-radius: 999px;
+        box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), 0 8px 20px rgba(0,40,120,0.25);
+      }
+      .c-chev { flex: none; font-size: 24px; font-weight: 700; color: var(--dim); line-height: 1; }
     </style>
   </head>
   <body>
@@ -1073,18 +1121,33 @@
             </div>
           </div>
           <div class="contact-card">
+            <p class="contact-eyebrow">KONTAK</p>
             <h3>Temukan gua di</h3>
+            <p class="contact-sub">Paling cepat dibalas lewat WhatsApp. Sisanya buat lihat karya dan proses gua.</p>
+            <a class="contact-row wa" href="https://wa.me/62895377201804?text=Halo%20Sendy%2C%20gua%20mau%20ngobrol%20soal%20aplikasi%20custom." target="_blank" rel="noopener">
+              <span class="c-tile wa-tile"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg></span>
+              <span class="c-text"><span class="c-name">WhatsApp</span><span class="c-desc">Chat langsung, paling cepat</span></span>
+              <span class="c-go">Chat →</span>
+            </a>
             <a class="contact-row" href="https://www.youtube.com/@senzwh_" target="_blank" rel="noopener">
-              <span class="c-name">YouTube</span><span class="c-handle">@senzwh_</span>
+              <span class="c-tile">▶</span>
+              <span class="c-text"><span class="c-name">YouTube</span><span class="c-desc">@senzwh_</span></span>
+              <span class="c-chev">›</span>
             </a>
             <a class="contact-row" href="https://www.instagram.com/senzwh_" target="_blank" rel="noopener">
-              <span class="c-name">Instagram</span><span class="c-handle">@senzwh_</span>
+              <span class="c-tile dark">◎</span>
+              <span class="c-text"><span class="c-name">Instagram</span><span class="c-desc">@senzwh_</span></span>
+              <span class="c-chev">›</span>
             </a>
             <a class="contact-row" href="https://www.threads.net/@senzwh_" target="_blank" rel="noopener">
-              <span class="c-name">Threads</span><span class="c-handle">@senzwh_</span>
+              <span class="c-tile">@</span>
+              <span class="c-text"><span class="c-name">Threads</span><span class="c-desc">@senzwh_</span></span>
+              <span class="c-chev">›</span>
             </a>
             <a class="contact-row" href="https://github.com/Sendysyah27" target="_blank" rel="noopener">
-              <span class="c-name">GitHub</span><span class="c-handle">Sendysyah27</span>
+              <span class="c-tile dark">&lt;/&gt;</span>
+              <span class="c-text"><span class="c-name">GitHub</span><span class="c-desc">Sendysyah27</span></span>
+              <span class="c-chev">›</span>
             </a>
           </div>
         </div>
@@ -1095,7 +1158,7 @@
           <h3>Butuh aplikasi custom?</h3>
           <p>Ceritain kebutuhan lu, kita bangun bareng sampai jalan.</p>
         </div>
-        <a class="btn dark" href="https://www.threads.net/@senzwh_" target="_blank" rel="noopener">Ngobrol Dulu →</a>
+        <a class="btn dark" href="https://wa.me/62895377201804?text=Halo%20Sendy%2C%20gua%20mau%20ngobrol%20soal%20aplikasi%20custom." target="_blank" rel="noopener">Ngobrol di WhatsApp →</a>
       </section>
     </div>
 
