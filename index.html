@@ -647,6 +647,50 @@
         box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), 0 8px 20px rgba(0,40,120,0.25);
       }
       .c-chev { flex: none; font-size: 24px; font-weight: 700; color: var(--dim); line-height: 1; }
+
+      /* ---------- Hero showcase (konsep 1) ---------- */
+      .hero.showcase { align-items: center; }
+      .showcase-card {
+        padding: 26px; border-radius: 34px;
+        background: linear-gradient(150deg, rgba(255,255,255,0.8), rgba(255,255,255,0.45) 55%, rgba(200,230,255,0.55));
+        border: 1px solid rgba(255,255,255,0.95);
+        box-shadow: var(--specular), 0 34px 80px rgba(10,60,160,0.22);
+      }
+      .showcase-top { display: flex; gap: 18px; align-items: flex-start; }
+      .showcase-icon {
+        width: 92px; height: 92px; border-radius: 26px; object-fit: cover; flex: none;
+        border: 1px solid rgba(255,255,255,0.95);
+        box-shadow: var(--specular), 0 18px 40px rgba(10,60,160,0.25);
+      }
+      .showcase-id { flex: 1; min-width: 0; }
+      .showcase-id h3 { font-size: 25px; letter-spacing: -0.02em; margin: 0; }
+      .showcase-id p { color: var(--muted); font-size: 14.5px; margin: 6px 0 0; }
+      .showcase-rows { display: grid; gap: 10px; margin-top: 20px; }
+      .showcase-row {
+        display: flex; align-items: center; gap: 13px; text-decoration: none;
+        padding: 11px 14px; border-radius: 20px;
+        background: rgba(255,255,255,0.62);
+        border: 1px solid rgba(255,255,255,0.92);
+        box-shadow: var(--specular), 0 8px 22px rgba(10,60,160,0.08);
+      }
+      .showcase-row img { width: 44px; height: 44px; border-radius: 13px; object-fit: cover; flex: none; }
+      .sr-text { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+      .sr-text b { font-size: 15px; line-height: 1.3; }
+      .sr-text span { color: var(--muted); font-size: 12.5px; font-weight: 600; }
+      .sr-price { font-weight: 850; font-size: 14px; color: var(--blue-deep); flex: none; }
+      .showcase-cta { width: 100%; justify-content: center; margin-top: 18px; padding: 15px; }
+      @media (max-width: 900px) {
+        .hero.showcase { grid-template-columns: 1fr; }
+        .showcase-card { margin-top: 6px; }
+      }
+      @media (max-width: 560px) {
+        .showcase-card { padding: 20px; border-radius: 28px; }
+        .showcase-icon { width: 72px; height: 72px; border-radius: 21px; }
+        .showcase-id h3 { font-size: 21px; }
+        .showcase-id p { font-size: 13.5px; }
+        .showcase-top { gap: 14px; }
+        .showcase-top .price-pill { display: none; }
+      }
     </style>
   </head>
   <body>
@@ -674,11 +718,10 @@
     <div class="wrap">
 
       <!-- HERO -->
-      <header class="hero">
+      <header class="hero showcase">
         <div class="reveal">
           <span class="hero-pill"><span class="spark">✦</span> Produk Digital — Indonesia</span>
-          <h1>Sendy <span class="grad">Syah</span></h1>
-          <p class="hero-tagline">Produk digital yang beneran jalan</p>
+          <h1>Produk digital yang <span class="grad">beneran jalan.</span></h1>
           <p class="hero-sub">Aplikasi, bot, dan sistem buat kebutuhan nyata — dari catat keuangan, kasir warung, sampai undangan digital. Semuanya sudah jalan dan dipakai.</p>
           <div class="cta-row">
             <a class="btn lime hero-btn" href="#toko">Lihat Produk <span class="cta-arrow">→</span></a>
@@ -690,25 +733,34 @@
             <div class="hero-stat"><b>EP57</b><span>seri POV YouTube</span></div>
           </div>
         </div>
-        <div class="hero-visual-col reveal">
-          <div class="hero-visual" aria-hidden="true">
-            <div class="glow glow-purple"></div>
-            <div class="glow glow-lime"></div>
-            <div class="phone">
-              <div class="app-name">SSR-SPACE</div>
-              <div class="balance">Rp 2.480.000</div>
-              <div class="balance-label">saldo dompet utama (contoh)</div>
-              <div class="chart">
-                <div class="bar p"></div>
-                <div class="bar p"></div>
-                <div class="bar p"></div>
-                <div class="bar l"></div>
-              </div>
-              <div class="phone-foot">suara AI • scan struk • NFC e-money</div>
-              <span class="live-pill"><span class="pulse-dot"></span> SSR-SPACE · v2.88.44</span>
+        <div class="showcase-card reveal">
+          <div class="showcase-top">
+            <img class="showcase-icon" src="./icon-ssrspace.webp" alt="SSR Space" width="92" height="92" decoding="async" />
+            <div class="showcase-id">
+              <span class="feat-cat">PRODUK UNGGULAN</span>
+              <h3>SSR Space</h3>
+              <p>Catat keuangan per dompet pakai suara, scan struk, widget, dan NFC e-money.</p>
             </div>
+            <span class="price-pill"><span class="price-dot"></span>Rp15.000</span>
           </div>
-          <p class="hero-caption">SSR-SPACE — aplikasi keuangan pribadi, catat lewat suara, scan struk, dan widget.</p>
+          <div class="showcase-rows">
+            <a class="showcase-row" href="https://lynk.id/senzwh/jxyzd1w94761" target="_blank" rel="noopener">
+              <img src="./icon-kasirteh.webp" alt="Kasir Teh" width="44" height="44" loading="lazy" decoding="async" />
+              <span class="sr-text"><b>Kasir Teh</b><span>POS + QRIS buat warung es teh</span></span>
+              <span class="sr-price">Rp9.900</span><span class="c-chev">›</span>
+            </a>
+            <a class="showcase-row" href="https://lynk.id/senzwh/10rz5jwj3e5g" target="_blank" rel="noopener">
+              <img src="./icon-bundle.webp" alt="Bundle Motion Graphics SSR" width="44" height="44" loading="lazy" decoding="async" />
+              <span class="sr-text"><b>Bundle Motion Graphics</b><span>Skill + tutorial video edukasi</span></span>
+              <span class="sr-price">Rp14.900</span><span class="c-chev">›</span>
+            </a>
+            <a class="showcase-row" href="https://invwed.pos-ssr.site" target="_blank" rel="noopener">
+              <img src="./icon-undanganku.webp" alt="UndanganKu Studio" width="44" height="44" loading="lazy" decoding="async" />
+              <span class="sr-text"><b>UndanganKu Studio</b><span>66 template undangan digital</span></span>
+              <span class="sr-price">Mulai Rp0</span><span class="c-chev">›</span>
+            </a>
+          </div>
+          <a class="btn lime showcase-cta" href="https://lynk.id/senzwh/0w7dzzkooz2r" target="_blank" rel="noopener">Beli SSR Space di Lynk.id <span class="cta-arrow">→</span></a>
         </div>
       </header>
 
