@@ -1,1316 +1,834 @@
 <!doctype html>
 <html lang="id">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="color-scheme" content="light" />
-    <meta name="description" content="Produk digital Sendy Syah Ramadhan (@senzwh_) — aplikasi, bot, dan sistem yang beneran jalan dan dipakai." />
-    <link rel="icon" href="data:," />
-    <title>Sendy Syah — Produk Digital</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-    <style>
-      :root {
-        color-scheme: light;
-        --ink: #0a0f1e;
-        --muted: #46536e;
-        --dim: #7b879e;
-        --blue: #0a6cff;
-        --blue-deep: #0047c7;
-        --blue-soft: #e3efff;
-        --black: #05070d;
-        --glass: rgba(255, 255, 255, 0.55);
-        --glass-strong: rgba(255, 255, 255, 0.72);
-        --glass-border: rgba(255, 255, 255, 0.85);
-        --specular: inset 0 1px 0 rgba(255,255,255,0.95), inset 0 -1px 0 rgba(10,108,255,0.08), inset 1px 0 0 rgba(255,255,255,0.5);
-        --shadow: 0 24px 60px rgba(10, 60, 160, 0.14), 0 4px 16px rgba(10, 60, 160, 0.08);
-        --shadow-sm: 0 8px 28px rgba(10, 60, 160, 0.10);
-      }
-      * { box-sizing: border-box; }
-      html { scroll-behavior: smooth; }
-      body {
-        margin: 0;
-        color: var(--ink);
-        font-family: "Inter", system-ui, sans-serif;
-        font-size: 16px;
-        line-height: 1.6;
-        -webkit-font-smoothing: antialiased;
-        background:
-          radial-gradient(900px 620px at 12% -6%, rgba(10,108,255,0.28), transparent 62%),
-          radial-gradient(820px 560px at 92% 4%, rgba(96,180,255,0.34), transparent 60%),
-          radial-gradient(760px 640px at 78% 46%, rgba(10,108,255,0.16), transparent 62%),
-          radial-gradient(700px 600px at 6% 72%, rgba(150,205,255,0.30), transparent 60%),
-          radial-gradient(900px 700px at 50% 108%, rgba(10,108,255,0.20), transparent 62%),
-          linear-gradient(180deg, #f4f9ff 0%, #eaf3ff 38%, #f7fbff 72%, #e9f2ff 100%);
-        min-height: 100vh;
-      }
-      a { color: inherit; }
-      .wrap { max-width: 1200px; margin: 0 auto; padding: 0 28px; }
-      [hidden] { display: none !important; }
-      ::selection { background: var(--blue); color: #fff; }
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#eaf3ff">
+<title>Sendy Syah — Produk Digital yang Benar-Benar Berfungsi</title>
+<meta name="description" content="Produk digital Sendy Syah: SSR Space, Kasir Teh, Bundle Motion Graphics, UndanganKu Studio, dan sistem lain yang sudah jalan dan dipakai.">
+<link rel="canonical" href="https://pos-ssr.site/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sendy Syah — Produk Digital">
+<meta property="og:description" content="Aplikasi, bot, dan sistem buat kebutuhan nyata — semuanya sudah jalan dan dipakai.">
+<meta property="og:url" content="https://pos-ssr.site/">
+<meta property="og:image" content="https://pos-ssr.site/icon-ssrspace.webp">
+<link rel="icon" href="./icon-ssrspace.webp">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Sendy Syah Ramadhan","url":"https://pos-ssr.site/","sameAs":["https://www.youtube.com/@senzwh_","https://www.instagram.com/senzwh_","https://www.threads.net/@senzwh_","https://github.com/Sendysyah27"]}</script>
+<style>
+:root{
+  --blue:#0a6cff;--blue-deep:#0047c7;--blue-soft:#e3efff;
+  --ink:#0a0f1e;--muted:#46536e;--dim:#64738f;--black:#05070d;
+  --glass:rgba(255,255,255,.82);--glass-soft:rgba(255,255,255,.62);
+  --border:rgba(255,255,255,.92);
+  --spec:inset 0 1px 0 rgba(255,255,255,.95);
+  --shadow:0 24px 60px rgba(10,60,160,.14),0 4px 16px rgba(10,60,160,.08);
+  --shadow-sm:0 8px 28px rgba(10,60,160,.10);
+  --r-card:28px;--r-pill:999px;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:92px}
+body{
+  margin:0;color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  background:
+    radial-gradient(900px 620px at 12% -6%,rgba(10,108,255,.26),transparent 62%),
+    radial-gradient(820px 560px at 94% 2%,rgba(96,180,255,.32),transparent 60%),
+    radial-gradient(760px 640px at 82% 44%,rgba(10,108,255,.14),transparent 62%),
+    radial-gradient(700px 600px at 4% 74%,rgba(150,205,255,.26),transparent 60%),
+    linear-gradient(180deg,#f4f9ff,#eaf3ff 38%,#f7fbff 72%,#e9f2ff);
+}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:8px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+h1{font-size:clamp(40px,8.6vw,66px);line-height:1.05;letter-spacing:-.032em;font-weight:850;margin:20px 0 16px}
+h2{font-size:clamp(26px,5vw,38px);line-height:1.12;letter-spacing:-.028em;font-weight:850;margin:0 0 10px}
+h3{letter-spacing:-.02em}
+.grad{background:linear-gradient(115deg,#2f8cff,var(--blue) 48%,#003a9e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.swoosh{display:block;width:min(230px,52vw);height:14px;margin-top:2px}
+section{padding:44px 0 6px}
+.sec-label{font-size:12px;font-weight:900;letter-spacing:.14em;color:var(--blue);margin:0 0 8px}
+.sec-head{max-width:720px;margin-bottom:24px}
+.sec-head p{color:var(--muted);margin:0;font-size:16px}
+.sec-sub{color:var(--muted);margin:0 0 20px}
+.reveal{opacity:0;transition:opacity .45s ease}
+.reveal.in{opacity:1}
 
-      .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
-      .reveal.in { opacity: 1; transform: none; }
+/* Nav */
+.nav{position:sticky;top:12px;z-index:50;padding:0 14px}
+.nav-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:16px;padding:9px 10px 9px 16px;border-radius:var(--r-pill);
+  background:rgba(255,255,255,.66);-webkit-backdrop-filter:blur(16px) saturate(1.7);backdrop-filter:blur(16px) saturate(1.7);
+  border:1px solid var(--border);box-shadow:var(--spec),var(--shadow-sm)}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;min-width:0}
+.logo{width:40px;height:40px;border-radius:13px;flex:none;display:grid;place-items:center;color:#fff;font-weight:900;font-size:21px;
+  background:linear-gradient(145deg,#4da3ff,var(--blue) 55%,var(--blue-deep));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 8px 20px rgba(10,108,255,.4)}
+.brand b{font-size:17px;letter-spacing:-.02em;display:block;line-height:1.15;white-space:nowrap}
+.brand small{color:var(--dim);font-weight:600;font-size:11.5px;letter-spacing:.06em;display:block}
+.nav-links{display:none;gap:4px;margin-left:auto}
+.nav-links a{text-decoration:none;font-weight:650;font-size:14.5px;color:var(--muted);padding:9px 15px;border-radius:var(--r-pill)}
+.nav-links a:hover,.nav-links a.active{background:rgba(255,255,255,.88);color:var(--ink);box-shadow:var(--spec)}
+.nav-right{display:flex;align-items:center;gap:10px;margin-left:auto}
+.nav-icon{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;text-decoration:none;
+  background:var(--glass-soft);border:1px solid var(--border);box-shadow:var(--spec)}
+.nav-avatar{position:relative;width:44px;height:44px;border-radius:50%;flex:none}
+.nav-avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%;border:2px solid #fff;box-shadow:var(--shadow-sm);display:block}
+.nav-avatar::after{content:"";position:absolute;top:0;right:0;width:11px;height:11px;border-radius:50%;background:var(--blue);border:2px solid #fff}
 
-      .pulse-dot {
-        display: inline-block; width: 7px; height: 7px; border-radius: 50%;
-        background: currentColor; flex: none; position: relative;
-      }
-      .pulse-dot::after {
-        content: ""; position: absolute; inset: -4px; border-radius: 50%;
-        border: 1px solid currentColor; opacity: 0.55;
-        animation: pulse-ring 1.8s ease-out infinite;
-      }
-      @keyframes pulse-ring { 0% { transform: scale(0.6); opacity: 0.7; } 100% { transform: scale(1.5); opacity: 0; } }
+/* Buttons & pills */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:14px 24px;border-radius:var(--r-pill);
+  font-weight:750;font-size:15.5px;text-decoration:none;color:var(--ink);
+  background:var(--glass-soft);border:1px solid var(--border);box-shadow:var(--spec),var(--shadow-sm)}
+.btn.primary{color:#fff;border-color:rgba(255,255,255,.5);
+  background:linear-gradient(145deg,#4da3ff,var(--blue) 52%,var(--blue-deep));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -8px 18px rgba(0,40,120,.32),0 14px 32px rgba(10,108,255,.36)}
+.btn.dark{color:#fff;border-color:rgba(255,255,255,.35);background:linear-gradient(145deg,#2a3350,var(--black) 62%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 14px 32px rgba(5,7,13,.32)}
+.btn .ring{width:29px;height:29px;border-radius:50%;display:grid;place-items:center;flex:none;font-size:15px;
+  background:rgba(255,255,255,.28);border:1px solid rgba(255,255,255,.55)}
+.btn .play{width:29px;height:29px;border-radius:50%;display:grid;place-items:center;flex:none;border:1.8px solid var(--ink);font-size:11px;padding-left:2px}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:var(--r-pill);
+  font-size:13.5px;font-weight:700;color:var(--muted);background:var(--glass-soft);border:1px solid var(--border);box-shadow:var(--spec),var(--shadow-sm)}
+.badge .spark{color:var(--blue);font-size:15px}
+.badge b{color:var(--blue)}
+.cat{display:inline-block;font-size:11px;font-weight:900;letter-spacing:.09em;color:var(--blue-deep);
+  background:rgba(10,108,255,.13);padding:4px 11px;border-radius:var(--r-pill)}
+.price{display:inline-flex;align-items:center;gap:7px;flex:none;padding:9px 16px;border-radius:var(--r-pill);
+  font-weight:850;font-size:15px;background:rgba(255,255,255,.78);border:1px solid var(--border);box-shadow:var(--spec),var(--shadow-sm)}
+.price::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--blue)}
+.price.black{color:#fff;background:linear-gradient(145deg,#2a3350,var(--black) 65%);border-color:rgba(255,255,255,.4);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 14px 30px rgba(5,7,13,.35);font-size:17px;padding:12px 22px}
+.price.black::before{display:none}
+.tags{display:flex;gap:7px;flex-wrap:wrap}
+.tag{font-size:11.5px;font-weight:700;color:var(--muted);padding:4px 11px;border-radius:var(--r-pill);
+  background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.88);box-shadow:inset 0 1px 0 #fff}
+.status{display:inline-flex;align-items:center;gap:7px;flex:none;padding:5px 12px;border-radius:var(--r-pill);
+  font-size:11.5px;font-weight:800;color:var(--blue-deep);background:rgba(255,255,255,.7);border:1px solid var(--border);box-shadow:var(--spec)}
+.status::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--blue)}
+.status.dim{color:var(--ink)}.status.dim::before{background:var(--ink)}
 
-      /* ---------- Liquid glass surfaces ---------- */
-      .card, .lab-item, .channel, .contact-card, .download {
-        background: linear-gradient(145deg, rgba(255,255,255,0.72), rgba(255,255,255,0.38) 55%, rgba(210,232,255,0.42));
-        -webkit-backdrop-filter: blur(14px) saturate(1.7);
-        backdrop-filter: blur(14px) saturate(1.7);
-        border: 1px solid var(--glass-border);
-        box-shadow: var(--specular), var(--shadow-sm);
-        border-radius: 28px;
-      }
-      .card:hover, .lab-item:hover {
-        transform: translateY(-3px);
-        box-shadow: var(--specular), var(--shadow);
-      }
-      .card, .lab-item { transition: transform 0.35s ease, box-shadow 0.35s ease, opacity 0.6s ease; }
+/* Hero showcase */
+.hero{display:grid;gap:30px;padding:38px 0 26px;align-items:center}
+.hero-sub{font-size:17px;color:var(--muted);max-width:560px;margin:0 0 26px}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap}
+.cta-row .btn{flex:1;min-width:158px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:32px}
+.stat{padding:0 16px;border-left:1px solid rgba(10,108,255,.24)}
+.stat:first-child{padding-left:0;border-left:none}
+.stat b{display:block;font-size:20px;font-weight:850;letter-spacing:-.02em}
+.stat span{color:var(--muted);font-size:12px;font-weight:600}
+.showcase{position:relative;padding:24px;border-radius:34px;
+  background:linear-gradient(150deg,rgba(255,255,255,.88),rgba(255,255,255,.6) 55%,rgba(200,230,255,.68));
+  border:1px solid rgba(255,255,255,.96);box-shadow:var(--spec),0 34px 80px rgba(10,60,160,.2)}
+.float-chip{position:absolute;display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:16px;
+  font-size:12px;font-weight:800;line-height:1.25;background:rgba(255,255,255,.86);border:1px solid var(--border);
+  box-shadow:var(--spec),var(--shadow-sm)}
+.float-chip svg{color:var(--blue);flex:none}
+.fc-aman{top:-16px;right:14px;transform:rotate(3deg)}
+.fc-file{bottom:96px;left:-8px;transform:rotate(-4deg)}
+.show-top{display:flex;gap:16px;align-items:flex-start}
+.show-icon{width:88px;height:88px;border-radius:25px;object-fit:cover;flex:none;border:1px solid var(--border);
+  box-shadow:var(--spec),0 18px 40px rgba(10,60,160,.24)}
+.show-id{flex:1;min-width:0}
+.show-id h2{font-size:26px;margin:7px 0 0;display:flex;align-items:center;gap:8px}
+.verified{width:20px;height:20px;flex:none}
+.show-id p{color:var(--muted);font-size:14px;margin:5px 0 0}
+.show-facts{display:grid;grid-template-columns:repeat(3,1fr);margin:22px 0 4px;padding-top:18px;border-top:1px solid rgba(10,108,255,.16)}
+.fact{padding:0 12px;border-left:1px solid rgba(10,108,255,.18);text-align:left}
+.fact:first-child{padding-left:0;border-left:none}
+.fact b{display:block;font-size:17px;font-weight:850}
+.fact span{color:var(--muted);font-size:11.5px;font-weight:600}
+.show-cta{display:flex;gap:12px;margin-top:20px}
+.show-cta .btn{flex:1;padding:16px}
+.heart{width:56px;border-radius:50%;display:grid;place-items:center;text-decoration:none;font-size:22px;color:var(--ink);
+  background:var(--glass-soft);border:1px solid var(--border);box-shadow:var(--spec),var(--shadow-sm)}
+.show-rows{display:grid;gap:10px;margin-top:16px}
+.show-row{display:flex;align-items:center;gap:13px;text-decoration:none;padding:11px 14px;border-radius:20px;
+  background:rgba(255,255,255,.66);border:1px solid var(--border);box-shadow:var(--spec),0 8px 22px rgba(10,60,160,.07)}
+.show-row img{width:44px;height:44px;border-radius:13px;object-fit:cover;flex:none}
+.sr-text{display:flex;flex-direction:column;flex:1;min-width:0}
+.sr-text b{font-size:15px;line-height:1.3}
+.sr-text span{color:var(--muted);font-size:12.5px;font-weight:600}
+.sr-price{font-weight:850;font-size:14px;color:var(--blue-deep);flex:none}
+.chev{font-size:24px;font-weight:700;color:var(--dim);line-height:1;flex:none}
 
-      /* ---------- Nav: floating glass pill ---------- */
-      .nav { position: sticky; top: 14px; z-index: 50; padding: 0 16px; }
-      .nav-in {
-        max-width: 1200px; margin: 0 auto;
-        display: flex; align-items: center; gap: 22px;
-        padding: 10px 12px 10px 20px;
-        background: rgba(255,255,255,0.52);
-        -webkit-backdrop-filter: blur(16px) saturate(1.8);
-        backdrop-filter: blur(16px) saturate(1.8);
-        border: 1px solid var(--glass-border);
-        border-radius: 999px;
-        box-shadow: var(--specular), var(--shadow-sm);
-      }
-      .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; }
-      .logo-dot {
-        width: 30px; height: 30px; border-radius: 10px; flex: none;
-        background: linear-gradient(145deg, #4da3ff, var(--blue) 55%, var(--blue-deep));
-        box-shadow: inset 0 1px 0 rgba(255,255,255,0.8), 0 6px 16px rgba(10,108,255,0.4);
-        position: relative;
-      }
-      .logo-dot::after { content: "S"; position: absolute; inset: 0; display: grid; place-items: center; color: #fff; font-weight: 900; font-size: 16px; }
-      .brand-name { font-size: 17px; letter-spacing: -0.02em; }
-      .brand-domain { color: var(--dim); font-weight: 600; font-size: 13px; }
-      .nav-links { display: flex; gap: 4px; margin-left: auto; }
-      .nav-links a {
-        text-decoration: none; font-weight: 600; font-size: 14px; color: var(--muted);
-        padding: 8px 14px; border-radius: 999px; transition: background 0.25s, color 0.25s;
-      }
-      .nav-links a:hover { background: rgba(255,255,255,0.75); color: var(--ink); box-shadow: var(--specular); }
+/* Cards & grids */
+.feat-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
+.feat-all{color:var(--blue);font-weight:750;text-decoration:none;white-space:nowrap}
+.grid{display:grid;gap:16px}
+.card{padding:20px;border-radius:var(--r-card);display:flex;flex-direction:column;
+  background:linear-gradient(150deg,rgba(255,255,255,.9),rgba(235,245,255,.84));
+  border:1px solid var(--border);box-shadow:var(--spec),var(--shadow-sm)}
+.prod-row{display:flex;gap:15px;align-items:flex-start}
+.prod-icon{width:66px;height:66px;border-radius:20px;object-fit:cover;flex:none;border:1px solid var(--border);
+  box-shadow:var(--spec),0 14px 32px rgba(10,60,160,.2)}
+.prod-main{flex:1;min-width:0}
+.prod-main h3{font-size:18px;margin:6px 0 0;line-height:1.25}
+.prod-main p{color:var(--muted);font-size:13.5px;margin:5px 0 0}
+.prod-main .tags{margin-top:11px}
+details{margin-top:15px;padding-top:13px;border-top:1px solid rgba(10,108,255,.16)}
+summary{cursor:pointer;font-weight:800;font-size:14px;color:var(--blue-deep);list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:32px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"›";font-size:22px;transition:transform .25s}
+details[open] summary::after{transform:rotate(90deg)}
+details ul{margin:10px 0 2px;padding-left:18px;color:var(--muted);font-size:13.5px;display:grid;gap:7px}
+details strong{color:var(--ink)}
+.card-foot{display:flex;align-items:center;gap:10px;margin-top:auto;padding-top:17px;flex-wrap:wrap}
+.card-foot .btn{flex:1;padding:13px 10px;font-size:14px;min-width:190px}
+.strike{color:var(--dim);font-size:13px;font-weight:650;margin:0}
+.chev-btn{width:46px;height:46px;border-radius:50%;flex:none;display:grid;place-items:center;text-decoration:none;
+  font-size:25px;font-weight:700;background:rgba(255,255,255,.72);border:1px solid var(--border);box-shadow:var(--spec),var(--shadow-sm)}
+.menu-pills{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:20px}
+.menu-pills a{text-decoration:none;font-weight:700;font-size:13.5px;padding:10px 16px;border-radius:var(--r-pill);
+  background:var(--glass-soft);border:1px solid var(--border);box-shadow:var(--spec)}
+.menu-pills b{color:var(--blue)}
+.all-link{margin-top:20px;color:var(--muted);font-size:14.5px}
+.all-link a{color:var(--blue);font-weight:750;text-decoration:none}
 
-      /* ---------- Buttons ---------- */
-      .btn {
-        display: inline-flex; align-items: center; gap: 8px;
-        padding: 12px 22px; border-radius: 999px;
-        font-weight: 700; font-size: 15px; text-decoration: none;
-        color: var(--ink);
-        background: rgba(255,255,255,0.6);
-        -webkit-backdrop-filter: blur(16px) saturate(1.6);
-        backdrop-filter: blur(16px) saturate(1.6);
-        border: 1px solid var(--glass-border);
-        box-shadow: var(--specular), var(--shadow-sm);
-        transition: transform 0.25s ease, box-shadow 0.25s ease;
-      }
-      .btn:hover { transform: translateY(-2px); box-shadow: var(--specular), var(--shadow); }
-      .btn.lime {
-        color: #fff; border-color: rgba(255,255,255,0.5);
-        background: linear-gradient(145deg, #4da3ff, var(--blue) 52%, var(--blue-deep));
-        box-shadow: inset 0 1px 0 rgba(255,255,255,0.65), inset 0 -8px 18px rgba(0,40,120,0.35), 0 14px 32px rgba(10,108,255,0.38);
-      }
-      .btn.dark {
-        color: #fff; border-color: rgba(255,255,255,0.35);
-        background: linear-gradient(145deg, #2a3350, var(--black) 60%);
-        box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), 0 14px 32px rgba(5,7,13,0.35);
-      }
-      .nav-cta { padding: 10px 18px; font-size: 14px; }
+/* Project / lab cards */
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:20px}
+.chip{font:inherit;font-weight:700;font-size:13.5px;cursor:pointer;padding:10px 17px;border-radius:var(--r-pill);
+  color:var(--muted);background:var(--glass-soft);border:1px solid var(--border);box-shadow:var(--spec)}
+.chip[aria-pressed="true"]{color:#fff;border-color:rgba(255,255,255,.5);
+  background:linear-gradient(145deg,#4da3ff,var(--blue) 55%,var(--blue-deep));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 12px 28px rgba(10,108,255,.34)}
+.card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.id-row{display:flex;align-items:center;gap:13px;min-width:0}
+.tile{width:46px;height:46px;border-radius:15px;flex:none;display:grid;place-items:center;color:#fff;font-weight:900;font-size:19px;
+  background:linear-gradient(145deg,#4da3ff,var(--blue) 55%,var(--blue-deep));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 10px 24px rgba(10,108,255,.32)}
+.tile.dark{background:linear-gradient(145deg,#3a4568,var(--black) 68%);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 10px 24px rgba(5,7,13,.3)}
+.tile.light{color:var(--blue-deep);background:linear-gradient(145deg,#fff,rgba(200,228,255,.85));border:1px solid var(--border)}
+.card h3{font-size:18.5px;margin:0}
+.card>p{color:var(--muted);font-size:14.5px;margin:13px 0 0}
+.card .tags{margin-top:14px}
+.meta{color:var(--dim);font-size:12.5px;font-weight:700;margin-top:auto;padding-top:15px}
+.text-link{color:var(--blue);font-weight:800;text-decoration:none;margin-top:13px;display:inline-block}
 
-      /* ---------- Hero ---------- */
-      .hero {
-        display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 48px;
-        align-items: center; padding: 72px 0 56px;
-      }
-      .hero-pill {
-        display: inline-flex; align-items: center; gap: 9px;
-        padding: 8px 16px; border-radius: 999px;
-        font-size: 12px; font-weight: 800; letter-spacing: 0.08em; color: var(--blue-deep);
-        background: rgba(255,255,255,0.55);
-        -webkit-backdrop-filter: blur(16px) saturate(1.7);
-        backdrop-filter: blur(16px) saturate(1.7);
-        border: 1px solid var(--glass-border);
-        box-shadow: var(--specular), var(--shadow-sm);
-      }
-      .hero-pill .pulse-dot { color: var(--blue); }
-      h1 {
-        font-size: clamp(44px, 6.4vw, 76px); line-height: 1.02;
-        letter-spacing: -0.035em; font-weight: 900; margin: 22px 0 18px;
-      }
-      .hero-sub { font-size: 19px; color: var(--muted); max-width: 560px; margin: 0 0 30px; }
-      .cta-row { display: flex; gap: 14px; flex-wrap: wrap; }
-      .hero-btn { padding: 15px 28px; font-size: 16px; }
-      .hero-stats { display: flex; gap: 0; margin-top: 44px; flex-wrap: wrap; }
-      .hero-stat { padding: 0 26px; border-left: 1px solid rgba(10,108,255,0.22); }
-      .hero-stat:first-child { padding-left: 0; border-left: none; }
-      .hero-stat b { display: block; font-size: 30px; font-weight: 900; letter-spacing: -0.03em; }
-      .hero-stat b.lime { color: var(--blue); }
-      .hero-stat span { color: var(--muted); font-size: 13px; font-weight: 600; }
+/* Download panel */
+.download{display:flex;align-items:center;justify-content:space-between;gap:26px;flex-wrap:wrap;
+  padding:30px 26px;border-radius:30px;color:#fff;
+  background:radial-gradient(520px 300px at 88% -20%,rgba(10,108,255,.65),transparent 62%),
+  linear-gradient(150deg,rgba(38,50,84,.94),rgba(5,7,13,.97) 62%);
+  border:1px solid rgba(255,255,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 34px 80px rgba(5,7,13,.38)}
+.dl-label{font-size:11.5px;font-weight:900;letter-spacing:.14em;color:#8fc4ff;margin:0 0 7px}
+.download h3{font-size:26px;margin:0 0 8px}
+.download p{color:rgba(255,255,255,.78);margin:0;max-width:560px;font-size:15px}
+.dl-meta{color:#8fc4ff!important;font-weight:700;font-size:13.5px!important;margin-top:14px!important}
+.dl-action{text-align:center}
+.dl-action .btn{padding:15px 28px}
+.dl-note{color:rgba(255,255,255,.6)!important;font-size:12px!important;margin-top:12px!important}
 
-      .hero-visual-col { text-align: center; }
-      .hero-visual { position: relative; display: grid; place-items: center; padding: 24px 0; }
-      .glow { position: absolute; border-radius: 50%; filter: blur(50px); }
-      .glow-purple { width: 300px; height: 300px; background: rgba(10,108,255,0.45); top: 0; right: 6%; }
-      .glow-lime { width: 240px; height: 240px; background: rgba(120,195,255,0.55); bottom: 0; left: 4%; }
-      .phone {
-        position: relative; width: min(320px, 86vw);
-        padding: 30px 26px 26px; text-align: left;
-        background: linear-gradient(160deg, rgba(255,255,255,0.78), rgba(255,255,255,0.42) 55%, rgba(195,226,255,0.5));
-        -webkit-backdrop-filter: blur(16px) saturate(1.8);
-        backdrop-filter: blur(16px) saturate(1.8);
-        border: 1px solid rgba(255,255,255,0.95);
-        border-radius: 44px;
-        box-shadow: var(--specular), 0 40px 90px rgba(10,60,160,0.28);
-      }
-      .phone .app-name { font-weight: 900; letter-spacing: 0.14em; font-size: 13px; color: var(--blue-deep); }
-      .phone .balance { font-size: 38px; font-weight: 900; letter-spacing: -0.03em; margin-top: 14px; }
-      .phone .balance-label { color: var(--muted); font-size: 13px; font-weight: 600; }
-      .chart { display: flex; align-items: flex-end; gap: 10px; height: 96px; margin: 26px 0 18px; }
-      .chart .bar { flex: 1; border-radius: 12px 12px 6px 6px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.8); }
-      .chart .bar.p { background: linear-gradient(180deg, rgba(10,108,255,0.35), rgba(10,108,255,0.12)); border: 1px solid rgba(255,255,255,0.8); }
-      .chart .bar.l { background: linear-gradient(180deg, #4da3ff, var(--blue-deep)); }
-      .chart .bar:nth-child(1) { height: 42%; } .chart .bar:nth-child(2) { height: 62%; }
-      .chart .bar:nth-child(3) { height: 52%; } .chart .bar:nth-child(4) { height: 100%; }
-      .phone-foot { color: var(--muted); font-size: 13px; font-weight: 700; }
-      .live-pill {
-        display: inline-flex; align-items: center; gap: 8px; margin-top: 18px;
-        padding: 8px 15px; border-radius: 999px; font-size: 13px; font-weight: 800; color: #fff;
-        background: linear-gradient(145deg, #2a3350, var(--black));
-        box-shadow: inset 0 1px 0 rgba(255,255,255,0.4), 0 10px 24px rgba(5,7,13,0.3);
-      }
-      .live-pill .pulse-dot { color: #6db6ff; }
-      .hero-caption { color: var(--muted); font-size: 14px; font-weight: 600; margin-top: 14px; }
+/* Channel */
+.channel{padding:26px 24px;border-radius:var(--r-card);
+  background:linear-gradient(150deg,rgba(255,255,255,.9),rgba(235,245,255,.84));
+  border:1px solid var(--border);box-shadow:var(--spec),var(--shadow-sm)}
+.channel h3{font-size:24px;margin:0 0 8px}
+.channel h3 a{text-decoration:none}
+.channel p{color:var(--muted);margin:0;max-width:680px;font-size:15px}
+.channel .stats{max-width:560px}
 
-      /* ---------- Sections ---------- */
-      section { padding: 46px 0 10px; }
-      .sec-head { max-width: 720px; margin-bottom: 30px; }
-      .sec-label { font-size: 12px; font-weight: 900; letter-spacing: 0.14em; color: var(--blue); margin: 0 0 10px; }
-      h2 { font-size: clamp(30px, 4vw, 44px); letter-spacing: -0.03em; line-height: 1.1; margin: 0 0 12px; font-weight: 900; }
-      .sec-head p { color: var(--muted); margin: 0; font-size: 17px; }
+/* About & contact */
+.about{display:grid;gap:30px;align-items:start}
+.about h3{font-size:25px;margin:0 0 12px}
+.about-desc{color:var(--muted);font-size:16px;margin:0}
+.stack-label{font-size:11.5px;font-weight:900;letter-spacing:.14em;color:var(--blue);margin:26px 0 12px}
+.contact{padding:26px 22px;border-radius:var(--r-card);
+  background:linear-gradient(150deg,rgba(255,255,255,.9),rgba(235,245,255,.84));
+  border:1px solid var(--border);box-shadow:var(--spec),var(--shadow-sm)}
+.contact-eyebrow{font-size:11px;font-weight:900;letter-spacing:.16em;color:var(--blue);margin:0 0 5px}
+.contact h3{font-size:26px;margin:0 0 6px}
+.contact-sub{color:var(--muted);font-size:14px;margin:0 0 18px}
+.contact-row{display:flex;align-items:center;gap:13px;padding:12px 13px;margin-top:9px;border-radius:20px;text-decoration:none;
+  background:rgba(255,255,255,.66);border:1px solid var(--border);box-shadow:var(--spec),0 8px 22px rgba(10,60,160,.07)}
+.contact-row.wa{color:#fff;background:linear-gradient(135deg,#2f8cff,var(--blue) 52%,var(--blue-deep));
+  border-color:rgba(255,255,255,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 18px 40px rgba(10,108,255,.36)}
+.c-tile{width:45px;height:45px;border-radius:15px;flex:none;display:grid;place-items:center;color:#fff;font-weight:900;font-size:16px;
+  background:linear-gradient(145deg,#4da3ff,var(--blue) 55%,var(--blue-deep));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 10px 22px rgba(10,108,255,.3)}
+.c-tile.dark{background:linear-gradient(145deg,#3a4568,var(--black) 68%);font-size:13px}
+.c-tile.wa-tile{background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
+.c-text{display:flex;flex-direction:column;flex:1;min-width:0}
+.c-name{font-weight:850;font-size:15.5px;line-height:1.3}
+.c-desc{color:var(--muted);font-size:12.5px;font-weight:600}
+.wa .c-desc{color:rgba(255,255,255,.86)}
+.c-go{flex:none;font-weight:850;font-size:13px;color:var(--blue-deep);background:#fff;padding:9px 15px;border-radius:var(--r-pill);
+  box-shadow:0 8px 20px rgba(0,40,120,.25)}
 
-      .toko-menu { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 26px; }
-      .toko-menu a {
-        text-decoration: none; font-weight: 700; font-size: 14px;
-        padding: 11px 19px; border-radius: 999px;
-        background: rgba(255,255,255,0.55);
-        -webkit-backdrop-filter: blur(16px) saturate(1.7);
-        backdrop-filter: blur(16px) saturate(1.7);
-        border: 1px solid var(--glass-border);
-        box-shadow: var(--specular), var(--shadow-sm);
-        transition: transform 0.25s ease;
-      }
-      .toko-menu a:hover { transform: translateY(-2px); }
-      .toko-menu a b { color: var(--blue); }
-      .toko-all { margin-top: 22px; }
+/* CTA + footer + bottom nav */
+.cta-banner{display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap;
+  margin-top:48px;padding:30px 26px;border-radius:30px;color:#fff;
+  background:radial-gradient(460px 260px at 92% -30%,rgba(120,195,255,.75),transparent 62%),
+  linear-gradient(130deg,#2f8cff,var(--blue) 48%,var(--blue-deep));
+  border:1px solid rgba(255,255,255,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 30px 70px rgba(10,108,255,.38)}
+.cta-banner h3{font-size:24px;margin:0 0 5px}
+.cta-banner p{margin:0;color:rgba(255,255,255,.88);font-size:15px}
+footer{margin-top:56px;padding:0 14px calc(118px + env(safe-area-inset-bottom))}
+.footer-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  padding:22px 26px;border-radius:26px;background:rgba(255,255,255,.62);border:1px solid var(--border);box-shadow:var(--spec),var(--shadow-sm)}
+.f-main{font-weight:800;margin:0}
+.f-sub{color:var(--muted);margin:2px 0 0;font-size:13.5px}
+.f-right{color:var(--dim);font-weight:700;margin:0;font-size:13.5px}
+.bottom-nav{position:fixed;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:60;
+  display:flex;padding:9px;border-radius:var(--r-pill);
+  background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(16px) saturate(1.7);backdrop-filter:blur(16px) saturate(1.7);
+  border:1px solid var(--border);box-shadow:var(--spec),0 24px 60px rgba(10,60,160,.26);transform:translateZ(0)}
+.bottom-nav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 0 7px;border-radius:var(--r-pill);
+  text-decoration:none;color:var(--muted);font-size:12px;font-weight:700;min-height:52px;justify-content:center}
+.bottom-nav a.active{color:#fff;background:linear-gradient(145deg,#4da3ff,var(--blue) 55%,var(--blue-deep));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 12px 28px rgba(10,108,255,.38)}
 
-      .filters { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 26px; }
-      .chip {
-        font: inherit; font-weight: 700; font-size: 14px; cursor: pointer;
-        padding: 10px 19px; border-radius: 999px; color: var(--muted);
-        background: rgba(255,255,255,0.5);
-        -webkit-backdrop-filter: blur(16px) saturate(1.7);
-        backdrop-filter: blur(16px) saturate(1.7);
-        border: 1px solid var(--glass-border);
-        box-shadow: var(--specular);
-        transition: all 0.25s ease;
-      }
-      .chip[aria-pressed="true"] {
-        color: #fff; border-color: rgba(255,255,255,0.5);
-        background: linear-gradient(145deg, #4da3ff, var(--blue) 55%, var(--blue-deep));
-        box-shadow: inset 0 1px 0 rgba(255,255,255,0.65), 0 12px 28px rgba(10,108,255,0.36);
-      }
+@media(min-width:901px){
+  .wrap{padding:0 28px}
+  .nav-links{display:flex}.nav-right{margin-left:0}
+  .hero{grid-template-columns:1.05fr .95fr;padding:64px 0 40px;gap:52px}
+  .cta-row .btn{flex:none}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:22px}
+  .card{padding:26px}
+  .prod-icon{width:84px;height:84px;border-radius:24px}
+  .prod-main h3{font-size:20px}
+  .about{grid-template-columns:1.05fr .95fr;gap:48px}
+  .bottom-nav{display:none}
+  footer{padding-bottom:28px}
+  .btn,.card,.show-row,.contact-row{transition:transform .25s ease,box-shadow .25s ease}
+  .btn:hover,.card:hover{transform:translateY(-3px);box-shadow:var(--spec),var(--shadow)}
+}
+@media(max-width:560px){
+  .show-top .price.black{display:none}
+  .fc-file{display:none}
+  .show-icon{width:72px;height:72px;border-radius:21px}
+  .show-id h2{font-size:22px}
+  .download,.channel,.cta-banner{padding:24px 20px}
+}
+@media(prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transition:none}
+  summary::after{transition:none}
+}
+</style>
+</head>
+<body>
 
-      /* ---------- Cards ---------- */
-      .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 22px; }
-      .card { padding: 28px; display: flex; flex-direction: column; }
-      .card .top, .lab-item .top {
-        display: flex; align-items: flex-start; justify-content: space-between; gap: 14px;
-      }
-      .id-row { display: flex; align-items: center; gap: 14px; }
-      .icon-circle {
-        width: 52px; height: 52px; border-radius: 17px; flex: none;
-        display: grid; place-items: center;
-        font-weight: 900; font-size: 21px; color: #fff;
-        background: linear-gradient(145deg, #4da3ff, var(--blue) 55%, var(--blue-deep));
-        box-shadow: inset 0 1px 0 rgba(255,255,255,0.75), inset 0 -8px 16px rgba(0,40,120,0.3), 0 12px 26px rgba(10,108,255,0.35);
-      }
-      .icon-circle.purple {
-        background: linear-gradient(145deg, #3a4568, var(--black) 65%);
-        box-shadow: inset 0 1px 0 rgba(255,255,255,0.5), 0 12px 26px rgba(5,7,13,0.32);
-      }
-      .icon-circle.amber {
-        color: var(--blue-deep);
-        background: linear-gradient(145deg, rgba(255,255,255,0.95), rgba(200,228,255,0.75));
-        border: 1px solid rgba(255,255,255,0.95);
-        box-shadow: var(--specular), 0 12px 26px rgba(10,60,160,0.16);
-      }
-      .card h3, .lab-item h3 { font-size: 21px; letter-spacing: -0.02em; margin: 0; font-weight: 850; }
-      .card > p, .lab-item > p { color: var(--muted); margin: 16px 0 0; }
-      .badge {
-        display: inline-flex; align-items: center; gap: 7px; flex: none;
-        padding: 6px 13px; border-radius: 999px;
-        font-size: 12px; font-weight: 800; color: var(--blue-deep);
-        background: rgba(255,255,255,0.65);
-        border: 1px solid rgba(255,255,255,0.9);
-        box-shadow: var(--specular);
-      }
-      .badge.lime { color: var(--blue-deep); }
-      .badge.lime .pulse-dot { color: var(--blue); }
-      .badge.amber { color: var(--ink); }
-      .badge.amber .pulse-dot { color: var(--ink); }
-      .badge.purple { color: #fff; background: linear-gradient(145deg, #3a4568, var(--black)); border-color: rgba(255,255,255,0.4); }
-      .tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; }
-      .tag {
-        font-size: 12px; font-weight: 700; color: var(--muted);
-        padding: 5px 12px; border-radius: 999px;
-        background: rgba(255,255,255,0.5);
-        border: 1px solid rgba(255,255,255,0.85);
-        box-shadow: inset 0 1px 0 rgba(255,255,255,0.9);
-      }
-      .detail { margin-top: 20px; padding-top: 18px; border-top: 1px solid rgba(10,108,255,0.16); }
-      .detail ul { margin: 0; padding-left: 20px; color: var(--muted); display: grid; gap: 9px; }
-      .detail strong { color: var(--ink); }
-      .card-foot {
-        display: flex; align-items: center; justify-content: space-between; gap: 12px;
-        margin-top: auto; padding-top: 24px; flex-wrap: wrap;
-      }
-      .expand-btn {
-        font: inherit; font-weight: 800; font-size: 14px; cursor: pointer; color: var(--blue-deep);
-        padding: 11px 19px; border-radius: 999px;
-        background: rgba(255,255,255,0.6);
-        border: 1px solid rgba(255,255,255,0.9);
-        box-shadow: var(--specular), var(--shadow-sm);
-        transition: transform 0.25s ease;
-      }
-      .expand-btn:hover { transform: translateY(-2px); }
-      .expand-btn .arrow { display: inline-block; transition: transform 0.3s ease; }
-      .expand-btn[aria-expanded="true"] .arrow { transform: rotate(90deg); }
-      .dl-btn { font-size: 14px; padding: 12px 20px; }
+<nav class="nav" aria-label="Navigasi utama">
+  <div class="nav-in">
+    <a class="brand" href="#" aria-label="Sendy Syah — ke atas">
+      <span class="logo" aria-hidden="true">S</span>
+      <span><b>Sendy Syah</b><small>Digital Store</small></span>
+    </a>
+    <div class="nav-links">
+      <a href="#" class="active">Home</a>
+      <a href="#toko">Produk</a>
+      <a href="#proyek">Proyek</a>
+      <a href="#kontak">Tentang</a>
+    </div>
+    <div class="nav-right">
+      <a class="nav-icon" href="#toko" aria-label="Lihat produk">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+      </a>
+      <a class="nav-avatar" href="#kontak" aria-label="Tentang Sendy">
+        <img src="./avatar.jpg" alt="Sendy Syah" width="44" height="44" decoding="async">
+      </a>
+    </div>
+  </div>
+</nav>
 
-      /* ---------- Download panel: black glass ---------- */
-      .download {
-        display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap;
-        padding: 38px 40px; color: #fff;
-        background:
-          radial-gradient(520px 300px at 88% -20%, rgba(10,108,255,0.65), transparent 62%),
-          linear-gradient(150deg, rgba(38,50,84,0.92), rgba(5,7,13,0.96) 62%);
-        border: 1px solid rgba(255,255,255,0.28);
-        box-shadow: inset 0 1px 0 rgba(255,255,255,0.4), 0 34px 80px rgba(5,7,13,0.4);
-      }
-      .dl-label { font-size: 12px; font-weight: 900; letter-spacing: 0.14em; color: #8fc4ff; margin: 0 0 8px; }
-      .download h3 { font-size: 30px; letter-spacing: -0.025em; margin: 0 0 10px; }
-      .dl-desc { color: rgba(255,255,255,0.78); margin: 0; max-width: 560px; }
-      .dl-meta { color: #8fc4ff; font-weight: 700; font-size: 14px; margin: 16px 0 0; }
-      .dl-action { text-align: center; }
-      .download .btn.dark {
-        background: linear-gradient(145deg, #4da3ff, var(--blue) 55%, var(--blue-deep));
-        box-shadow: inset 0 1px 0 rgba(255,255,255,0.65), 0 16px 36px rgba(10,108,255,0.5);
-        padding: 16px 30px; font-size: 16px;
-      }
-      .dl-note { color: rgba(255,255,255,0.62); font-size: 12px; margin: 14px 0 0; }
+<main class="wrap">
 
-      /* ---------- Lab ---------- */
-      .lab { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 22px; }
-      .lab-item { padding: 26px 28px; display: flex; flex-direction: column; }
-      .lab-item .link { color: var(--blue); font-weight: 800; text-decoration: none; margin-top: 16px; }
-      .lab-item .link:hover { text-decoration: underline; }
-      .lab-item .meta { color: var(--dim); font-size: 13px; font-weight: 700; margin-top: auto; padding-top: 18px; }
-
-      /* ---------- Channel ---------- */
-      .channel { padding: 36px 40px; }
-      .channel h3 { font-size: 28px; letter-spacing: -0.025em; margin: 0 0 8px; }
-      .channel h3 a { text-decoration: none; }
-      .channel h3 a:hover { color: var(--blue); }
-      .channel-stats { display: flex; gap: 0; flex-wrap: wrap; margin-top: 24px; }
-      .channel-stat { padding: 0 26px; border-left: 1px solid rgba(10,108,255,0.22); }
-      .channel-stat:first-child { padding-left: 0; border-left: none; }
-      .channel-stat b { display: block; font-size: 26px; font-weight: 900; letter-spacing: -0.03em; }
-      .channel-stat span { color: var(--muted); font-size: 13px; font-weight: 600; }
-
-      /* ---------- About & contact ---------- */
-      .about { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 44px; align-items: start; }
-      .about h3 { font-size: 28px; letter-spacing: -0.025em; margin: 0 0 14px; }
-      .about-desc { color: var(--muted); font-size: 17px; margin: 0; }
-      .stack-label { font-size: 12px; font-weight: 900; letter-spacing: 0.14em; color: var(--blue); margin: 30px 0 14px; }
-      .stack-pills { display: flex; gap: 8px; flex-wrap: wrap; }
-      .contact-card { padding: 30px; }
-      .contact-card h3 { margin: 0 0 12px; }
-      .contact-row {
-        display: flex; align-items: center; justify-content: space-between;
-        padding: 15px 6px; text-decoration: none;
-        border-top: 1px solid rgba(10,108,255,0.14);
-        transition: padding-left 0.25s ease;
-      }
-      .contact-row:hover { padding-left: 12px; }
-      .c-name { font-weight: 800; }
-      .c-handle { color: var(--blue); font-weight: 700; }
-
-      /* ---------- Footer ---------- */
-      footer { margin-top: 72px; padding: 0 16px 26px; }
-      .footer-in {
-        max-width: 1200px; margin: 0 auto;
-        display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
-        padding: 24px 30px; border-radius: 28px;
-        background: rgba(255,255,255,0.5);
-        -webkit-backdrop-filter: blur(14px) saturate(1.7);
-        backdrop-filter: blur(14px) saturate(1.7);
-        border: 1px solid var(--glass-border);
-        box-shadow: var(--specular), var(--shadow-sm);
-      }
-      .f-main { font-weight: 800; margin: 0; }
-      .f-sub { color: var(--muted); margin: 3px 0 0; font-size: 14px; }
-      .f-right { color: var(--dim); font-weight: 700; margin: 0; }
-
-      @media (max-width: 900px) {
-        .hero { grid-template-columns: 1fr; padding-top: 48px; gap: 36px; }
-        .about { grid-template-columns: 1fr; }
-        .nav-links { display: none; }
-        .brand-domain { display: none; }
-      }
-      @media (max-width: 560px) {
-        .wrap { padding: 0 18px; }
-        .grid, .lab { grid-template-columns: 1fr; }
-        .hero-stat, .channel-stat { padding: 0 16px; }
-        .hero-stat:first-child, .channel-stat:first-child { padding-left: 0; }
-        .download, .channel { padding: 30px 26px; }
-        .nav-cta { font-size: 13px; padding: 9px 14px; }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .reveal { opacity: 1; transform: none; transition: none; }
-        .pulse-dot::after { animation: none; }
-        html { scroll-behavior: auto; }
-      }
-      /* ---------- Mockup A exact layout ---------- */
-      .nav-right { display: flex; align-items: center; gap: 10px; margin-left: auto; }
-      .nav-links { margin-left: auto; }
-      .nav-links a.active {
-        background: rgba(255,255,255,0.85); color: var(--ink);
-        box-shadow: var(--specular), var(--shadow-sm);
-      }
-      .nav-icon-btn {
-        width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center;
-        color: var(--ink); text-decoration: none;
-        background: rgba(255,255,255,0.6); border: 1px solid var(--glass-border);
-        box-shadow: var(--specular);
-      }
-      .nav-avatar { width: 42px; height: 42px; border-radius: 50%; overflow: hidden; flex: none;
-        border: 2px solid rgba(255,255,255,0.95); box-shadow: var(--shadow-sm); }
-      .nav-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
-      .hero-pill .spark { color: var(--blue); font-size: 14px; }
-      .hero-pill { letter-spacing: 0.01em; text-transform: none; font-size: 14px; color: var(--muted); font-weight: 700; }
-      h1 .grad {
-        background: linear-gradient(115deg, #2f8cff, var(--blue) 45%, #003a9e 130%);
-        -webkit-background-clip: text; background-clip: text; color: transparent;
-      }
-      .hero-tagline {
-        font-size: clamp(24px, 3.4vw, 36px); font-weight: 650; letter-spacing: -0.02em;
-        color: #33507e; margin: -6px 0 14px;
-      }
-      .cta-arrow {
-        display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
-        background: rgba(255,255,255,0.28); border: 1px solid rgba(255,255,255,0.55); font-size: 16px;
-      }
-      .play-dot {
-        display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
-        border: 1.8px solid var(--ink); font-size: 12px; padding-left: 2px;
-      }
-      .hero-stats { margin-top: 40px; }
-      .hero-stat b { font-size: 21px; display: inline; }
-      .hero-stat span { display: block; margin-top: 2px; }
-      .stat-unit { font-size: 15px; color: var(--muted); }
-      .feat-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
-      .feat-head h2 { font-size: clamp(26px, 3.4vw, 36px); }
-      .feat-all { color: var(--blue); font-weight: 750; text-decoration: none; white-space: nowrap; }
-      .feat-row { display: flex; gap: 20px; align-items: flex-start; }
-      .feat-icon {
-        width: 104px; height: 104px; border-radius: 28px; object-fit: cover; flex: none;
-        border: 1px solid rgba(255,255,255,0.95);
-        box-shadow: var(--specular), 0 18px 40px rgba(10,60,160,0.22);
-      }
-      .feat-main { min-width: 0; flex: 1; }
-      .feat-cat {
-        display: inline-block; font-size: 11px; font-weight: 900; letter-spacing: 0.09em;
-        color: var(--blue-deep); background: rgba(10,108,255,0.13);
-        padding: 4px 11px; border-radius: 999px; margin-bottom: 8px;
-      }
-      .feat-main h3 { font-size: 23px; }
-      .feat-main p { color: var(--muted); margin: 7px 0 0; font-size: 15px; }
-      .feat-main .tags { margin-top: 13px; }
-      .price-pill {
-        display: inline-flex; align-items: center; gap: 8px; flex: none;
-        padding: 10px 18px; border-radius: 999px; font-weight: 850; font-size: 16px;
-        background: rgba(255,255,255,0.72); border: 1px solid rgba(255,255,255,0.95);
-        box-shadow: var(--specular), var(--shadow-sm);
-      }
-      .price-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--blue); }
-      .chev {
-        width: 46px; height: 46px; border-radius: 50%; flex: none;
-        display: grid; place-items: center; text-decoration: none;
-        font-size: 26px; font-weight: 700; color: var(--ink); line-height: 1;
-        background: rgba(255,255,255,0.7); border: 1px solid rgba(255,255,255,0.95);
-        box-shadow: var(--specular), var(--shadow-sm);
-      }
-      .cta-banner {
-        display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
-        margin-top: 56px; padding: 34px 38px; border-radius: 32px; color: #fff;
-        background:
-          radial-gradient(460px 260px at 92% -30%, rgba(120,195,255,0.75), transparent 62%),
-          linear-gradient(130deg, #2f8cff, var(--blue) 48%, var(--blue-deep));
-        border: 1px solid rgba(255,255,255,0.55);
-        box-shadow: inset 0 1px 0 rgba(255,255,255,0.7), 0 30px 70px rgba(10,108,255,0.4);
-      }
-      .cta-banner h3 { font-size: 26px; letter-spacing: -0.02em; margin: 0 0 6px; }
-      .cta-banner p { margin: 0; color: rgba(255,255,255,0.85); }
-      .bottom-nav { display: none; }
-      @media (max-width: 900px) {
-        .hero-visual-col { display: none; }
-        .hero { padding: 40px 0 34px; }
-        .nav-links { display: none; }
-        .bottom-nav {
-          display: flex; position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 60;
-          padding: 10px; border-radius: 999px;
-          background: rgba(255,255,255,0.58);
-          -webkit-backdrop-filter: blur(16px) saturate(1.8);
-          backdrop-filter: blur(16px) saturate(1.8);
-          border: 1px solid var(--glass-border);
-          box-shadow: var(--specular), 0 24px 60px rgba(10,60,160,0.28);
-        }
-        .bottom-nav a {
-          flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px;
-          padding: 9px 0 7px; border-radius: 999px; text-decoration: none;
-          color: var(--muted); font-size: 12px; font-weight: 700;
-        }
-        .bottom-nav a.active {
-          color: #fff;
-          background: linear-gradient(145deg, #4da3ff, var(--blue) 55%, var(--blue-deep));
-          box-shadow: inset 0 1px 0 rgba(255,255,255,0.65), 0 12px 28px rgba(10,108,255,0.4);
-        }
-        footer { padding-bottom: 120px; }
-      }
-      @media (max-width: 560px) {
-        .feat-icon { width: 86px; height: 86px; border-radius: 24px; }
-        .feat-row { gap: 15px; }
-        .price-pill { padding: 8px 13px; font-size: 14px; }
-        .hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); }
-        .hero-stat { padding: 0 14px; }
-        .cta-row .btn { flex: 1; justify-content: center; padding: 15px 10px; font-size: 15px; }
-        .card { padding: 22px; }
-      }
-      /* ---------- Mobile compact + anti-lag ---------- */
-      section { content-visibility: auto; contain-intrinsic-size: auto 600px; }
-      @media (max-width: 900px) {
-        .card, .lab-item, .channel, .contact-card {
-          -webkit-backdrop-filter: none; backdrop-filter: none;
-          background: linear-gradient(150deg, rgba(255,255,255,0.88), rgba(235,245,255,0.82));
-        }
-        .card:hover, .lab-item:hover, .btn:hover, .toko-menu a:hover, .expand-btn:hover { transform: none; }
-        .glow { display: none; }
-        .reveal { transition: opacity 0.35s ease; transform: none; }
-      }
-      @media (max-width: 560px) {
-        body { font-size: 15px; }
-        .wrap { padding: 0 16px; }
-        .nav { top: 10px; padding: 0 12px; }
-        .nav-in { padding: 8px 8px 8px 14px; gap: 12px; }
-        .logo-dot { width: 28px; height: 28px; border-radius: 9px; }
-        .brand-name { font-size: 16px; }
-        .nav-icon-btn, .nav-avatar { width: 38px; height: 38px; }
-        .hero { padding: 30px 0 22px; }
-        h1 { font-size: 46px; margin: 16px 0 8px; }
-        .hero-tagline { font-size: 22px; margin-bottom: 10px; }
-        .hero-sub { font-size: 15.5px; margin-bottom: 22px; }
-        .hero-btn { padding: 13px 8px !important; font-size: 14.5px; }
-        .cta-arrow, .play-dot { width: 26px; height: 26px; font-size: 13px; }
-        .hero-stats { margin-top: 28px; }
-        .hero-stat b { font-size: 18px; }
-        .hero-stat span { font-size: 11.5px; }
-        section { padding: 30px 0 4px; }
-        h2 { font-size: 26px; }
-        .sec-head { margin-bottom: 20px; }
-        .sec-head p { font-size: 15px; }
-        .grid, .lab { gap: 14px; }
-        .card { padding: 18px; border-radius: 24px; }
-        .feat-row { gap: 13px; }
-        .feat-icon { width: 64px; height: 64px; border-radius: 19px; }
-        .feat-cat { font-size: 10px; padding: 3px 9px; margin-bottom: 6px; }
-        .feat-main h3 { font-size: 17.5px; line-height: 1.25; }
-        .feat-main p { font-size: 13.5px; line-height: 1.5; margin-top: 5px; }
-        .feat-main .tags { margin-top: 10px; gap: 6px; }
-        .tag { font-size: 11px; padding: 4px 10px; }
-        .price-pill { padding: 7px 12px; font-size: 13px; gap: 6px; }
-        .price-dot { width: 6px; height: 6px; }
-        .detail { margin-top: 14px; padding-top: 13px; }
-        .detail ul { font-size: 13.5px; gap: 7px; padding-left: 17px; }
-        .card-foot { padding-top: 16px; gap: 10px; }
-        .card-foot .btn { flex: 1; justify-content: center; padding: 12px 8px; font-size: 13.5px; }
-        .chev { width: 42px; height: 42px; font-size: 23px; }
-        .card h3, .lab-item h3 { font-size: 18px; }
-        .card > p, .lab-item > p { font-size: 14px; margin-top: 12px; }
-        .icon-circle { width: 44px; height: 44px; border-radius: 14px; font-size: 18px; }
-        .badge { font-size: 11px; padding: 5px 10px; }
-        .expand-btn { padding: 10px 16px; font-size: 13.5px; }
-        .lab-item { padding: 18px; border-radius: 24px; }
-        .download, .channel { padding: 24px 20px; border-radius: 24px; }
-        .download h3 { font-size: 23px; }
-        .channel h3 { font-size: 22px; }
-        .contact-card { padding: 22px; }
-        .cta-banner { padding: 24px 20px; border-radius: 24px; margin-top: 36px; }
-        .cta-banner h3 { font-size: 21px; }
-        .filters, .toko-menu { gap: 8px; margin-bottom: 18px; }
-        .chip { padding: 9px 15px; font-size: 13px; }
-        .toko-menu a { padding: 9px 14px; font-size: 13px; }
-        .footer-in { padding: 20px; border-radius: 24px; }
-      }
-
-      /* ---------- Bottom nav anti-lag ---------- */
-      html { scroll-padding-top: 84px; }
-      @media (max-width: 900px) {
-        html { scroll-behavior: auto; }
-        section { content-visibility: visible; }
-        .bottom-nav {
-          -webkit-backdrop-filter: blur(10px) saturate(1.4);
-          backdrop-filter: blur(10px) saturate(1.4);
-          background: rgba(255,255,255,0.82);
-          transform: translateZ(0);
-        }
-        .nav-in {
-          -webkit-backdrop-filter: blur(10px) saturate(1.4);
-          backdrop-filter: blur(10px) saturate(1.4);
-          background: rgba(255,255,255,0.82);
-        }
-        .pulse-dot::after { animation: none; }
-        .reveal { opacity: 1; transition: none; }
-      }
-
-      /* ---------- Contact premium ---------- */
-      .contact-card { padding: 28px 24px; }
-      .contact-eyebrow { font-size: 11px; font-weight: 900; letter-spacing: 0.16em; color: var(--blue); margin: 0 0 6px; }
-      .contact-card h3 { font-size: 27px; margin: 0 0 6px; }
-      .contact-sub { color: var(--muted); font-size: 14px; margin: 0 0 20px; }
-      .contact-row {
-        display: flex; align-items: center; gap: 14px;
-        padding: 13px 14px; margin-top: 10px; border-radius: 20px; text-decoration: none;
-        background: rgba(255,255,255,0.62);
-        border: 1px solid rgba(255,255,255,0.92);
-        box-shadow: var(--specular), 0 8px 22px rgba(10,60,160,0.08);
-        transition: transform 0.25s ease;
-      }
-      .contact-row:hover { padding-left: 14px; transform: translateY(-2px); }
-      .contact-row.wa {
-        color: #fff;
-        background: linear-gradient(135deg, #2f8cff, var(--blue) 52%, var(--blue-deep));
-        border-color: rgba(255,255,255,0.55);
-        box-shadow: inset 0 1px 0 rgba(255,255,255,0.7), 0 18px 40px rgba(10,108,255,0.38);
-      }
-      .c-tile {
-        width: 46px; height: 46px; border-radius: 15px; flex: none;
-        display: grid; place-items: center; color: #fff;
-        font-weight: 900; font-size: 17px;
-        background: linear-gradient(145deg, #4da3ff, var(--blue) 55%, var(--blue-deep));
-        box-shadow: inset 0 1px 0 rgba(255,255,255,0.75), 0 10px 22px rgba(10,108,255,0.32);
-      }
-      .c-tile.dark {
-        background: linear-gradient(145deg, #3a4568, var(--black) 68%);
-        box-shadow: inset 0 1px 0 rgba(255,255,255,0.5), 0 10px 22px rgba(5,7,13,0.3);
-        font-size: 14px;
-      }
-      .c-tile.wa-tile {
-        background: rgba(255,255,255,0.22);
-        border: 1px solid rgba(255,255,255,0.55);
-        box-shadow: inset 0 1px 0 rgba(255,255,255,0.7);
-      }
-      .c-text { display: flex; flex-direction: column; min-width: 0; flex: 1; }
-      .c-name { font-weight: 850; font-size: 16px; line-height: 1.3; }
-      .c-desc { color: var(--muted); font-size: 13px; font-weight: 600; }
-      .contact-row.wa .c-desc { color: rgba(255,255,255,0.85); }
-      .c-go {
-        flex: none; font-weight: 850; font-size: 13.5px; color: var(--blue-deep);
-        background: #fff; padding: 9px 16px; border-radius: 999px;
-        box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), 0 8px 20px rgba(0,40,120,0.25);
-      }
-      .c-chev { flex: none; font-size: 24px; font-weight: 700; color: var(--dim); line-height: 1; }
-
-      /* ---------- Hero showcase (konsep 1) ---------- */
-      .hero.showcase { align-items: center; }
-      .showcase-card {
-        padding: 26px; border-radius: 34px;
-        background: linear-gradient(150deg, rgba(255,255,255,0.8), rgba(255,255,255,0.45) 55%, rgba(200,230,255,0.55));
-        border: 1px solid rgba(255,255,255,0.95);
-        box-shadow: var(--specular), 0 34px 80px rgba(10,60,160,0.22);
-      }
-      .showcase-top { display: flex; gap: 18px; align-items: flex-start; }
-      .showcase-icon {
-        width: 92px; height: 92px; border-radius: 26px; object-fit: cover; flex: none;
-        border: 1px solid rgba(255,255,255,0.95);
-        box-shadow: var(--specular), 0 18px 40px rgba(10,60,160,0.25);
-      }
-      .showcase-id { flex: 1; min-width: 0; }
-      .showcase-id h3 { font-size: 25px; letter-spacing: -0.02em; margin: 0; }
-      .showcase-id p { color: var(--muted); font-size: 14.5px; margin: 6px 0 0; }
-      .showcase-rows { display: grid; gap: 10px; margin-top: 20px; }
-      .showcase-row {
-        display: flex; align-items: center; gap: 13px; text-decoration: none;
-        padding: 11px 14px; border-radius: 20px;
-        background: rgba(255,255,255,0.62);
-        border: 1px solid rgba(255,255,255,0.92);
-        box-shadow: var(--specular), 0 8px 22px rgba(10,60,160,0.08);
-      }
-      .showcase-row img { width: 44px; height: 44px; border-radius: 13px; object-fit: cover; flex: none; }
-      .sr-text { display: flex; flex-direction: column; flex: 1; min-width: 0; }
-      .sr-text b { font-size: 15px; line-height: 1.3; }
-      .sr-text span { color: var(--muted); font-size: 12.5px; font-weight: 600; }
-      .sr-price { font-weight: 850; font-size: 14px; color: var(--blue-deep); flex: none; }
-      .showcase-cta { width: 100%; justify-content: center; margin-top: 18px; padding: 15px; }
-      @media (max-width: 900px) {
-        .hero.showcase { grid-template-columns: 1fr; }
-        .showcase-card { margin-top: 6px; }
-      }
-      @media (max-width: 560px) {
-        .showcase-card { padding: 20px; border-radius: 28px; }
-        .showcase-icon { width: 72px; height: 72px; border-radius: 21px; }
-        .showcase-id h3 { font-size: 21px; }
-        .showcase-id p { font-size: 13.5px; }
-        .showcase-top { gap: 14px; }
-        .showcase-top .price-pill { display: none; }
-      }
-    </style>
-  </head>
-  <body>
-
-    <!-- NAV -->
-    <nav class="nav">
-      <div class="nav-in">
-        <a class="brand" href="#">
-          <span class="logo-dot" aria-hidden="true"></span>
-          <span class="brand-name">Sendy Syah</span>
-        </a>
-        <div class="nav-links">
-          <a href="#" class="active">Home</a>
-          <a href="#toko">Produk</a>
-          <a href="#proyek">Proyek</a>
-          <a href="#kontak">Tentang</a>
-        </div>
-        <div class="nav-right">
-          <a class="nav-icon-btn" href="#toko" aria-label="Cari produk"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></a>
-          <a class="nav-avatar" href="#kontak" aria-label="Tentang Sendy"><img src="./avatar.jpg" alt="Sendy Syah" width="42" height="42" decoding="async" /></a>
-        </div>
+  <header class="hero">
+    <div>
+      <span class="badge"><span class="spark" aria-hidden="true">✦</span> Koleksi Produk Digital <b>2026</b></span>
+      <h1>Produk digital yang benar-benar <span class="grad">berfungsi.</span>
+        <svg class="swoosh" viewBox="0 0 230 14" fill="none" aria-hidden="true"><path d="M3 11C60 3 150 2 227 8" stroke="#0a6cff" stroke-width="3" stroke-linecap="round" opacity=".55"/></svg>
+      </h1>
+      <p class="hero-sub">Aplikasi, bot, dan sistem buat kebutuhan nyata — dari catat keuangan, kasir warung, sampai undangan digital. Semuanya sudah jalan dan dipakai, tanpa ribet.</p>
+      <div class="cta-row">
+        <a class="btn primary" href="#toko">Jelajahi Produk <span class="ring" aria-hidden="true">→</span></a>
+        <a class="btn" href="#proyek"><span class="play" aria-hidden="true">▶</span> Lihat Katalog</a>
       </div>
-    </nav>
-
-    <div class="wrap">
-
-      <!-- HERO -->
-      <header class="hero showcase">
-        <div class="reveal">
-          <span class="hero-pill"><span class="spark">✦</span> Produk Digital — Indonesia</span>
-          <h1>Produk digital yang <span class="grad">beneran jalan.</span></h1>
-          <p class="hero-sub">Aplikasi, bot, dan sistem buat kebutuhan nyata — dari catat keuangan, kasir warung, sampai undangan digital. Semuanya sudah jalan dan dipakai.</p>
-          <div class="cta-row">
-            <a class="btn lime hero-btn" href="#toko">Lihat Produk <span class="cta-arrow">→</span></a>
-            <a class="btn hero-btn" href="#proyek"><span class="play-dot">▷</span> Lihat Proyek</a>
-          </div>
-          <div class="hero-stats" aria-label="Ringkasan">
-            <div class="hero-stat"><b>9+</b><span>proyek berjalan</span></div>
-            <div class="hero-stat"><b>66</b><span>template undangan</span></div>
-            <div class="hero-stat"><b>EP57</b><span>seri POV YouTube</span></div>
-          </div>
-        </div>
-        <div class="showcase-card reveal">
-          <div class="showcase-top">
-            <img class="showcase-icon" src="./icon-ssrspace.webp" alt="SSR Space" width="92" height="92" decoding="async" />
-            <div class="showcase-id">
-              <span class="feat-cat">PRODUK UNGGULAN</span>
-              <h3>SSR Space</h3>
-              <p>Catat keuangan per dompet pakai suara, scan struk, widget, dan NFC e-money.</p>
-            </div>
-            <span class="price-pill"><span class="price-dot"></span>Rp15.000</span>
-          </div>
-          <div class="showcase-rows">
-            <a class="showcase-row" href="https://lynk.id/senzwh/jxyzd1w94761" target="_blank" rel="noopener">
-              <img src="./icon-kasirteh.webp" alt="Kasir Teh" width="44" height="44" loading="lazy" decoding="async" />
-              <span class="sr-text"><b>Kasir Teh</b><span>POS + QRIS buat warung es teh</span></span>
-              <span class="sr-price">Rp9.900</span><span class="c-chev">›</span>
-            </a>
-            <a class="showcase-row" href="https://lynk.id/senzwh/10rz5jwj3e5g" target="_blank" rel="noopener">
-              <img src="./icon-bundle.webp" alt="Bundle Motion Graphics SSR" width="44" height="44" loading="lazy" decoding="async" />
-              <span class="sr-text"><b>Bundle Motion Graphics</b><span>Skill + tutorial video edukasi</span></span>
-              <span class="sr-price">Rp14.900</span><span class="c-chev">›</span>
-            </a>
-            <a class="showcase-row" href="https://invwed.pos-ssr.site" target="_blank" rel="noopener">
-              <img src="./icon-undanganku.webp" alt="UndanganKu Studio" width="44" height="44" loading="lazy" decoding="async" />
-              <span class="sr-text"><b>UndanganKu Studio</b><span>66 template undangan digital</span></span>
-              <span class="sr-price">Mulai Rp0</span><span class="c-chev">›</span>
-            </a>
-          </div>
-          <a class="btn lime showcase-cta" href="https://lynk.id/senzwh/0w7dzzkooz2r" target="_blank" rel="noopener">Beli SSR Space di Lynk.id <span class="cta-arrow">→</span></a>
-        </div>
-      </header>
-
-      <!-- 01 TOKO DIGITAL -->
-      <section id="toko">
-        <div class="sec-head reveal">
-          <div class="feat-head">
-            <h2>Produk Unggulan</h2>
-            <a class="feat-all" href="https://lynk.id/senzwh" target="_blank" rel="noopener">Lihat Semua &gt;</a>
-          </div>
-          <p>Semua dibeli lewat Lynk.id — bayar sekali, file langsung dikirim.</p>
-        </div>
-
-        <div class="toko-menu reveal">
-          <a href="#toko-ssrspace">SSR Space <b>· Rp15.000</b></a>
-          <a href="#toko-kasirteh">Kasir Teh <b>· Rp9.900</b></a>
-          <a href="#toko-bundle">Bundle Motion Graphics SSR <b>· Rp14.900</b></a>
-        </div>
-
-        <div class="grid">
-          <article class="card" id="toko-ssrspace">
-            <div class="feat-row">
-              <img class="feat-icon" src="./icon-ssrspace.webp" alt="SSR Space" width="104" height="104" loading="lazy" decoding="async" />
-              <div class="feat-main">
-                <span class="feat-cat">AI APP</span>
-                <h3>SSR Space</h3>
-                <p>Catat keuangan per dompet pakai suara, scan struk, widget, dan NFC e-money.</p>
-                <div class="tags"><span class="tag">Suara AI</span><span class="tag">Scan struk</span><span class="tag">NFC</span></div>
-              </div>
-              <span class="price-pill"><span class="price-dot"></span>Rp15.000</span>
-            </div>
-            <div class="detail">
-              <ul>
-                <li><strong>Per dompet</strong> — pemasukan &amp; pengeluaran tercatat rapi per dompet, nggak kecampur.</li>
-                <li><strong>Laporan rapi</strong> — lihat pemasukan vs pengeluaran per hari, minggu, bulan, sampai tahun.</li>
-                <li><strong>Catat pakai suara + scan struk</strong> — ngomong atau foto struk, transaksi tercatat sendiri.</li>
-                <li><strong>Widget + NFC e-money</strong> — catat cepat dari layar utama, cek saldo kartu tinggal tempel.</li>
-                <li><strong>Enak dilihat</strong> — tampilan monokrom bersih, angka gampang dibaca, nggak bikin pusing.</li>
-                <li><strong>File APK</strong> — beli sekali, file APK Android langsung bisa diunduh.</li>
-              </ul>
-            </div>
-            <div class="card-foot">
-              <a class="btn lime dl-btn" href="https://lynk.id/senzwh/0w7dzzkooz2r" target="_blank" rel="noopener">Beli di Lynk.id — Rp15.000 →</a><a class="chev" href="https://lynk.id/senzwh/0w7dzzkooz2r" target="_blank" rel="noopener" aria-label="Beli SSR Space">›</a>
-            </div>
-          </article>
-
-          <article class="card" id="toko-kasirteh">
-            <div class="feat-row">
-              <img class="feat-icon" src="./icon-kasirteh.webp" alt="Kasir Teh" width="104" height="104" loading="lazy" decoding="async" />
-              <div class="feat-main">
-                <span class="feat-cat">POS &amp; KASIR APP</span>
-                <h3>Kasir Teh</h3>
-                <p>POS tunai + QRIS buat warung es teh, tutup shift, dan stok gudang.</p>
-                <div class="tags"><span class="tag">POS</span><span class="tag">QRIS</span><span class="tag">Offline</span></div>
-              </div>
-              <span class="price-pill"><span class="price-dot"></span>Rp9.900</span>
-            </div>
-            <div class="detail">
-              <ul>
-                <li><strong>POS tunai + QRIS</strong> — terima pembayaran tunai dan QRIS dalam satu aplikasi.</li>
-                <li><strong>Tutup shift &amp; Kelola Kasir</strong> — kasir tercatat per shift, selisih ketahuan.</li>
-                <li><strong>Stok gudang</strong> — stok warung kepantau, nggak tebak-tebakan.</li>
-                <li><strong>Database lokal</strong> — data di HP sendiri, tanpa langganan bulanan.</li>
-                <li><strong>Bebas penuh</strong> — setelah dibeli, file ini sepenuhnya milik pembeli: bebas dipakai, diubah, atau dibagikan dengan cara apa pun.</li>
-              </ul>
-            </div>
-            <div class="card-foot">
-              <p class="dl-meta">Harga coret <s>Rp25.000</s></p>
-              <a class="btn lime dl-btn" href="https://lynk.id/senzwh/jxyzd1w94761" target="_blank" rel="noopener">Beli di Lynk.id — Rp9.900 →</a><a class="chev" href="https://lynk.id/senzwh/jxyzd1w94761" target="_blank" rel="noopener" aria-label="Beli Kasir Teh">›</a>
-            </div>
-          </article>
-
-          <article class="card" id="toko-bundle">
-            <div class="feat-row">
-              <img class="feat-icon" src="./icon-bundle.webp" alt="Bundle Motion Graphics SSR" width="104" height="104" loading="lazy" decoding="async" />
-              <div class="feat-main">
-                <span class="feat-cat">MOTION GRAPHICS</span>
-                <h3>Bundle Motion Graphics SSR</h3>
-                <p>Skill Claude v5 + tutorial + workflow buat video edukasi AI gaya SSR.</p>
-                <div class="tags"><span class="tag">Skill Claude</span><span class="tag">Tutorial</span><span class="tag">Workflow</span></div>
-              </div>
-              <span class="price-pill"><span class="price-dot"></span>Rp14.900</span>
-            </div>
-            <div class="detail">
-              <ul>
-                <li><strong>Skill Claude v5</strong> — skill motion graphics buat Claude, siap pakai.</li>
-                <li><strong>Tutorial lengkap</strong> — dari cari ide, nulis naskah, sampai video jadi.</li>
-                <li><strong>Workflow SenzSpace</strong> — cara kerja yang gua pakai tiap hari buat produksi.</li>
-                <li><strong>Video edukasi AI</strong> — gaya visual SSR yang konsisten, bukan asal tempel.</li>
-                <li><strong>Bebas penuh</strong> — setelah dibeli, file ini sepenuhnya milik pembeli: bebas dipakai, diubah, atau dibagikan dengan cara apa pun.</li>
-              </ul>
-            </div>
-            <div class="card-foot">
-              <a class="btn lime dl-btn" href="https://lynk.id/senzwh/10rz5jwj3e5g" target="_blank" rel="noopener">Beli di Lynk.id — Rp14.900 →</a><a class="chev" href="https://lynk.id/senzwh/10rz5jwj3e5g" target="_blank" rel="noopener" aria-label="Beli Bundle Motion Graphics">›</a>
-            </div>
-          </article>
-        </div>
-
-        <p class="toko-all"><a href="https://lynk.id/senzwh" target="_blank" rel="noopener">Lihat semua di lynk.id/senzwh →</a> &nbsp;·&nbsp; <a href="#belajar">Ebook trading ada di bawah — Belajar Trading Bareng ↓</a></p>
-      </section>
-
-      <!-- 02 PROYEK UTAMA -->
-      <section id="proyek">
-        <div class="sec-head reveal">
-          <p class="sec-label">PROYEK UTAMA</p>
-          <h2>Enam yang paling aktif dirawat.</h2>
-          <p>Saring per kategori — semuanya mulai dari masalah nyata sehari-hari: selisih kas, laci yang nggak cocok, stok yang susah dicek.</p>
-        </div>
-
-        <div class="filters" role="group" aria-label="Saring proyek">
-          <button class="chip" type="button" data-filter="all" aria-pressed="true">Semua</button>
-          <button class="chip" type="button" data-filter="app" aria-pressed="false">Aplikasi</button>
-          <button class="chip" type="button" data-filter="bot" aria-pressed="false">Bot &amp; Otomasi</button>
-          <button class="chip" type="button" data-filter="ai" aria-pressed="false">AI &amp; Konten</button>
-        </div>
-
-        <div class="grid">
-          <article class="card" data-cat="app">
-            <div class="top">
-              <div class="id-row">
-                <span class="icon-circle lime" aria-hidden="true">U</span>
-                <h3>UndanganKu Studio</h3>
-              </div>
-              <span class="badge lime"><span class="pulse-dot"></span> Live</span>
-            </div>
-            <p>Studio bikin undangan pernikahan digital: 66 template premium, editor lengkap, publish jadi link, RSVP + QR check-in, sampai sebar undangan lewat WhatsApp — langsung dari browser, tanpa install.</p>
-            <div class="tags"><span class="tag">Website</span><span class="tag">66 template</span><span class="tag">RSVP + QR check-in</span></div>
-            <div class="detail" id="detail-undangan" hidden>
-              <ul>
-                <li><strong>66 template premium</strong> — Adat, Gen Z, Luxury, Islami, sampai tanpa foto; tiap template mengubah keseluruhan undangan, bukan cuma warna.</li>
-                <li><strong>Editor + preview live</strong> — atur data mempelai, acara, foto, musik, dan transisi; hasilnya langsung kelihatan di HP.</li>
-                <li><strong>RSVP per sesi + QR check-in</strong> — tamu pilih Akad/Resepsi dan dapat QR; di pintu masuk tinggal scan.</li>
-                <li><strong>Sebar Undangan</strong> — daftar tamu, link personal per tamu, kirim lewat WhatsApp, rekap status otomatis.</li>
-                  <li><strong>Mulai gratis</strong> — coba dulu Rp0; paket berbayar Rp49.900–Rp129rb sekali bayar.</li>
-              </ul>
-            </div>
-            <div class="card-foot">
-              <button class="expand-btn" type="button" data-expand="detail-undangan" aria-expanded="false" aria-controls="detail-undangan"><span class="expand-label">Lihat proyek</span> <span class="arrow">→</span></button>
-              <a class="btn lime" href="https://invwed.pos-ssr.site/" target="_blank" rel="noopener">Buka UndanganKu Studio →</a>
-            </div>
-          </article>
-
-          <article class="card" data-cat="app ai">
-            <div class="top">
-              <div class="id-row">
-                <span class="icon-circle lime" aria-hidden="true">S</span>
-                <h3>SSR-SPACE</h3>
-              </div>
-              <span class="badge lime"><span class="pulse-dot"></span> Live · v2.88.44</span>
-            </div>
-            <p>Aplikasi keuangan pribadi monokrom premium: catat per dompet lewat suara, scan struk, widget Catat Cepat, sampai cek saldo e-money pakai NFC. Terkunci PIN + sidik jari.</p>
-            <div class="tags"><span class="tag">Flutter</span><span class="tag">Suara AI</span><span class="tag">Scan struk AI</span><span class="tag">NFC e-money</span><span class="tag">Offline-first</span></div>
-            <div class="detail" id="detail-ssr" hidden>
-              <ul>
-                <li><strong>Catat pakai suara</strong> — ngomong aja, Mang AI mengubahnya jadi transaksi rapi per dompet.</li>
-                <li><strong>Scan struk otomatis</strong> — foto struk, transaksi langsung tercatat pakai AI.</li>
-                <li><strong>Widget Catat Cepat</strong> — catat pengeluaran, pemasukan, transfer, dan scan langsung dari layar utama.</li>
-                <li><strong>NFC e-money</strong> — tempel kartu, saldo terbaca dan tertaut ke dompetnya.</li>
-                <li><strong>Reminder harian</strong> — pengingat lembut biar nggak ada hari yang kelewat dicatat.</li>
-                <li><strong>Aman</strong> — kunci PIN + sidik jari, offline-first, sinkron cloud belakangan.</li>
-              </ul>
-            </div>
-            <div class="card-foot">
-              <button class="expand-btn" type="button" data-expand="detail-ssr" aria-expanded="false" aria-controls="detail-ssr"><span class="expand-label">Lihat proyek</span> <span class="arrow">→</span></button>
-            </div>
-          </article>
-
-          <article class="card" data-cat="app">
-            <div class="top">
-              <div class="id-row">
-                <span class="icon-circle purple" aria-hidden="true">L</span>
-                <h3>LACI</h3>
-              </div>
-              <span class="badge amber"><span class="pulse-dot"></span> Dikembangkan</span>
-            </div>
-            <p>Pengganti SSR POS yang jauh lebih ringan: aplikasi Android native buat kasir mencatat laci kas sendiri per shift. Jalan 100% offline tanpa backend — buka, catat, beres.</p>
-            <div class="tags"><span class="tag">Kotlin</span><span class="tag">Jetpack Compose</span><span class="tag">Tanpa backend</span></div>
-            <div class="detail" id="detail-laci" hidden>
-              <ul>
-                <li><strong>Per shift</strong> — kasir mencatat isi laci kasnya sendiri tiap pergantian shift.</li>
-                <li><strong>100% offline</strong> — tanpa backend, tanpa server, data aman di HP kasir.</li>
-                <li><strong>Jauh lebih ringan dari SSR POS</strong> — buka, catat, beres.</li>
-              </ul>
-            </div>
-            <div class="card-foot">
-              <button class="expand-btn" type="button" data-expand="detail-laci" aria-expanded="false" aria-controls="detail-laci"><span class="expand-label">Lihat proyek</span> <span class="arrow">→</span></button>
-            </div>
-          </article>
-
-          <article class="card" data-cat="app ai">
-            <div class="top">
-              <div class="id-row">
-                <span class="icon-circle lime" aria-hidden="true">S</span>
-                <h3>Senz Browser</h3>
-              </div>
-              <span class="badge lime"><span class="pulse-dot"></span> Live</span>
-            </div>
-            <p>Browser Android dengan “mesin mod” per situs: ganti warna halaman, hapus banner, ekspor data — plus panel AI, scraper Tokopedia, dan Karir Toolkit 7 alat.</p>
-            <div class="tags"><span class="tag">Kotlin</span><span class="tag">WebView</span><span class="tag">AI lokal</span></div>
-            <div class="detail" id="detail-senz" hidden>
-              <ul>
-                <li><strong>Mesin mod per situs</strong> — ganti warna halaman, hapus banner, ekspor data, tiap situs bisa punya mod sendiri.</li>
-                <li><strong>Panel AI</strong> — modding halaman cukup pakai perintah bahasa biasa.</li>
-                <li><strong>Scraper Tokopedia</strong> bawaan buat narik data produk.</li>
-                <li><strong>Karir Toolkit</strong> — 7 alat bantu cari kerja dalam satu browser.</li>
-              </ul>
-            </div>
-            <div class="card-foot">
-              <button class="expand-btn" type="button" data-expand="detail-senz" aria-expanded="false" aria-controls="detail-senz"><span class="expand-label">Lihat proyek</span> <span class="arrow">→</span></button>
-            </div>
-          </article>
-
-          <article class="card" data-cat="app ai">
-            <div class="top">
-              <div class="id-row">
-                <span class="icon-circle purple" aria-hidden="true">D</span>
-                <h3>DeepSeek Harness</h3>
-              </div>
-              <span class="badge lime"><span class="pulse-dot"></span> Live · vc331</span>
-            </div>
-            <p>Aplikasi AI-agent Android: tool-calling, Artifacts, worker device-as-server, dan memori ber-provenance.</p>
-            <div class="tags"><span class="tag">Kotlin</span><span class="tag">DeepSeek</span><span class="tag">Tool-calling</span></div>
-            <div class="detail" id="detail-harness" hidden>
-              <ul>
-                <li><strong>Tool-calling</strong> — agent ngerjain tugas, buka aplikasi, kelola file, bikin dokumen.</li>
-                <li><strong>Artifacts</strong> — bikin halaman &amp; dokumen langsung dari chat.</li>
-                <li><strong>Device-as-server</strong> — worker jalan sendiri, tanpa server terpisah.</li>
-                <li><strong>Memori ber-provenance</strong> — tiap fakta yang diingat bisa dilacak sumbernya dan dikoreksi.</li>
-                </ul>
-            </div>
-            <div class="card-foot">
-              <button class="expand-btn" type="button" data-expand="detail-harness" aria-expanded="false" aria-controls="detail-harness"><span class="expand-label">Lihat proyek</span> <span class="arrow">→</span></button>
-            </div>
-          </article>
-
-          <article class="card" data-cat="app">
-            <div class="top">
-              <div class="id-row">
-                <span class="icon-circle lime" aria-hidden="true">P</span>
-                <h3>SSR-POS</h3>
-              </div>
-              <span class="badge lime"><span class="pulse-dot"></span> Live · arm64</span>
-            </div>
-            <p>Sistem POS kasir — frontend Capacitor, backend di HP. Catat transaksi dan pantau selisih kas langsung dari HP Android 64-bit, tanpa server terpisah.</p>
-            <div class="tags"><span class="tag">Capacitor</span><span class="tag">Android</span><span class="tag">arm64-v8a</span></div>
-            <div class="detail" id="detail-ssrpos" hidden>
-              <ul>
-                <li><strong>Frontend Capacitor</strong> — antarmuka kasir jalan sebagai aplikasi Android.</li>
-                <li><strong>Backend di HP</strong> — server FastAPI auto-start tiap HP nyala, sembuh sendiri kalau crash.</li>
-                <li><strong>arm64 only</strong> — khusus HP Android 64-bit (hampir semua HP modern); HP 32-bit/x86 tidak bisa.</li>
-                <li><strong>CI hijau</strong> — Build APK + E2E + Native semua sukses, commit 4991bbf di main.</li>
-              </ul>
-            </div>
-            <div class="card-foot">
-              <a class="btn lime dl-btn" href="./SSR-POS-capacitor-arm64-20261202.apk" download>Download APK ↓</a>
-              <p class="dl-meta">arm64 only · 11 MB · build 2 Des 2026 · CI hijau</p>
-              <button class="expand-btn" type="button" data-expand="detail-ssrpos" aria-expanded="false" aria-controls="detail-ssrpos"><span class="expand-label">Lihat proyek</span> <span class="arrow">→</span></button>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <!-- DOWNLOAD -->
-      <section id="unduh">
-        <div class="download">
-          <div>
-            <p class="dl-label">DOWNLOAD PUBLIK</p>
-            <h3>DeepSeek Harness — Pure</h3>
-            <p class="dl-desc">Aplikasi AI-agent Android, build Pure terbaru. Tool-calling, Artifacts, worker device-as-server, memori ber-provenance.</p>
-            <p class="dl-meta">vc331 · 4.48.9.165 · APK 14,2 MB · Android</p>
-          </div>
-          <div class="dl-action">
-            <a class="btn dark" href="./Harness-v4.48.9.165-pure.apk" download>Download APK ↓</a>
-            <p class="dl-note">MD5: fa05fb3b…370d9<br />Install manual: izinkan “sumber tak dikenal”.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- 03 DARI LAB -->
-      <section id="lab">
-        <div class="sec-head reveal">
-          <p class="sec-label">DARI LAB</p>
-          <h2>Sistem &amp; bot lainnya.</h2>
-          <p>Yang jalan di belakang layar: bot yang jaga grup dan stok toko, studio produksi, sampai rak buku digital gua.</p>
-        </div>
-        <div class="lab">
-
-          <article class="lab-item" data-cat="ai">
-            <div class="top"><h3>Studio Dubbing Senzwh</h3><span class="badge amber"><span class="pulse-dot"></span> Studio</span></div>
-            <p>Web app booth dubbing + kantor produksi virtual: 6 agent AI — naskah, animasi, audio, render, publish, analis data.</p>
-            <span class="meta">6 agent AI · Remotion</span>
-          </article>
-
-          <article class="lab-item" data-cat="bot">
-            <div class="top"><h3>Klikbot</h3><span class="badge lime"><span class="pulse-dot"></span> Live</span></div>
-            <p>Bot Telegram buat cek stok Klik Indomaret secara real-time. Jalan 24/7 dengan watchdog yang ngejagain dia tetap hidup.</p>
-            <span class="meta">Telegram · 24/7</span>
-          </article>
-
-          <article class="lab-item" data-cat="bot">
-            <div class="top"><h3>Bot WhatsApp Toko</h3><span class="badge amber"><span class="pulse-dot"></span> Bertahap</span></div>
-            <p>Bot monitoring tim toko: laporan selisih kas, BAP, promo, member, display, rekap harian dan handover shift.</p>
-            <span class="meta">WhatsApp · porting Telegram</span>
-          </article>
-
-          <article class="lab-item" data-cat="app">
-            <div class="top"><h3>Ebook Pria Satu Persen</h3><span class="badge amber"><span class="pulse-dot"></span> Privat</span></div>
-            <p>Rak buku digital pribadi gua: 7 buku pengembangan diri yang terstruktur jadi 883 bagian enak dibaca dari HP — ada pencarian, bookmark, mode gelap, dan progres baca yang kesimpen. Temen setia pas pengen upgrade diri pelan-pelan.</p>
-          </article>
-        </div>
-      </section>
-
-      <!-- 04 KONTEN HARIAN -->
-      <section id="konten">
-        <div class="sec-head reveal">
-          <p class="sec-label">KONTEN HARIAN</p>
-        </div>
-        <div class="channel">
-          <div>
-            <h3><a href="https://www.youtube.com/@senzwh_" target="_blank" rel="noopener">YouTube @senzwh_</a></h3>
-            <p>Seri POV finansial yang relate sama ekonomi Indonesia: gaji, inflasi, dan keputusan uang sehari-hari — diceritain pakai maskot dan suara khas channel. Serinya sudah sampai EP57, diproduksi dengan pipeline AI dari naskah sampai render.</p>
-          </div>
-          <div class="channel-stats" aria-label="Jadwal tayang">
-            <div class="channel-stat"><b>Long</b><span>Video panjang POV</span></div>
-            <div class="channel-stat"><b>Shorts</b><span>Potongan vertikal</span></div>
-            <div class="channel-stat"><b>EP57</b><span>POV kartun · dubbing sendiri</span></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 06 TENTANG & KONTAK -->
-      <!-- 05 BELAJAR TRADING BARENG -->
-      <section id="belajar">
-        <div class="sec-head reveal">
-          <p class="sec-label">BELAJAR TRADING BARENG</p>
-          <h2>Belajar trading bareng.</h2>
-          <p>Sendy juga lagi belajar trading dari nol. Dua ebook ini fondasi belajarnya — mau belajar bareng, mulai dari sini.</p>
-        </div>
-
-        <div class="grid">
-          <article class="card" id="belajar-sekolah">
-            <div class="top">
-              <div class="id-row">
-                <span class="icon-circle purple" aria-hidden="true">T</span>
-                <h3>Sekolah Trading Crypto</h3>
-              </div>
-              <span class="badge lime">Rp7.900</span>
-            </div>
-            <p>Ebook 110 halaman — belajar trading crypto dari nol, full Bahasa Indonesia, buat pemula yang baru mau mulai.</p>
-            <div class="tags"><span class="tag">Ebook</span><span class="tag">110 halaman</span><span class="tag">Pemula</span></div>
-            <div class="detail">
-              <ul>
-                <li><strong>Dari nol</strong> — nggak perlu pengalaman trading sama sekali.</li>
-                <li><strong>110 halaman</strong> — materi runtut dari dasar, bukan cuplikan.</li>
-                <li><strong>Bahasa Indonesia</strong> — penjelasan gampang dipahami, tanpa istilah berbelit.</li>
-                <li><strong>Buat pemula</strong> — yang baru mau mulai dan pengen fondasi yang benar.</li>
-                <li><strong>Bebas penuh</strong> — setelah dibeli, file ini sepenuhnya milik pembeli: bebas dipakai, diubah, atau dibagikan dengan cara apa pun.</li>
-              </ul>
-            </div>
-            <div class="card-foot">
-              <a class="btn lime dl-btn" href="https://lynk.id/senzwh/237zqdpmvk09" target="_blank" rel="noopener">Beli di Lynk.id — Rp7.900 →</a>
-            </div>
-          </article>
-
-          <article class="card" id="belajar-panduan">
-            <div class="top">
-              <div class="id-row">
-                <span class="icon-circle purple" aria-hidden="true">P</span>
-                <h3>Panduan Bedah Akademi Crypto</h3>
-              </div>
-              <span class="badge lime">Rp7.900</span>
-            </div>
-            <p>Study guide 50 halaman — bedah akademi crypto langkah demi langkah, ringkas dan terstruktur.</p>
-            <div class="tags"><span class="tag">Study Guide</span><span class="tag">50 halaman</span><span class="tag">Terstruktur</span></div>
-            <div class="detail">
-              <ul>
-                <li><strong>Bedah akademi</strong> — dibongkar bagian per bagian sampai paham.</li>
-                <li><strong>50 halaman</strong> — ringkas, langsung ke intinya, nggak bertele-tele.</li>
-                <li><strong>Terstruktur</strong> — urut langkahnya, gampang diikuti dari awal.</li>
-                <li><strong>Sebelum terjun</strong> — pahami dulu, baru mulai, biar nggak asal ikut-ikutan.</li>
-                <li><strong>Bebas penuh</strong> — setelah dibeli, file ini sepenuhnya milik pembeli: bebas dipakai, diubah, atau dibagikan dengan cara apa pun.</li>
-              </ul>
-            </div>
-            <div class="card-foot">
-              <a class="btn lime dl-btn" href="https://lynk.id/senzwh/xjd95yoqj9dy" target="_blank" rel="noopener">Beli di Lynk.id — Rp7.900 →</a>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section id="kontak">
-        <div class="sec-head reveal">
-          <p class="sec-label">TENTANG &amp; KONTAK</p>
-        </div>
-        <div class="about">
-          <div class="reveal">
-            <h3>Cara kerjanya.</h3>
-            <p class="about-desc">Setiap produk di sini mulai dari masalah nyata, dibangun bertahap, diuji di HP beneran, lalu dirawat terus. Nggak ada tim besar, nggak ada modal gede — yang ada konsistensi dan sistem yang nggak ditinggal habis rilis.</p>
-            <p class="stack-label">STACK YANG DIPAKAI</p>
-            <div class="stack-pills">
-              <span class="tag">Kotlin</span>
-              <span class="tag">Jetpack Compose</span>
-              <span class="tag">Flutter</span>
-              <span class="tag">Python · FastAPI</span>
-              <span class="tag">Node.js</span>
-              <span class="tag">Remotion</span>
-              <span class="tag">Whisper</span>
-              <span class="tag">Bot Telegram</span>
-              <span class="tag">Bot WhatsApp</span>
-            </div>
-          </div>
-          <div class="contact-card">
-            <p class="contact-eyebrow">KONTAK</p>
-            <h3>Hubungi Sendy di</h3>
-            <p class="contact-sub">Paling cepat dibalas lewat WhatsApp. Sisanya buat lihat produk dan prosesnya.</p>
-            <a class="contact-row wa" href="https://wa.me/62895377201804?text=Halo%20Sendy%2C%20gua%20mau%20ngobrol%20soal%20aplikasi%20custom." target="_blank" rel="noopener">
-              <span class="c-tile wa-tile"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg></span>
-              <span class="c-text"><span class="c-name">WhatsApp</span><span class="c-desc">Chat langsung, paling cepat</span></span>
-              <span class="c-go">Chat →</span>
-            </a>
-            <a class="contact-row" href="https://www.youtube.com/@senzwh_" target="_blank" rel="noopener">
-              <span class="c-tile">▶</span>
-              <span class="c-text"><span class="c-name">YouTube</span><span class="c-desc">@senzwh_</span></span>
-              <span class="c-chev">›</span>
-            </a>
-            <a class="contact-row" href="https://www.instagram.com/senzwh_" target="_blank" rel="noopener">
-              <span class="c-tile dark">◎</span>
-              <span class="c-text"><span class="c-name">Instagram</span><span class="c-desc">@senzwh_</span></span>
-              <span class="c-chev">›</span>
-            </a>
-            <a class="contact-row" href="https://www.threads.net/@senzwh_" target="_blank" rel="noopener">
-              <span class="c-tile">@</span>
-              <span class="c-text"><span class="c-name">Threads</span><span class="c-desc">@senzwh_</span></span>
-              <span class="c-chev">›</span>
-            </a>
-            <a class="contact-row" href="https://github.com/Sendysyah27" target="_blank" rel="noopener">
-              <span class="c-tile dark">&lt;/&gt;</span>
-              <span class="c-text"><span class="c-name">GitHub</span><span class="c-desc">Sendysyah27</span></span>
-              <span class="c-chev">›</span>
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <section class="cta-banner reveal">
-        <div>
-          <h3>Butuh aplikasi custom?</h3>
-          <p>Ceritain kebutuhan lu, kita bangun bareng sampai jalan.</p>
-        </div>
-        <a class="btn dark" href="https://wa.me/62895377201804?text=Halo%20Sendy%2C%20gua%20mau%20ngobrol%20soal%20aplikasi%20custom." target="_blank" rel="noopener">Ngobrol di WhatsApp →</a>
-      </section>
+      <div class="stats" aria-label="Ringkasan">
+        <div class="stat"><b>9+</b><span>proyek berjalan</span></div>
+        <div class="stat"><b>66</b><span>template undangan</span></div>
+        <div class="stat"><b>EP57</b><span>seri POV YouTube</span></div>
+      </div>
     </div>
 
-    <!-- BOTTOM NAV (mobile) -->
-    <nav class="bottom-nav" aria-label="Navigasi bawah">
-      <a href="#" class="active"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-3v9h-4v-6H10v6H6v-9H3z"/></svg><span>Home</span></a>
-      <a href="#toko"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="8" height="8" rx="2.5"/><rect x="13" y="3" width="8" height="8" rx="2.5"/><rect x="3" y="13" width="8" height="8" rx="2.5"/><rect x="13" y="13" width="8" height="8" rx="2.5"/></svg><span>Produk</span></a>
-      <a href="#proyek"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3l2.2 5.6L20 10l-5.8 1.4L12 17l-2.2-5.6L4 10l5.8-1.4z"/></svg><span>Proyek</span></a>
-      <a href="#kontak"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-3.6 4.5-5.4 8-5.4s6.5 1.8 8 5.4"/></svg><span>Kontak</span></a>
-    </nav>
-
-    <!-- FOOTER -->
-    <footer>
-      <div class="footer-in">
-        <div>
-          <p class="f-main">© 2026 Sendy Syah Ramadhan — pos-ssr.site</p>
-          <p class="f-sub">Produk digital yang beneran jalan · SSR • senzwh_</p>
+    <div class="showcase reveal" aria-label="Produk rekomendasi">
+      <span class="float-chip fc-aman">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>
+        <span>Bayar sekali<br>File langsung</span>
+      </span>
+      <span class="float-chip fc-file">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5z"/></svg>
+        <span>Tanpa<br>langganan</span>
+      </span>
+      <div class="show-top">
+        <img class="show-icon" src="./icon-ssrspace.webp" alt="Ikon SSR Space — kucing berkacamata" width="88" height="88" decoding="async">
+        <div class="show-id">
+          <span class="cat">♛ REKOMENDASI</span>
+          <h2>SSR Space
+            <svg class="verified" viewBox="0 0 24 24" aria-label="Produk unggulan"><path fill="#0a6cff" d="M12 1.8 14.5 4l3.2-.3 1 3.1 2.9 1.4-1.3 3 1.3 3-2.9 1.4-1 3.1-3.2-.3L12 20.6 9.5 18.4l-3.2.3-1-3.1L2.4 14.2l1.3-3-1.3-3 2.9-1.4 1-3.1 3.2.3z"/><path fill="#fff" d="m10.6 15.6-2.7-2.7 1.4-1.4 1.3 1.3 4.1-4.1 1.4 1.4z"/></svg>
+          </h2>
+          <p>Catat keuangan per dompet pakai suara, scan struk, widget, dan NFC e-money.</p>
         </div>
-        <p class="f-right">Produk Digital 2026</p>
+        <span class="price black">Rp15.000</span>
       </div>
-    </footer>
+      <div class="show-facts">
+        <div class="fact"><b>Suara</b><span>catat tanpa ngetik</span></div>
+        <div class="fact"><b>Scan</b><span>struk jadi transaksi</span></div>
+        <div class="fact"><b>NFC</b><span>cek saldo e-money</span></div>
+      </div>
+      <div class="show-cta">
+        <a class="btn primary" href="https://lynk.id/senzwh/0w7dzzkooz2r" target="_blank" rel="noopener">Beli Sekarang — Rp15.000</a>
+        <a class="heart" href="#toko-ssrspace" aria-label="Lihat detail SSR Space">♡</a>
+      </div>
+      <div class="show-rows">
+        <a class="show-row" href="https://lynk.id/senzwh/jxyzd1w94761" target="_blank" rel="noopener">
+          <img src="./icon-kasirteh.webp" alt="" width="44" height="44" loading="lazy" decoding="async">
+          <span class="sr-text"><b>Kasir Teh</b><span>POS + QRIS buat warung es teh</span></span>
+          <span class="sr-price">Rp9.900</span><span class="chev" aria-hidden="true">›</span>
+        </a>
+        <a class="show-row" href="https://lynk.id/senzwh/10rz5jwj3e5g" target="_blank" rel="noopener">
+          <img src="./icon-bundle.webp" alt="" width="44" height="44" loading="lazy" decoding="async">
+          <span class="sr-text"><b>Bundle Motion Graphics</b><span>Skill + tutorial video edukasi</span></span>
+          <span class="sr-price">Rp14.900</span><span class="chev" aria-hidden="true">›</span>
+        </a>
+        <a class="show-row" href="https://invwed.pos-ssr.site" target="_blank" rel="noopener">
+          <img src="./icon-undanganku.webp" alt="" width="44" height="44" loading="lazy" decoding="async">
+          <span class="sr-text"><b>UndanganKu Studio</b><span>66 template undangan digital</span></span>
+          <span class="sr-price">Mulai Rp0</span><span class="chev" aria-hidden="true">›</span>
+        </a>
+      </div>
+    </div>
+  </header>
 
-    <script>
-      (function () {
-        var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  <section id="toko" aria-labelledby="toko-judul">
+    <div class="feat-head">
+      <h2 id="toko-judul">Produk Pilihan</h2>
+      <a class="feat-all" href="https://lynk.id/senzwh" target="_blank" rel="noopener">Lihat Semua &gt;</a>
+    </div>
+    <p class="sec-sub">Semua dibeli lewat Lynk.id — bayar sekali, file langsung dikirim.</p>
+    <nav class="menu-pills" aria-label="Menu produk">
+      <a href="#toko-ssrspace">SSR Space · <b>Rp15.000</b></a>
+      <a href="#toko-kasirteh">Kasir Teh · <b>Rp9.900</b></a>
+      <a href="#toko-bundle">Bundle Motion Graphics SSR · <b>Rp14.900</b></a>
+    </nav>
+    <div class="grid">
 
-        /* Scroll reveal — in/out di semua kartu & seksi, konsisten 0.6s (speed 1x) */
-        Array.prototype.slice.call(document.querySelectorAll(".card, .lab-item, .channel, .download, .contact-card")).forEach(function (el) { el.classList.add("reveal"); });
-        var revealEls = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
-        if (reduceMotion || !("IntersectionObserver" in window)) {
-          revealEls.forEach(function (el) { el.classList.add("in"); });
-        } else {
-          var io = new IntersectionObserver(function (entries) {
-            entries.forEach(function (entry) {
-              entry.target.classList.toggle("in", entry.isIntersecting);
-            });
-          }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
-          revealEls.forEach(function (el) { io.observe(el); });
+      <article class="card reveal" id="toko-ssrspace">
+        <div class="prod-row">
+          <img class="prod-icon" src="./icon-ssrspace.webp" alt="Ikon SSR Space" width="84" height="84" loading="lazy" decoding="async">
+          <div class="prod-main">
+            <span class="cat">APLIKASI KEUANGAN</span>
+            <h3>SSR Space</h3>
+            <p>Catat keuangan per dompet pakai suara, scan struk, widget, dan NFC e-money.</p>
+            <div class="tags"><span class="tag">Suara</span><span class="tag">Scan struk</span><span class="tag">NFC</span></div>
+          </div>
+          <span class="price">Rp15.000</span>
+        </div>
+        <details>
+          <summary>Lihat detail</summary>
+          <ul>
+            <li><strong>Per dompet</strong> — pemasukan &amp; pengeluaran tercatat rapi per dompet, nggak kecampur.</li>
+            <li><strong>Laporan rapi</strong> — lihat pemasukan vs pengeluaran per hari, minggu, bulan, sampai tahun.</li>
+            <li><strong>Catat pakai suara + scan struk</strong> — ngomong atau foto struk, transaksi tercatat sendiri.</li>
+            <li><strong>Widget + NFC e-money</strong> — catat cepat dari layar utama, cek saldo kartu tinggal tempel.</li>
+            <li><strong>Enak dilihat</strong> — tampilan monokrom bersih, angka gampang dibaca, nggak bikin pusing.</li>
+            <li><strong>File APK</strong> — beli sekali, file APK Android langsung bisa diunduh.</li>
+          </ul>
+        </details>
+        <div class="card-foot">
+          <a class="btn primary" href="https://lynk.id/senzwh/0w7dzzkooz2r" target="_blank" rel="noopener">Beli di Lynk.id — Rp15.000 →</a>
+          <a class="chev-btn" href="https://lynk.id/senzwh/0w7dzzkooz2r" target="_blank" rel="noopener" aria-label="Beli SSR Space">›</a>
+        </div>
+      </article>
+
+      <article class="card reveal" id="toko-kasirteh">
+        <div class="prod-row">
+          <img class="prod-icon" src="./icon-kasirteh.webp" alt="Ikon Kasir Teh" width="84" height="84" loading="lazy" decoding="async">
+          <div class="prod-main">
+            <span class="cat">POS &amp; KASIR</span>
+            <h3>Kasir Teh</h3>
+            <p>POS tunai + QRIS buat warung es teh, tutup shift, dan stok gudang.</p>
+            <div class="tags"><span class="tag">POS</span><span class="tag">QRIS</span><span class="tag">Offline</span></div>
+          </div>
+          <span class="price">Rp9.900</span>
+        </div>
+        <details>
+          <summary>Lihat detail</summary>
+          <ul>
+            <li><strong>POS tunai + QRIS</strong> — terima pembayaran tunai dan QRIS dalam satu aplikasi.</li>
+            <li><strong>Tutup shift &amp; Kelola Kasir</strong> — kasir tercatat per shift, selisih ketahuan.</li>
+            <li><strong>Stok gudang</strong> — stok warung kepantau, nggak tebak-tebakan.</li>
+            <li><strong>Database lokal</strong> — data di HP sendiri, tanpa langganan bulanan.</li>
+            <li><strong>Bebas penuh</strong> — setelah dibeli, file ini sepenuhnya milik pembeli: bebas dipakai, diubah, atau dibagikan dengan cara apa pun.</li>
+          </ul>
+        </details>
+        <div class="card-foot">
+          <p class="strike">Harga coret <s>Rp25.000</s></p>
+          <a class="btn primary" href="https://lynk.id/senzwh/jxyzd1w94761" target="_blank" rel="noopener">Beli di Lynk.id — Rp9.900 →</a>
+          <a class="chev-btn" href="https://lynk.id/senzwh/jxyzd1w94761" target="_blank" rel="noopener" aria-label="Beli Kasir Teh">›</a>
+        </div>
+      </article>
+
+      <article class="card reveal" id="toko-bundle">
+        <div class="prod-row">
+          <img class="prod-icon" src="./icon-bundle.webp" alt="Ikon Bundle Motion Graphics" width="84" height="84" loading="lazy" decoding="async">
+          <div class="prod-main">
+            <span class="cat">MOTION GRAPHICS</span>
+            <h3>Bundle Motion Graphics SSR</h3>
+            <p>Skill Claude v5 + tutorial + workflow buat video edukasi gaya SSR.</p>
+            <div class="tags"><span class="tag">Skill Claude</span><span class="tag">Tutorial</span><span class="tag">Workflow</span></div>
+          </div>
+          <span class="price">Rp14.900</span>
+        </div>
+        <details>
+          <summary>Lihat detail</summary>
+          <ul>
+            <li><strong>Skill Claude v5</strong> — skill motion graphics buat Claude, siap pakai.</li>
+            <li><strong>Tutorial lengkap</strong> — dari cari ide, nulis naskah, sampai video jadi.</li>
+            <li><strong>Workflow SenzSpace</strong> — cara kerja yang dipakai tiap hari buat produksi.</li>
+            <li><strong>Video edukasi</strong> — gaya visual SSR yang konsisten, bukan asal tempel.</li>
+            <li><strong>Bebas penuh</strong> — setelah dibeli, file ini sepenuhnya milik pembeli: bebas dipakai, diubah, atau dibagikan dengan cara apa pun.</li>
+          </ul>
+        </details>
+        <div class="card-foot">
+          <a class="btn primary" href="https://lynk.id/senzwh/10rz5jwj3e5g" target="_blank" rel="noopener">Beli di Lynk.id — Rp14.900 →</a>
+          <a class="chev-btn" href="https://lynk.id/senzwh/10rz5jwj3e5g" target="_blank" rel="noopener" aria-label="Beli Bundle Motion Graphics">›</a>
+        </div>
+      </article>
+    </div>
+    <p class="all-link"><a href="https://lynk.id/senzwh" target="_blank" rel="noopener">Lihat semua di lynk.id/senzwh →</a> · <a href="#belajar">Ebook trading ada di bawah — Belajar Trading Bareng ↓</a></p>
+  </section>
+
+  <section id="proyek" aria-labelledby="proyek-judul">
+    <div class="sec-head">
+      <p class="sec-label">PROYEK UTAMA</p>
+      <h2 id="proyek-judul">Enam yang paling aktif dirawat.</h2>
+      <p>Saring per kategori — semuanya mulai dari masalah nyata sehari-hari: selisih kas, laci yang nggak cocok, stok yang susah dicek.</p>
+    </div>
+    <div class="filters" role="group" aria-label="Saring proyek">
+      <button class="chip" type="button" data-filter="all" aria-pressed="true">Semua</button>
+      <button class="chip" type="button" data-filter="app" aria-pressed="false">Aplikasi</button>
+      <button class="chip" type="button" data-filter="bot" aria-pressed="false">Bot &amp; Otomasi</button>
+      <button class="chip" type="button" data-filter="ai" aria-pressed="false">AI &amp; Konten</button>
+    </div>
+    <div class="grid" id="proyek-grid">
+
+      <article class="card reveal" data-cat="app">
+        <div class="card-top"><div class="id-row"><span class="tile" aria-hidden="true">U</span><h3>UndanganKu Studio</h3></div><span class="status">Live</span></div>
+        <p>Studio bikin undangan pernikahan digital: 66 template premium, editor lengkap, publish jadi link, RSVP + QR check-in, sampai sebar undangan lewat WhatsApp — langsung dari browser, tanpa install.</p>
+        <div class="tags"><span class="tag">Website</span><span class="tag">66 template</span><span class="tag">RSVP + QR check-in</span></div>
+        <details><summary>Lihat proyek</summary>
+          <ul>
+            <li><strong>66 template premium</strong> — Adat, Gen Z, Luxury, Islami, sampai tanpa foto; tiap template mengubah keseluruhan undangan, bukan cuma warna.</li>
+            <li><strong>Editor + preview live</strong> — atur data mempelai, acara, foto, musik, dan transisi; hasilnya langsung kelihatan di HP.</li>
+            <li><strong>RSVP per sesi + QR check-in</strong> — tamu pilih Akad/Resepsi dan dapat QR; di pintu masuk tinggal scan.</li>
+            <li><strong>Sebar Undangan</strong> — daftar tamu, link personal per tamu, kirim lewat WhatsApp, rekap status otomatis.</li>
+            <li><strong>Mulai gratis</strong> — coba dulu Rp0; paket berbayar Rp49.900–Rp129rb sekali bayar.</li>
+          </ul>
+        </details>
+        <div class="card-foot"><a class="btn primary" href="https://invwed.pos-ssr.site/" target="_blank" rel="noopener">Buka UndanganKu Studio →</a></div>
+      </article>
+
+      <article class="card reveal" data-cat="app ai">
+        <div class="card-top"><div class="id-row"><span class="tile dark" aria-hidden="true">S</span><h3>SSR-SPACE</h3></div><span class="status">Live · v2.88.44</span></div>
+        <p>Aplikasi keuangan pribadi monokrom premium: catat per dompet lewat suara, scan struk, widget Catat Cepat, sampai cek saldo e-money pakai NFC. Terkunci PIN + sidik jari.</p>
+        <div class="tags"><span class="tag">Flutter</span><span class="tag">Suara</span><span class="tag">Scan struk</span><span class="tag">NFC e-money</span><span class="tag">Offline-first</span></div>
+        <details><summary>Lihat proyek</summary>
+          <ul>
+            <li><strong>Catat pakai suara</strong> — ngomong aja, langsung jadi transaksi rapi per dompet.</li>
+            <li><strong>Scan struk otomatis</strong> — foto struk, transaksi langsung tercatat.</li>
+            <li><strong>Widget Catat Cepat</strong> — catat pengeluaran, pemasukan, transfer, dan scan langsung dari layar utama.</li>
+            <li><strong>NFC e-money</strong> — tempel kartu, saldo terbaca dan tertaut ke dompetnya.</li>
+            <li><strong>Reminder harian</strong> — pengingat lembut biar nggak ada hari yang kelewat dicatat.</li>
+            <li><strong>Aman</strong> — kunci PIN + sidik jari, offline-first, sinkron cloud belakangan.</li>
+          </ul>
+        </details>
+      </article>
+
+      <article class="card reveal" data-cat="app">
+        <div class="card-top"><div class="id-row"><span class="tile light" aria-hidden="true">L</span><h3>LACI</h3></div><span class="status dim">Dikembangkan</span></div>
+        <p>Pengganti SSR POS yang jauh lebih ringan: aplikasi Android native buat kasir mencatat laci kas sendiri per shift. Jalan 100% offline tanpa backend — buka, catat, beres.</p>
+        <div class="tags"><span class="tag">Kotlin</span><span class="tag">Jetpack Compose</span><span class="tag">Tanpa backend</span></div>
+        <details><summary>Lihat proyek</summary>
+          <ul>
+            <li><strong>Per shift</strong> — kasir mencatat isi laci kasnya sendiri tiap pergantian shift.</li>
+            <li><strong>100% offline</strong> — tanpa backend, tanpa server, data aman di HP kasir.</li>
+            <li><strong>Jauh lebih ringan dari SSR POS</strong> — buka, catat, beres.</li>
+          </ul>
+        </details>
+      </article>
+
+      <article class="card reveal" data-cat="app ai">
+        <div class="card-top"><div class="id-row"><span class="tile" aria-hidden="true">S</span><h3>Senz Browser</h3></div><span class="status">Live</span></div>
+        <p>Browser Android dengan “mesin mod” per situs: ganti warna halaman, hapus banner, ekspor data — plus panel pintar, scraper Tokopedia, dan Karir Toolkit 7 alat.</p>
+        <div class="tags"><span class="tag">Kotlin</span><span class="tag">WebView</span><span class="tag">Mod per situs</span></div>
+        <details><summary>Lihat proyek</summary>
+          <ul>
+            <li><strong>Mesin mod per situs</strong> — ganti warna halaman, hapus banner, ekspor data, tiap situs bisa punya mod sendiri.</li>
+            <li><strong>Panel perintah</strong> — modding halaman cukup pakai perintah bahasa biasa.</li>
+            <li><strong>Scraper Tokopedia</strong> — bawaan buat narik data produk.</li>
+            <li><strong>Karir Toolkit</strong> — 7 alat bantu cari kerja dalam satu browser.</li>
+          </ul>
+        </details>
+      </article>
+
+      <article class="card reveal" data-cat="ai app">
+        <div class="card-top"><div class="id-row"><span class="tile dark" aria-hidden="true">D</span><h3>DeepSeek Harness</h3></div><span class="status">Live · vc331</span></div>
+        <p>Aplikasi agent Android: tool-calling, Artifacts, worker device-as-server, dan memori ber-provenance.</p>
+        <div class="tags"><span class="tag">Kotlin</span><span class="tag">Tool-calling</span><span class="tag">Artifacts</span></div>
+        <details><summary>Lihat proyek</summary>
+          <ul>
+            <li><strong>Tool-calling</strong> — agent ngerjain tugas, buka aplikasi, kelola file, bikin dokumen.</li>
+            <li><strong>Artifacts</strong> — bikin halaman &amp; dokumen langsung dari chat.</li>
+            <li><strong>Device-as-server</strong> — worker jalan sendiri, tanpa server terpisah.</li>
+            <li><strong>Memori ber-provenance</strong> — tiap fakta yang diingat bisa dilacak sumbernya dan dikoreksi.</li>
+          </ul>
+        </details>
+      </article>
+
+      <article class="card reveal" data-cat="app bot">
+        <div class="card-top"><div class="id-row"><span class="tile light" aria-hidden="true">P</span><h3>SSR-POS</h3></div><span class="status">Live · arm64</span></div>
+        <p>Sistem POS kasir — frontend Capacitor, backend di HP. Catat transaksi dan pantau selisih kas langsung dari HP Android 64-bit, tanpa server terpisah.</p>
+        <div class="tags"><span class="tag">Capacitor</span><span class="tag">Android</span><span class="tag">arm64-v8a</span></div>
+        <details><summary>Lihat proyek</summary>
+          <ul>
+            <li><strong>Frontend Capacitor</strong> — antarmuka kasir jalan sebagai aplikasi Android.</li>
+            <li><strong>Backend di HP</strong> — server FastAPI auto-start tiap HP nyala, sembuh sendiri kalau crash.</li>
+            <li><strong>arm64 only</strong> — khusus HP Android 64-bit (hampir semua HP modern); HP 32-bit/x86 tidak bisa.</li>
+            <li><strong>CI hijau</strong> — Build APK + E2E + Native semua sukses, commit 4991bbf di main.</li>
+          </ul>
+        </details>
+        <div class="card-foot">
+          <a class="btn dark" href="./SSR-POS-capacitor-arm64-20261202.apk" download>Download APK ↓</a>
+        </div>
+        <p class="meta">arm64 only · 11 MB · build 2 Des 2026 · CI hijau</p>
+      </article>
+    </div>
+  </section>
+
+  <section aria-label="Download publik">
+    <div class="download reveal">
+      <div>
+        <p class="dl-label">DOWNLOAD PUBLIK</p>
+        <h3>DeepSeek Harness — Pure</h3>
+        <p>Aplikasi agent Android, build Pure terbaru. Tool-calling, Artifacts, worker device-as-server, memori ber-provenance.</p>
+        <p class="dl-meta">vc331 · 4.48.9.165 · APK 14,2 MB · Android</p>
+      </div>
+      <div class="dl-action">
+        <a class="btn primary" href="./Harness-v4.48.9.165-pure.apk" download>Download APK ↓</a>
+        <p class="dl-note">MD5: fa05fb3b…370d9<br>Install manual: izinkan “sumber tak dikenal”.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="lab" aria-labelledby="lab-judul">
+    <div class="sec-head">
+      <p class="sec-label">DARI LAB</p>
+      <h2 id="lab-judul">Sistem &amp; bot lainnya.</h2>
+      <p>Yang jalan di belakang layar: bot yang jaga grup dan stok toko, studio produksi, sampai rak buku digital.</p>
+    </div>
+    <div class="grid">
+      <article class="card reveal">
+        <div class="card-top"><h3>Studio Dubbing Senzwh</h3><span class="status dim">Studio</span></div>
+        <p>Web app booth dubbing + kantor produksi virtual: 6 agent — naskah, animasi, audio, render, publish, analis data.</p>
+        <p class="meta">6 agent · Remotion</p>
+      </article>
+      <article class="card reveal">
+        <div class="card-top"><h3>Klikbot</h3><span class="status">Live</span></div>
+        <p>Bot Telegram buat cek stok Klik Indomaret secara real-time. Jalan 24/7 dengan watchdog yang ngejagain dia tetap hidup.</p>
+        <p class="meta">Telegram · 24/7</p>
+      </article>
+      <article class="card reveal">
+        <div class="card-top"><h3>Bot WhatsApp Toko</h3><span class="status dim">Bertahap</span></div>
+        <p>Bot monitoring tim toko: laporan selisih kas, BAP, promo, member, display, rekap harian dan handover shift.</p>
+        <p class="meta">WhatsApp · porting Telegram</p>
+      </article>
+      <article class="card reveal">
+        <div class="card-top"><h3>Ebook Pria Satu Persen</h3><span class="status dim">Privat</span></div>
+        <p>Rak buku digital pribadi: 7 buku pengembangan diri yang terstruktur jadi 883 bagian enak dibaca dari HP — ada pencarian, bookmark, mode gelap, dan progres baca yang kesimpen.</p>
+        <p class="meta">Privat · tidak dijual</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="konten" aria-labelledby="konten-judul">
+    <div class="sec-head"><p class="sec-label" id="konten-judul">KONTEN</p></div>
+    <div class="channel reveal">
+      <h3><a href="https://www.youtube.com/@senzwh_" target="_blank" rel="noopener">YouTube @senzwh_</a></h3>
+      <p>Seri POV finansial yang relate sama ekonomi Indonesia: gaji, inflasi, dan keputusan uang sehari-hari — diceritain pakai maskot dan suara khas channel. Serinya sudah sampai EP57.</p>
+      <div class="stats">
+        <div class="stat"><b>Long</b><span>Video panjang POV</span></div>
+        <div class="stat"><b>Shorts</b><span>Potongan vertikal</span></div>
+        <div class="stat"><b>EP57</b><span>POV kartun · dubbing sendiri</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="belajar" aria-labelledby="belajar-judul">
+    <div class="sec-head">
+      <p class="sec-label">BELAJAR TRADING BARENG</p>
+      <h2 id="belajar-judul">Belajar trading bareng.</h2>
+      <p>Sendy juga lagi belajar trading dari nol. Dua ebook ini fondasi belajarnya — mau belajar bareng, mulai dari sini.</p>
+    </div>
+    <div class="grid">
+      <article class="card reveal">
+        <div class="card-top"><div class="id-row"><span class="tile" aria-hidden="true">T</span><h3>Sekolah Trading Crypto</h3></div><span class="price">Rp7.900</span></div>
+        <p>Ebook 110 halaman — belajar trading crypto dari nol, full Bahasa Indonesia, buat pemula yang baru mau mulai.</p>
+        <div class="tags"><span class="tag">Ebook</span><span class="tag">110 halaman</span><span class="tag">Pemula</span></div>
+        <details><summary>Lihat detail</summary>
+          <ul>
+            <li><strong>Dari nol</strong> — nggak perlu pengalaman trading sama sekali.</li>
+            <li><strong>110 halaman</strong> — materi runtut dari dasar, bukan cuplikan.</li>
+            <li><strong>Bahasa Indonesia</strong> — penjelasan gampang dipahami, tanpa istilah berbelit.</li>
+            <li><strong>Buat pemula</strong> — yang baru mau mulai dan pengen fondasi yang benar.</li>
+            <li><strong>Bebas penuh</strong> — setelah dibeli, file ini sepenuhnya milik pembeli: bebas dipakai, diubah, atau dibagikan dengan cara apa pun.</li>
+          </ul>
+        </details>
+        <div class="card-foot"><a class="btn primary" href="https://lynk.id/senzwh/237zqdpmvk09" target="_blank" rel="noopener">Beli di Lynk.id — Rp7.900 →</a></div>
+      </article>
+      <article class="card reveal">
+        <div class="card-top"><div class="id-row"><span class="tile dark" aria-hidden="true">P</span><h3>Panduan Bedah Akademi Crypto</h3></div><span class="price">Rp7.900</span></div>
+        <p>Study guide 50 halaman — bedah akademi crypto langkah demi langkah, ringkas dan terstruktur.</p>
+        <div class="tags"><span class="tag">Study Guide</span><span class="tag">50 halaman</span><span class="tag">Terstruktur</span></div>
+        <details><summary>Lihat detail</summary>
+          <ul>
+            <li><strong>Bedah akademi</strong> — dibongkar bagian per bagian sampai paham.</li>
+            <li><strong>50 halaman</strong> — ringkas, langsung ke intinya, nggak bertele-tele.</li>
+            <li><strong>Terstruktur</strong> — urut langkahnya, gampang diikuti dari awal.</li>
+            <li><strong>Sebelum terjun</strong> — pahami dulu, baru mulai, biar nggak asal ikut-ikutan.</li>
+            <li><strong>Bebas penuh</strong> — setelah dibeli, file ini sepenuhnya milik pembeli: bebas dipakai, diubah, atau dibagikan dengan cara apa pun.</li>
+          </ul>
+        </details>
+        <div class="card-foot"><a class="btn primary" href="https://lynk.id/senzwh/xjd95yoqj9dy" target="_blank" rel="noopener">Beli di Lynk.id — Rp7.900 →</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="kontak" aria-labelledby="kontak-judul">
+    <div class="sec-head"><p class="sec-label" id="kontak-judul">TENTANG &amp; KONTAK</p></div>
+    <div class="about">
+      <div class="reveal">
+        <h3>Cara kerjanya.</h3>
+        <p class="about-desc">Setiap produk di sini mulai dari masalah nyata, dibangun bertahap, diuji di HP beneran, lalu dirawat terus. Nggak ada tim besar, nggak ada modal gede — yang ada konsistensi dan sistem yang nggak ditinggal habis rilis.</p>
+        <p class="stack-label">STACK YANG DIPAKAI</p>
+        <div class="tags">
+          <span class="tag">Kotlin</span><span class="tag">Jetpack Compose</span><span class="tag">Flutter</span>
+          <span class="tag">Python · FastAPI</span><span class="tag">Node.js</span><span class="tag">Remotion</span>
+          <span class="tag">Whisper</span><span class="tag">Bot Telegram</span><span class="tag">Bot WhatsApp</span>
+        </div>
+      </div>
+      <div class="contact reveal">
+        <p class="contact-eyebrow">KONTAK</p>
+        <h3>Hubungi Sendy di</h3>
+        <p class="contact-sub">Paling cepat dibalas lewat WhatsApp. Sisanya buat lihat produk dan prosesnya.</p>
+        <a class="contact-row wa" href="https://wa.me/62895377201804?text=Halo%20Sendy%2C%20gua%20mau%20ngobrol%20soal%20aplikasi%20custom." target="_blank" rel="noopener">
+          <span class="c-tile wa-tile"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg></span>
+          <span class="c-text"><span class="c-name">WhatsApp</span><span class="c-desc">Chat langsung, paling cepat</span></span>
+          <span class="c-go">Chat →</span>
+        </a>
+        <a class="contact-row" href="https://www.youtube.com/@senzwh_" target="_blank" rel="noopener">
+          <span class="c-tile" aria-hidden="true">▶</span>
+          <span class="c-text"><span class="c-name">YouTube</span><span class="c-desc">@senzwh_</span></span>
+          <span class="chev" aria-hidden="true">›</span>
+        </a>
+        <a class="contact-row" href="https://www.instagram.com/senzwh_" target="_blank" rel="noopener">
+          <span class="c-tile dark" aria-hidden="true">◎</span>
+          <span class="c-text"><span class="c-name">Instagram</span><span class="c-desc">@senzwh_</span></span>
+          <span class="chev" aria-hidden="true">›</span>
+        </a>
+        <a class="contact-row" href="https://www.threads.net/@senzwh_" target="_blank" rel="noopener">
+          <span class="c-tile" aria-hidden="true">@</span>
+          <span class="c-text"><span class="c-name">Threads</span><span class="c-desc">@senzwh_</span></span>
+          <span class="chev" aria-hidden="true">›</span>
+        </a>
+        <a class="contact-row" href="https://github.com/Sendysyah27" target="_blank" rel="noopener">
+          <span class="c-tile dark" aria-hidden="true">&lt;/&gt;</span>
+          <span class="c-text"><span class="c-name">GitHub</span><span class="c-desc">Sendysyah27</span></span>
+          <span class="chev" aria-hidden="true">›</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="cta-banner reveal">
+      <div>
+        <h3>Butuh aplikasi custom?</h3>
+        <p>Ceritain kebutuhan lu, kita bangun bareng sampai jalan.</p>
+      </div>
+      <a class="btn dark" href="https://wa.me/62895377201804?text=Halo%20Sendy%2C%20gua%20mau%20ngobrol%20soal%20aplikasi%20custom." target="_blank" rel="noopener">Ngobrol di WhatsApp →</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-in">
+    <div>
+      <p class="f-main">© 2026 Sendy Syah Ramadhan — pos-ssr.site</p>
+      <p class="f-sub">Produk digital yang benar-benar berfungsi · SSR • senzwh_</p>
+    </div>
+    <p class="f-right">Produk Digital 2026</p>
+  </div>
+</footer>
+
+<nav class="bottom-nav" aria-label="Navigasi bawah">
+  <a href="#" class="active">
+    <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3l9 8h-3v9h-4v-6H10v6H6v-9H3z"/></svg><span>Home</span>
+  </a>
+  <a href="#toko">
+    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2.5"/><rect x="13" y="3" width="8" height="8" rx="2.5"/><rect x="3" y="13" width="8" height="8" rx="2.5"/><rect x="13" y="13" width="8" height="8" rx="2.5"/></svg><span>Produk</span>
+  </a>
+  <a href="#proyek">
+    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 5.6L20 10l-5.8 1.4L12 17l-2.2-5.6L4 10l5.8-1.4z"/></svg><span>Proyek</span>
+  </a>
+  <a href="#kontak">
+    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-3.6 4.5-5.4 8-5.4s6.5 1.8 8 5.4"/></svg><span>Kontak</span>
+  </a>
+</nav>
+
+<script>
+(function(){
+  "use strict";
+  /* Reveal sekali jalan */
+  var els=document.querySelectorAll(".reveal");
+  if("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} });
+    },{threshold:.08});
+    els.forEach(function(el){ io.observe(el); });
+  }else{
+    els.forEach(function(el){ el.classList.add("in"); });
+  }
+
+  /* Filter proyek */
+  var chips=document.querySelectorAll(".chip");
+  var items=document.querySelectorAll("#proyek-grid [data-cat]");
+  chips.forEach(function(chip){
+    chip.addEventListener("click",function(){
+      var f=chip.getAttribute("data-filter");
+      chips.forEach(function(c){ c.setAttribute("aria-pressed", c===chip ? "true" : "false"); });
+      items.forEach(function(item){
+        var cats=(item.getAttribute("data-cat")||"").split(" ");
+        item.hidden = !(f==="all" || cats.indexOf(f)!==-1);
+      });
+    });
+  });
+
+  /* Bottom nav: lompat instan + aktif (tanpa smooth-scroll berat) */
+  var links=document.querySelectorAll(".bottom-nav a");
+  links.forEach(function(link){
+    link.addEventListener("click",function(e){
+      var href=link.getAttribute("href");
+      links.forEach(function(l){ l.classList.toggle("active", l===link); });
+      if(href==="#"){ e.preventDefault(); window.scrollTo(0,0); history.replaceState(null,""," "); }
+      else if(href && href.charAt(0)==="#"){
+        var t=document.querySelector(href);
+        if(t){ e.preventDefault();
+          window.scrollTo(0, t.getBoundingClientRect().top + window.pageYOffset - 84);
+          history.replaceState(null,"",href);
         }
-
-        /* Category filter */
-        var chips = Array.prototype.slice.call(document.querySelectorAll(".chip"));
-        var items = Array.prototype.slice.call(document.querySelectorAll("[data-cat]"));
-        chips.forEach(function (chip) {
-          chip.addEventListener("click", function () {
-            var f = chip.getAttribute("data-filter");
-            chips.forEach(function (c) { c.setAttribute("aria-pressed", c === chip ? "true" : "false"); });
-            items.forEach(function (item) {
-              var cats = (item.getAttribute("data-cat") || "").split(" ");
-              item.hidden = !(f === "all" || cats.indexOf(f) !== -1);
-            });
-          });
-        });
-
-        /* Expandable card details — button toggles, card click toggles too */
-        function toggleDetail(btn) {
-          var panel = document.getElementById(btn.getAttribute("data-expand"));
-          if (!panel) return;
-          var open = btn.getAttribute("aria-expanded") === "true";
-          btn.setAttribute("aria-expanded", String(!open));
-          panel.hidden = open;
-          var label = btn.querySelector(".expand-label");
-          if (label) label.textContent = open ? "Lihat proyek" : "Tutup detail";
-        }
-        var expanders = Array.prototype.slice.call(document.querySelectorAll("[data-expand]"));
-        expanders.forEach(function (btn) {
-          btn.addEventListener("click", function (e) {
-            e.stopPropagation();
-            toggleDetail(btn);
-          });
-        });
-        Array.prototype.slice.call(document.querySelectorAll(".card")).forEach(function (card) {
-          card.addEventListener("click", function (e) {
-            if (e.target.closest("a") || e.target.closest("button")) return;
-            var btn = card.querySelector("[data-expand]");
-            if (btn) toggleDetail(btn);
-          });
-        });
-
-        /* Bottom nav: lompat instan + tandai aktif, tanpa smooth-scroll berat */
-        var bottomLinks = Array.prototype.slice.call(document.querySelectorAll(".bottom-nav a"));
-        bottomLinks.forEach(function (link) {
-          link.addEventListener("click", function (e) {
-            var href = link.getAttribute("href");
-            bottomLinks.forEach(function (l) { l.classList.toggle("active", l === link); });
-            if (href === "#") {
-              e.preventDefault();
-              window.scrollTo(0, 0);
-            } else if (href && href.charAt(0) === "#") {
-              var target = document.querySelector(href);
-              if (target) {
-                e.preventDefault();
-                var y = target.getBoundingClientRect().top + window.pageYOffset - 76;
-                window.scrollTo(0, y);
-                history.replaceState(null, "", href);
-              }
-            }
-          });
-        });
-      })();
-    </script>
-  </body>
+      }
+    });
+  });
+})();
+</script>
+</body>
 </html>
