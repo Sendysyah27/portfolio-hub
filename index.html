@@ -31,6 +31,7 @@
 --shadow:0 20px 48px rgba(10,60,160,.16),0 4px 14px rgba(10,60,160,.08);
 --shadow-sm:0 8px 24px rgba(10,60,160,.10);
 --r-card:26px;--r-pill:999px;
+--ease:cubic-bezier(.22,1,.36,1);--dur-press:120ms;--dur-state:180ms;--dur-panel:240ms;
 }
 *{box-sizing:border-box;margin:0}
 html{scroll-padding-top:86px}
@@ -253,8 +254,17 @@ box-shadow:var(--spec),0 22px 52px rgba(10,60,160,.26);
 padding:8px 0 6px;border-radius:var(--r-pill);color:var(--muted);font-size:11.5px;font-weight:800}
 .bottom-nav a.active{color:#fff;background:linear-gradient(145deg,#4da3ff,var(--blue)55%,var(--blue-deep));
 box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 10px 24px rgba(10,108,255,.4)}
+/* Press feedback (Batch 2) */
+a,button,summary{-webkit-tap-highlight-color:transparent}
+.btn,.chip,.bottom-nav a,.row,.c-row,.heart,.chev-btn,.menu a,summary{transition:transform var(--dur-press) var(--ease)}
+@media(hover:hover) and (pointer:fine){
+.btn:hover,.chip:hover,.heart:hover,.chev-btn:hover,.menu a:hover{transform:translateY(-1px)}
+}
+.btn:active,.chip:active,.bottom-nav a:active,.heart:active,.chev-btn:active,.menu a:active,summary:active{transform:scale(.97)}
+.row:active,.c-row:active{transform:scale(.985)}
 [hidden]{display:none!important}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}
+.btn,.chip,.bottom-nav a,.row,.c-row,.heart,.chev-btn,.menu a,summary{transform:none!important}}
 </style>
 </head>
 <body>
