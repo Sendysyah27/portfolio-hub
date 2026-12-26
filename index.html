@@ -34,7 +34,9 @@
 --ease:cubic-bezier(.22,1,.36,1);--dur-press:120ms;--dur-state:180ms;--dur-panel:240ms;
 }
 *{box-sizing:border-box;margin:0}
+/* offset anchor tunggal: nav sticky top12+padding9+9+isi40+border2=72px, 86=72+14 napas; JS pakai scrollIntoView yg menghormati nilai ini */
 html{scroll-padding-top:86px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 body{
 font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-weight:500;
 color:var(--ink);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;
@@ -168,8 +170,14 @@ details{margin-top:14px;border-top:1px solid rgba(10,108,255,.15);padding-top:12
 summary{cursor:pointer;font-weight:800;font-size:13.5px;color:var(--blue-deep);list-style:none;
 display:flex;justify-content:space-between;align-items:center;min-height:28px}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"›";font-size:20px;transition:transform .25s}
+summary::after{content:"›";font-size:20px;transition:transform 200ms var(--ease)}
 details[open] summary::after{transform:rotate(90deg)}
+details.closing summary::after{transform:rotate(0deg)}
+/* panel: wrap dibuat JS; tanpa JS details native utuh */
+.panel-wrap{display:grid;grid-template-rows:0fr;transition:grid-template-rows var(--dur-panel) var(--ease)}
+details.is-open .panel-wrap{grid-template-rows:1fr}
+.panel-inner{overflow:hidden;min-height:0;opacity:0;transform:translateY(-4px);transition:opacity var(--dur-panel) var(--ease),transform var(--dur-panel) var(--ease)}
+details.is-open .panel-inner{opacity:1;transform:translateY(0)}
 details ul{margin:10px 0 2px;padding-left:17px;color:var(--muted);font-size:13.5px;display:grid;gap:7px}
 details strong{color:var(--ink)}
 .card-foot{display:flex;gap:10px;align-items:center;margin-top:16px}
@@ -187,6 +195,9 @@ padding:10px 16px;border-radius:var(--r-pill);background:var(--glass-soft);
 border:1px solid var(--line);box-shadow:var(--spec)}
 .chip[aria-pressed="true"]{color:#fff;background:linear-gradient(145deg,#4da3ff,var(--blue)55%,var(--blue-deep));
 box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 10px 24px rgba(10,108,255,.36)}
+[data-cat]{transition:opacity 200ms var(--ease),transform 200ms var(--ease)}
+[data-cat].filter-out{opacity:0;transform:scale(.98);transition-duration:140ms}
+[data-cat].filter-pre{opacity:0;transform:scale(.98)}
 .badge-live{flex:none;display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:var(--r-pill);
 font-size:11px;font-weight:800;color:var(--blue-deep);background:rgba(255,255,255,.78);border:1px solid var(--line)}
 .badge-live i{width:6px;height:6px;border-radius:50%;background:var(--blue)}
@@ -252,8 +263,12 @@ box-shadow:var(--spec),0 22px 52px rgba(10,60,160,.26);
 -webkit-backdrop-filter:blur(14px)saturate(1.6);backdrop-filter:blur(14px)saturate(1.6)}
 .bottom-nav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;
 padding:8px 0 6px;border-radius:var(--r-pill);color:var(--muted);font-size:11.5px;font-weight:800}
-.bottom-nav a.active{color:#fff;background:linear-gradient(145deg,#4da3ff,var(--blue)55%,var(--blue-deep));
-box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 10px 24px rgba(10,108,255,.4)}
+.bottom-nav a::before{content:"";position:absolute;inset:0;border-radius:var(--r-pill);z-index:-1;opacity:0;
+background:linear-gradient(145deg,#4da3ff,var(--blue)55%,var(--blue-deep));
+box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 10px 24px rgba(10,108,255,.4);
+transition:opacity var(--dur-state) var(--ease)}
+.bottom-nav a.active{color:#fff}
+.bottom-nav a.active::before{opacity:1}
 /* Press feedback (Batch 2) */
 a,button,summary{-webkit-tap-highlight-color:transparent}
 .btn,.chip,.bottom-nav a,.row,.c-row,.heart,.chev-btn,.menu a,summary{transition:transform var(--dur-press) var(--ease)}
@@ -262,9 +277,13 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
 }
 .btn:active,.chip:active,.bottom-nav a:active,.heart:active,.chev-btn:active,.menu a:active,summary:active{transform:scale(.97)}
 .row:active,.c-row:active{transform:scale(.985)}
+/* state transitions Batch 3: sesudah press supaya tidak ketimpa cascade */
+.chip{transition:transform var(--dur-press) var(--ease),color var(--dur-state) var(--ease),box-shadow var(--dur-state) var(--ease)}
+.bottom-nav a{position:relative;transition:transform var(--dur-press) var(--ease),color var(--dur-state) var(--ease)}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}
-.btn,.chip,.bottom-nav a,.row,.c-row,.heart,.chev-btn,.menu a,summary{transform:none!important}}
+html{scroll-behavior:auto!important}
+.btn,.chip,.bottom-nav a,.row,.c-row,.heart,.chev-btn,.menu a,summary,.panel-inner,[data-cat]{transform:none!important}}
 </style>
 </head>
 <body>
@@ -664,7 +683,7 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
 </div>
 
 <nav class="bottom-nav" aria-label="Navigasi bawah">
-  <a href="#" class="active"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3l9 8h-3v9h-4v-6H10v6H6v-9H3z"/></svg>Home</a>
+  <a href="#" class="active" aria-current="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3l9 8h-3v9h-4v-6H10v6H6v-9H3z"/></svg>Home</a>
   <a href="#toko"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2.5"/><rect x="13" y="3" width="8" height="8" rx="2.5"/><rect x="3" y="13" width="8" height="8" rx="2.5"/><rect x="13" y="13" width="8" height="8" rx="2.5"/></svg>Produk</a>
   <a href="#proyek"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 5.6L20 10l-5.8 1.4L12 17l-2.2-5.6L4 10l5.8-1.4z"/></svg>Proyek</a>
   <a href="#kontak"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-3.6 4.5-5.4 8-5.4s6.5 1.8 8 5.4"/></svg>Kontak</a>
@@ -673,29 +692,146 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
 <script>
 (function(){
 "use strict";
+function reduced(){return window.matchMedia("(prefers-reduced-motion: reduce)").matches}
+
+/* Panel <details>: bungkus isi supaya bisa grid-rows 0fr->1fr buka+tutup.
+   Tanpa JS tidak ada wrap, details native tetap jalan. */
+[].slice.call(document.querySelectorAll("details")).forEach(function(d){
+  var s=d.querySelector("summary");
+  if(!s)return;
+  var wrap=document.createElement("div");wrap.className="panel-wrap";
+  var inner=document.createElement("div");inner.className="panel-inner";
+  while(s.nextSibling)inner.appendChild(s.nextSibling);
+  wrap.appendChild(inner);d.appendChild(wrap);
+  if(d.open)d.classList.add("is-open");
+  s.setAttribute("aria-expanded",d.open?"true":"false");
+  var closeTimer=null;
+  s.addEventListener("click",function(e){
+    e.preventDefault();
+    var willOpen=!d.classList.contains("is-open");
+    s.setAttribute("aria-expanded",willOpen?"true":"false");
+    if(closeTimer){clearTimeout(closeTimer);closeTimer=null}
+    d.classList.remove("closing");
+    if(reduced()){
+      d.open=willOpen;
+      d.classList.toggle("is-open",willOpen);
+      return;
+    }
+    if(willOpen){
+      d.open=true;
+      void wrap.offsetHeight;
+      d.classList.add("is-open");
+    }else{
+      d.classList.add("closing");
+      d.classList.remove("is-open");
+      closeTimer=setTimeout(function(){
+        d.open=false;d.classList.remove("closing");closeTimer=null;
+      },250);
+    }
+  });
+});
+
+/* Filter proyek: fade-out 140ms sebelum hidden, fade-in 200ms stagger
+   maks 30ms x indeks cap 90ms. Generasi menjaga klik cepat berakhir benar. */
 var chips=[].slice.call(document.querySelectorAll(".chip"));
 var items=[].slice.call(document.querySelectorAll("[data-cat]"));
+var filterGen=0;
 chips.forEach(function(chip){
   chip.addEventListener("click",function(){
     var f=chip.getAttribute("data-filter");
     chips.forEach(function(c){c.setAttribute("aria-pressed",c===chip?"true":"false")});
+    var gen=++filterGen;
+    if(reduced()){
+      items.forEach(function(it){
+        it.classList.remove("filter-out","filter-pre");
+        it.style.transitionDelay="";
+        it.hidden=f!=="all"&&it.getAttribute("data-cat").split(" ").indexOf(f)===-1;
+      });
+      return;
+    }
+    var entering=[];
     items.forEach(function(it){
-      it.hidden=f!=="all"&&it.getAttribute("data-cat").split(" ").indexOf(f)===-1;
+      var show=f==="all"||it.getAttribute("data-cat").split(" ").indexOf(f)>-1;
+      it.style.transitionDelay="";
+      if(show){
+        it.classList.remove("filter-out");
+        if(it.hidden){
+          it.hidden=false;
+          it.classList.add("filter-pre");
+          entering.push(it);
+        }
+      }else if(!it.hidden){
+        it.classList.remove("filter-pre");
+        it.classList.add("filter-out");
+        setTimeout(function(){
+          if(gen===filterGen){it.hidden=true;it.classList.remove("filter-out")}
+        },140);
+      }
     });
+    if(entering.length){
+      void document.body.offsetWidth;
+      entering.forEach(function(it,i){
+        var delay=Math.min(i*30,90);
+        it.style.transitionDelay=delay+"ms";
+        it.classList.remove("filter-pre");
+        setTimeout(function(){
+          if(gen===filterGen)it.style.transitionDelay="";
+        },200+delay+50);
+      });
+    }
   });
 });
+
+/* Bottom-nav: klik smooth (offset tunggal dari scroll-padding-top CSS),
+   aktif mengikuti scroll lewat IntersectionObserver. */
 var links=[].slice.call(document.querySelectorAll(".bottom-nav a"));
+function setActive(link){
+  links.forEach(function(l){
+    var on=l===link;
+    l.classList.toggle("active",on);
+    if(on)l.setAttribute("aria-current","true");
+    else l.removeAttribute("aria-current");
+  });
+}
 links.forEach(function(link){
   link.addEventListener("click",function(e){
-    links.forEach(function(l){l.classList.toggle("active",l===link)});
+    setActive(link);
     var href=link.getAttribute("href");
-    if(href==="#"){e.preventDefault();window.scrollTo(0,0);return}
+    var behavior=reduced()?"auto":"smooth";
+    if(href==="#"){
+      e.preventDefault();
+      window.scrollTo({top:0,behavior:behavior});
+      history.replaceState(null,"","#");
+      return;
+    }
     var t=document.querySelector(href);
-    if(t){e.preventDefault();
-      window.scrollTo(0,t.getBoundingClientRect().top+window.pageYOffset-80);
-      history.replaceState(null,"",href);}
+    if(t){
+      e.preventDefault();
+      t.scrollIntoView({behavior:behavior,block:"start"});
+      history.replaceState(null,"",href);
+    }
   });
 });
+if("IntersectionObserver" in window){
+  /* Pita rootMargin, bukan threshold rasio 0.4: section toko/proyek jauh
+     lebih tinggi dari viewport sehingga rasio 0.4 tidak pernah tercapai.
+     Section yang melewati pita 40%-45% dari atas viewport jadi aktif.
+     lab/belajar tidak punya menu sendiri, ikut Proyek (menu terdekat). */
+  var spyMap={hero:"#",toko:"#toko",proyek:"#proyek",lab:"#proyek",belajar:"#proyek",kontak:"#kontak"};
+  var spy=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(!en.isIntersecting)return;
+      var href=spyMap[en.target.getAttribute("data-spy")];
+      links.forEach(function(l){if(l.getAttribute("href")===href)setActive(l)});
+    });
+  },{rootMargin:"-40% 0px -55% 0px",threshold:0});
+  var hero=document.querySelector(".hero");
+  if(hero){hero.setAttribute("data-spy","hero");spy.observe(hero)}
+  ["toko","proyek","lab","belajar","kontak"].forEach(function(id){
+    var el=document.getElementById(id);
+    if(el){el.setAttribute("data-spy",id);spy.observe(el)}
+  });
+}
 })();
 </script>
 </body>
