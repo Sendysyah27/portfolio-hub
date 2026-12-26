@@ -90,8 +90,6 @@ background:linear-gradient(145deg,#4da3ff,var(--blue)52%,var(--blue-deep));
 box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -8px 18px rgba(0,40,120,.32),0 14px 30px rgba(10,108,255,.38)}
 .btn .arr{display:grid;place-items:center;width:27px;height:27px;border-radius:50%;font-size:14px;
 background:rgba(255,255,255,.26);border:1px solid rgba(255,255,255,.55)}
-.btn .play{display:grid;place-items:center;width:27px;height:27px;border-radius:50%;
-border:1.8px solid var(--ink);font-size:10px;padding-left:2px}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:30px}
 .stat{padding:0 14px;border-left:1px solid rgba(10,108,255,.25)}
 .stat:first-child{padding-left:0;border-left:0}
@@ -114,7 +112,6 @@ border:1px solid var(--line);box-shadow:var(--spec),0 16px 34px rgba(10,60,160,.
 .cat{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.1em;color:var(--blue-deep);
 background:rgba(10,108,255,.13);padding:4px 10px;border-radius:var(--r-pill)}
 .show-id h2{font-size:23px;letter-spacing:-.025em;font-weight:800;margin-top:7px;display:flex;align-items:center;gap:7px}
-.verified{width:19px;height:19px;flex:none}
 .show-id p{color:var(--muted);font-size:13.5px;margin-top:4px}
 .price-black{flex:none;padding:9px 15px;border-radius:var(--r-pill);color:#fff;font-weight:800;font-size:14.5px;
 background:linear-gradient(145deg,#2a3350,var(--black));box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 12px 26px rgba(5,7,13,.32)}
@@ -281,7 +278,7 @@ box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 10px 24px rgba(10,108,255,.4)}
   <p class="lede">Aplikasi, bot, dan sistem buat kebutuhan nyata — catat keuangan, kasir warung, sampai undangan digital. Sudah jalan, sudah dipakai, tanpa ribet.</p>
   <div class="cta-row">
     <a class="btn primary" href="#toko">Jelajahi Produk <span class="arr">→</span></a>
-    <a class="btn" href="#proyek"><span class="play">▶</span> Lihat Proyek</a>
+    <a class="btn" href="#proyek">Lihat Proyek</a>
   </div>
   <div class="stats">
     <div class="stat"><b>9+</b><span>proyek berjalan</span></div>
@@ -296,9 +293,7 @@ box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 10px 24px rgba(10,108,255,.4)}
       <img class="show-icon" src="./icon-ssrspace.webp" alt="SSR Space" width="78" height="78" decoding="async">
       <div class="show-id">
         <span class="cat">♛ REKOMENDASI</span>
-        <h2>SSR Space
-          <svg class="verified" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#0a6cff"/><path d="m8 12.5 2.6 2.6L16 9.5" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </h2>
+        <h2>SSR Space</h2>
         <p>Keuangan rapi per dompet, dicatat semudah ngomong.</p>
       </div>
       <span class="price-black">Gratis</span>
@@ -310,7 +305,7 @@ box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 10px 24px rgba(10,108,255,.4)}
     </div>
     <div class="buy-row">
       <a class="btn primary" href="https://toko.pos-ssr.site/ssr-space" target="_blank" rel="noopener">Unduh Gratis — SSR Space</a>
-      <a class="heart" href="#toko-ssrspace" aria-label="Detail SSR Space">♡</a>
+      <a class="heart" href="#toko-ssrspace" aria-label="Detail SSR Space">›</a>
     </div>
     <div class="rows">
       <a class="row" href="https://toko.pos-ssr.site/kasir-teh" target="_blank" rel="noopener">
@@ -386,7 +381,7 @@ box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 10px 24px rgba(10,108,255,.4)}
         <li><strong>Database lokal</strong> — data di HP sendiri, tanpa langganan bulanan.</li>
         <li><strong>Bebas penuh</strong> — setelah dibeli, file ini sepenuhnya milik pembeli: bebas dipakai, diubah, atau dibagikan dengan cara apa pun.</li>
       </ul></details>
-      <div class="card-foot"><span class="strike">Harga coret <s>Rp79.000</s></span>
+      <div class="card-foot"><span class="strike"><s>Rp79.000</s></span>
         <a class="btn primary" href="https://toko.pos-ssr.site/kasir-teh" target="_blank" rel="noopener">Beli — Rp39.900 →</a>
         <a class="chev-btn" href="https://toko.pos-ssr.site/kasir-teh" target="_blank" rel="noopener" aria-label="Beli Kasir Teh">›</a>
       </div>
@@ -407,7 +402,7 @@ box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 10px 24px rgba(10,108,255,.4)}
         <li><strong>Video edukasi</strong> — gaya visual SSR yang konsisten.</li>
         <li><strong>Bebas penuh</strong> — setelah dibeli, file ini sepenuhnya milik pembeli: bebas dipakai, diubah, atau dibagikan dengan cara apa pun.</li>
       </ul></details>
-      <div class="card-foot"><span class="strike">Harga coret <s>Rp79.900</s></span>
+      <div class="card-foot"><span class="strike"><s>Rp79.900</s></span>
         <a class="btn primary" href="https://toko.pos-ssr.site/bundle-skill" target="_blank" rel="noopener">Beli — Rp39.900 →</a>
         <a class="chev-btn" href="https://toko.pos-ssr.site/bundle-skill" target="_blank" rel="noopener" aria-label="Beli Bundle Skill Motion Graphics">›</a>
       </div>
